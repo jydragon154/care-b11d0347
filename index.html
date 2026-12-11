@@ -574,6 +574,161 @@
     }
     .role-card h4 { margin: 0; font-size: 1rem; color: var(--ink); }
 
+    /* Execution Timeline Chart */
+    .tl-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tl-step-box {
+      background: var(--surface-pure);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: var(--pill-shadow);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tl-step-box:hover { transform: translateY(-2px); }
+    .tl-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .tl-step-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .tl-step-prog {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef3ef;
+      color: #2c4a3e;
+    }
+    .tl-step-prog.all-done {
+      background: #d4ecd5;
+      color: #1e5628;
+    }
+    .tl-track {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tl-track::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #e5988b 0%, #8ab8d0 35%, #e8b566 68%, #8eb393 100%);
+    }
+    .tl-node {
+      position: relative;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -27px;
+      top: 15px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: var(--pill-shadow);
+      background: #8ab8d0;
+    }
+    .tl-dot.urgent { background: #e57373; }
+    .tl-dot.active { background: #4ea5d9; }
+    .tl-dot.wait { background: #e8a838; }
+    .tl-dot.decide { background: #b57edc; }
+    .tl-dot.done { background: #22c55e; }
+    .tl-card {
+      background: var(--surface-pure);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      box-shadow: var(--pill-shadow);
+    }
+    .tl-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tl-time-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sky);
+      color: var(--ink);
+    }
+    .tl-task-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 8px;
+    }
+    .tl-task-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: #f8faf8;
+      border: 1px solid rgba(44, 56, 61, 0.08);
+      border-radius: 13px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+    .tl-task-item:hover {
+      background: #eef5ef;
+      transform: translateY(-1px);
+    }
+    .tl-task-item.is-done {
+      background: #f2f8f2;
+      opacity: 0.78;
+    }
+    .tl-task-item.is-done .tl-task-name {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+    .tl-task-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tl-task-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .tl-task-meta {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
     /* Tables */
     .table-wrap {
       overflow-x: auto;
@@ -1294,6 +1449,15 @@
           </div>
         </div>
       </div>
+
+      <div id="task-timeline-card" class="card tint-sky">
+        <h2 class="card-title">
+          <span class="title-pill"><span class="pebble teal"></span> 執行任務時間軸圖（與上方任務進度即時連動）</span>
+          <span style="font-size:0.82rem; color:var(--ink-soft); font-weight:600;">點擊任一階段或項目可快速前往切換狀態</span>
+        </h2>
+        <div id="tl-summary" class="tl-summary-strip"></div>
+        <div id="tl-track" class="tl-track"></div>
+      </div>
     </section>
 
     <!-- TAB 2: CONTRACT & CALCULATOR -->
@@ -1819,8 +1983,98 @@
     `;
   }
 
+  const TIMELINE_STAGES = [
+    { key: "s1", seq: "第 1 站", shortTitle: "本週日急辦準備", timeLabel: "🗓️ 本週日（12/13 前）", dotCls: "urgent", tagBg: "#f7d2cc", ids: new Set(["T01", "T02", "T03", "T07"]) },
+    { key: "s2", seq: "第 2 站", shortTitle: "12/14 居服正式啟用", timeLabel: "🏥 12/14（週一）起", dotCls: "active", tagBg: "#dcecfb", ids: new Set(["T19", "T06", "T04"]) },
+    { key: "s3", seq: "第 3 站", shortTitle: "下週二前慈濟與會議", timeLabel: "📞 下週二前（12/15）", dotCls: "wait", tagBg: "#fbe5be", ids: new Set(["T05", "T16"]) },
+    { key: "s4", seq: "第 4 站", shortTitle: "公文核准＆大哥拍板", timeLabel: "🛒 下週三／公文核准後", dotCls: "decide", tagBg: "#f3dff6", ids: new Set(["T14", "T08", "T09", "T10", "T11", "T12", "T13", "T15"]) },
+    { key: "s5", seq: "第 5 站", shortTitle: "1 個月觀察與 1/5 就醫", timeLabel: "📅 12/14 ～ 2027/01/05", dotCls: "active", tagBg: "#cde5f5", ids: new Set(["T17", "T18"]) },
+    { key: "s6", seq: "新增項", shortTitle: "臨時／新增排程", timeLabel: "🆕 新增待辦事項", dotCls: "active", tagBg: "#eef3ef", ids: new Set() }
+  ];
+
+  function inferTimelineStageKey(t) {
+    for (let i = 0; i < 5; i++) {
+      if (TIMELINE_STAGES[i].ids.has(t.id)) return TIMELINE_STAGES[i].key;
+    }
+    const due = String(t.due || "");
+    if (due.includes("本週") || t.status === "本週急辦") return "s1";
+    if (due.includes("12/14") && !due.includes("1 個月")) return "s2";
+    if (due.includes("下週二") || t.status === "洽慈濟") return "s3";
+    if (due.includes("公文") || due.includes("大哥") || due.includes("下週三") || t.status === "等公文" || t.status === "待決議") return "s4";
+    if (due.includes("2027") || due.includes("1 月") || due.includes("1個月") || t.status === "長期觀察") return "s5";
+    return "s6";
+  }
+
+  function renderTimeline() {
+    const sumEl = document.getElementById("tl-summary");
+    const trackEl = document.getElementById("tl-track");
+    if (!sumEl || !trackEl) return;
+
+    const grouped = new Map(TIMELINE_STAGES.map((st) => [st.key, []]));
+    tasks.forEach((t) => {
+      const k = inferTimelineStageKey(t);
+      grouped.get(k).push(t);
+    });
+
+    const visibleStages = TIMELINE_STAGES.filter((st) => st.key !== "s6" || grouped.get("s6").length > 0);
+
+    sumEl.innerHTML = visibleStages.map((st) => {
+      const list = grouped.get(st.key) || [];
+      const doneCount = list.filter((x) => statusMeta(x.status).group === "done").length;
+      const allDone = list.length > 0 && doneCount === list.length;
+      return `
+        <div class="tl-step-box" onclick="document.getElementById('tl-node-${st.key}').scrollIntoView({behavior:'smooth',block:'center'})">
+          <div class="tl-step-top">
+            <span>${escapeHtml(st.seq)}</span>
+            <span>${allDone ? "✅" : "▶"}</span>
+          </div>
+          <div class="tl-step-title">${escapeHtml(st.shortTitle)}</div>
+          <span class="tl-step-prog ${allDone ? "all-done" : ""}">已完成 ${doneCount} / ${list.length}</span>
+        </div>
+      `;
+    }).join("");
+
+    trackEl.innerHTML = visibleStages.map((st) => {
+      const list = grouped.get(st.key) || [];
+      const doneCount = list.filter((x) => statusMeta(x.status).group === "done").length;
+      const allDone = list.length > 0 && doneCount === list.length;
+      const dotCls = allDone ? "done" : st.dotCls;
+      const itemsHtml = list.length === 0
+        ? `<div style="font-size:0.84rem;color:var(--ink-soft);">此階段目前無排定項目。</div>`
+        : list.map((t) => {
+            const meta = statusMeta(t.status);
+            const isDone = meta.group === "done";
+            const dueText = formatDisplayDate(t.due);
+            return `
+              <div class="tl-task-item ${isDone ? "is-done" : ""}" onclick="goTab('overview', 'task-tracker-card')" title="點擊回到上方任務表切換狀態">
+                <div class="tl-task-top">
+                  <span class="badge ${meta.badge}">${escapeHtml(t.status)}</span>
+                  <span class="tl-task-meta">${escapeHtml(t.owner || "全體")}</span>
+                </div>
+                <div class="tl-task-name">${escapeHtml(t.title)}</div>
+                <div class="tl-task-meta">⏰ ${escapeHtml(dueText || "待定")}</div>
+              </div>
+            `;
+          }).join("");
+
+      return `
+        <div id="tl-node-${st.key}" class="tl-node">
+          <span class="tl-dot ${dotCls}"></span>
+          <div class="tl-card">
+            <div class="tl-card-head">
+              <span class="tl-time-tag" style="background:${st.tagBg};">${escapeHtml(st.timeLabel)} · ${escapeHtml(st.shortTitle)}</span>
+              <span class="tl-step-prog ${allDone ? "all-done" : ""}">${doneCount} / ${list.length} 完成</span>
+            </div>
+            <div class="tl-task-list">${itemsHtml}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
   function renderTasks() {
     renderTaskStats();
+    renderTimeline();
     const seedBanner = document.getElementById("seed-banner");
     const seedBannerText = document.getElementById("seed-banner-text");
     if (seedBanner && seedBannerText) {

@@ -625,7 +625,7 @@
     }
     .tl-track {
       position: relative;
-      padding-left: 28px;
+      padding-left: 118px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -633,7 +633,7 @@
     .tl-track::before {
       content: "";
       position: absolute;
-      left: 10px;
+      left: 98px;
       top: 10px;
       bottom: 10px;
       width: 4px;
@@ -642,6 +642,27 @@
     }
     .tl-node {
       position: relative;
+    }
+    .tl-date-left {
+      position: absolute;
+      left: -118px;
+      top: 8px;
+      width: 84px;
+      text-align: right;
+      line-height: 1.2;
+    }
+    .tl-date-main {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tl-date-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 2px;
     }
     .tl-dot {
       position: absolute;
@@ -1064,6 +1085,14 @@
 
       .gallery-grid { grid-template-columns: 1fr; }
       .gallery-item img { height: 220px; }
+
+      .tl-track { padding-left: 84px; }
+      .tl-track::before { left: 66px; }
+      .tl-dot { left: -25px; }
+      .tl-date-left { left: -84px; width: 56px; top: 10px; }
+      .tl-date-main { font-size: 0.78rem; }
+      .tl-date-sub { font-size: 0.68rem; }
+      .tl-task-list { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -1984,12 +2013,12 @@
   }
 
   const TIMELINE_STAGES = [
-    { key: "s1", seq: "第 1 站", shortTitle: "本週日急辦準備", timeLabel: "🗓️ 本週日（12/13 前）", dotCls: "urgent", tagBg: "#f7d2cc", ids: new Set(["T01", "T02", "T03", "T07"]) },
-    { key: "s2", seq: "第 2 站", shortTitle: "12/14 居服正式啟用", timeLabel: "🏥 12/14（週一）起", dotCls: "active", tagBg: "#dcecfb", ids: new Set(["T19", "T06", "T04"]) },
-    { key: "s3", seq: "第 3 站", shortTitle: "下週二前慈濟與會議", timeLabel: "📞 下週二前（12/15）", dotCls: "wait", tagBg: "#fbe5be", ids: new Set(["T05", "T16"]) },
-    { key: "s4", seq: "第 4 站", shortTitle: "公文核准＆大哥拍板", timeLabel: "🛒 下週三／公文核准後", dotCls: "decide", tagBg: "#f3dff6", ids: new Set(["T14", "T08", "T09", "T10", "T11", "T12", "T13", "T15"]) },
-    { key: "s5", seq: "第 5 站", shortTitle: "1 個月觀察與 1/5 就醫", timeLabel: "📅 12/14 ～ 2027/01/05", dotCls: "active", tagBg: "#cde5f5", ids: new Set(["T17", "T18"]) },
-    { key: "s6", seq: "新增項", shortTitle: "臨時／新增排程", timeLabel: "🆕 新增待辦事項", dotCls: "active", tagBg: "#eef3ef", ids: new Set() }
+    { key: "s1", seq: "第 1 站", dateMain: "12/13 前", dateSub: "本週日", shortTitle: "本週日急辦準備", timeLabel: "🗓️ 本週日（12/13 前）", dotCls: "urgent", tagBg: "#f7d2cc", ids: new Set(["T01", "T02", "T03", "T07"]) },
+    { key: "s2", seq: "第 2 站", dateMain: "12/14", dateSub: "週一啟用", shortTitle: "12/14 居服正式啟用", timeLabel: "🏥 12/14（週一）起", dotCls: "active", tagBg: "#dcecfb", ids: new Set(["T19", "T06", "T04"]) },
+    { key: "s3", seq: "第 3 站", dateMain: "12/15 前", dateSub: "下週二", shortTitle: "下週二前慈濟與會議", timeLabel: "📞 下週二前（12/15）", dotCls: "wait", tagBg: "#fbe5be", ids: new Set(["T05", "T16"]) },
+    { key: "s4", seq: "第 4 站", dateMain: "12/16 起", dateSub: "週三／公文", shortTitle: "公文核准＆大哥拍板", timeLabel: "🛒 下週三／公文核准後", dotCls: "decide", tagBg: "#f3dff6", ids: new Set(["T14", "T08", "T09", "T10", "T11", "T12", "T13", "T15"]) },
+    { key: "s5", seq: "第 5 站", dateMain: "12/14–1/5", dateSub: "觀察與就醫", shortTitle: "1 個月觀察與 1/5 就醫", timeLabel: "📅 12/14 ～ 2027/01/05", dotCls: "active", tagBg: "#cde5f5", ids: new Set(["T17", "T18"]) },
+    { key: "s6", seq: "新增項", dateMain: "待排程", dateSub: "臨時新增", shortTitle: "臨時／新增排程", timeLabel: "🆕 新增待辦事項", dotCls: "active", tagBg: "#eef3ef", ids: new Set() }
   ];
 
   function inferTimelineStageKey(t) {
@@ -2059,6 +2088,10 @@
 
       return `
         <div id="tl-node-${st.key}" class="tl-node">
+          <div class="tl-date-left">
+            <span class="tl-date-main">${escapeHtml(st.dateMain)}</span>
+            <span class="tl-date-sub">${escapeHtml(st.dateSub)}</span>
+          </div>
           <span class="tl-dot ${dotCls}"></span>
           <div class="tl-card">
             <div class="tl-card-head">

@@ -422,6 +422,90 @@
       align-items: center;
       gap: 8px;
     }
+    .actor-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .setup-panel {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 0 0 12px;
+      background: var(--surface-pure);
+      box-shadow: var(--pill-shadow);
+    }
+    .setup-panel[hidden] { display: none; }
+    .task-meta-details {
+      margin-top: 6px;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .task-meta-details summary {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: inline-block;
+    }
+    .med-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .med-slot-card {
+      background: var(--surface-pure);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      box-shadow: var(--pill-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .med-slot-card.med-choice {
+      border: 2px solid rgba(217, 119, 6, 0.28);
+      background: #fffdf9;
+    }
+    .med-slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .med-time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .med-time-pre { background: #dcecfb; color: #194b7a; }
+    .med-time-post { background: #d4ecd5; color: #1e5628; }
+    .med-time-night { background: #f3dff6; color: #5b2369; }
+    .med-drug-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .med-drug-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: #eef3ef;
+      color: var(--ink);
+    }
+    .med-drug-chip.warn { background: #fde6d8; color: #8c2d19; }
+    .med-slot-note {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
     .actor-select, .status-select {
       border: none;
       font-family: inherit;
@@ -1064,19 +1148,19 @@
       .hero-card h1 { font-size: 1.38rem; margin-bottom: 10px; }
       .meta-chip { font-size: 0.82rem; padding: 5px 11px; }
 
-      /* 4-column compact sticky tab bar: all 4 tabs visible on mobile */
+      /* 5-column compact sticky tab bar: all 5 tabs visible on mobile */
       .nav-sticky { top: 6px; margin-bottom: 14px; }
       .nav-track {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
-        padding: 6px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        padding: 6px 5px;
         border-radius: 20px;
       }
       .tab-btn {
-        padding: 7px 4px;
+        padding: 7px 2px;
         border-radius: 14px;
-        font-size: 0.78rem;
+        font-size: 0.72rem;
         line-height: 1.25;
         display: flex;
         flex-direction: column;
@@ -1141,6 +1225,63 @@
         text-align: left;
         flex: 0 0 auto;
         max-width: 38%;
+      }
+
+      /* Mobile compact task card layout */
+      #task-table tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+        padding: 12px 13px;
+      }
+      #task-table td {
+        border-bottom: none;
+        padding: 0;
+        text-align: left;
+        width: auto;
+        justify-content: flex-start;
+      }
+      #task-table td::before { display: none; }
+      #task-table td.td-status { order: 1; }
+      #task-table td.td-action { order: 2; margin-left: auto; }
+      #task-table td.td-title {
+        order: 3;
+        flex: 1 0 100%;
+        font-size: 0.96rem;
+        line-height: 1.4;
+        padding-top: 2px;
+      }
+      #task-table td.td-title br { display: none; }
+      #task-table td.td-title .cat-tag {
+        margin-bottom: 0;
+        margin-right: 6px;
+        vertical-align: 1px;
+      }
+      #task-table td.td-owner, #task-table td.td-due {
+        order: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.79rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        background: #f1f4f0;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      #task-table td.td-owner::before { display: inline; content: "👤"; font-size: 0.76rem; }
+      #task-table td.td-due::before { display: inline; content: "⏰"; font-size: 0.76rem; }
+      #task-table td.td-note {
+        order: 5;
+        flex: 1 0 100%;
+        display: block;
+        background: #f7f8f5;
+        padding: 7px 10px;
+        border-radius: 10px;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        line-height: 1.45;
       }
 
       /* Fee calculator mobile alignment */
@@ -1315,8 +1456,7 @@
       <h1>姑姑長照整合資訊網</h1>
       <div class="hero-meta">
         <span class="meta-chip">👨‍👦‍👦 共同照顧：大哥、經堯、慶榮、士弘</span>
-        <span class="meta-chip">🏥 達晨居家長照｜預計 115/12/14 啟用</span>
-        <span class="meta-chip">🔒 已去除敏感個資</span>
+        <span class="meta-chip">🏥 達晨居家長照｜115/12/14 開始</span>
       </div>
     </div>
   </header>
@@ -1326,19 +1466,23 @@
     <div class="nav-track" role="tablist">
       <button class="tab-btn active" data-tab="overview">
         <span class="tab-full">📌 總覽、行事曆與任務</span>
-        <span class="tab-short">📌<br>總覽日程</span>
+        <span class="tab-short">📌<br>總覽</span>
       </button>
       <button class="tab-btn" data-tab="contract">
         <span class="tab-full">📄 契約與費用試算</span>
-        <span class="tab-short">📄<br>契約試算</span>
+        <span class="tab-short">📄<br>契約</span>
       </button>
       <button class="tab-btn" data-tab="equipment">
         <span class="tab-full">🛠️ 設備、租借與圖解</span>
-        <span class="tab-short">🛠️<br>設備租借</span>
+        <span class="tab-short">🛠️<br>設備</span>
       </button>
       <button class="tab-btn" data-tab="fund">
         <span class="tab-full">💰 公基金與居服提醒</span>
-        <span class="tab-short">💰<br>公基金</span>
+        <span class="tab-short">💰<br>公帳</span>
+      </button>
+      <button class="tab-btn" data-tab="meds">
+        <span class="tab-full">💊 用藥紀錄</span>
+        <span class="tab-short">💊<br>用藥</span>
       </button>
     </div>
   </nav>
@@ -1381,7 +1525,7 @@
       <!-- IMPORTANT CALENDAR & CARE LOG -->
       <div class="card tint-blush" id="calendar-card">
         <div class="card-title">
-          <span class="title-pill"><span class="pebble peach"></span> 重要行事曆與照顧記事（回診・開會・突發狀況）</span>
+          <span class="title-pill"><span class="pebble peach"></span> 重要行事曆與照顧記事</span>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="pdf-hide">
             <button class="clay-btn accent" onclick="openEventModal(null)">➕ 新增行程／記事</button>
           </div>
@@ -1401,7 +1545,18 @@
       <!-- UNIFIED TASK TRACKER (Mode B: Google Sheets Sync) -->
       <div class="card tint-sky" id="task-tracker-card">
         <div class="card-title">
-          <span class="title-pill"><span class="pebble teal"></span> 家庭長照統一任務追蹤表</span>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <span class="title-pill"><span class="pebble teal"></span> 家庭長照統一任務追蹤表</span>
+            <div class="actor-inline pdf-hide">
+              <label for="actor-select" style="font-size:0.82rem;font-weight:700;color:var(--ink-soft);">目前操作人：</label>
+              <select id="actor-select" class="actor-select" onchange="saveActor(this.value)">
+                <option value="經堯">經堯</option>
+                <option value="慶榮">慶榮</option>
+                <option value="士弘">士弘</option>
+                <option value="大哥">大哥</option>
+              </select>
+            </div>
+          </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="pdf-hide">
             <button class="clay-btn" onclick="syncFromCloud(false)">🔄 立即同步</button>
             <button class="clay-btn accent" onclick="openTaskModal(null)">➕ 新增任務</button>
@@ -1415,19 +1570,12 @@
             <span id="sync-status-text">檢查雲端連線中...</span>
           </div>
           <div class="sync-controls">
-            <label for="actor-select" style="font-size:0.82rem;font-weight:700;color:var(--ink-soft);">目前操作人：</label>
-            <select id="actor-select" class="actor-select" onchange="saveActor(this.value)">
-              <option value="經堯">經堯</option>
-              <option value="慶榮">慶榮</option>
-              <option value="士弘">士弘</option>
-              <option value="大哥">大哥</option>
-            </select>
+            <button type="button" id="sync-setup-toggle" class="clay-btn" onclick="toggleSyncSetup()" aria-expanded="false">⚙️ Google Sheets 即時同步設定</button>
           </div>
         </div>
 
-        <details class="pdf-hide" id="sync-setup-details" style="margin:0 0 12px;">
-          <summary>⚙️ Google Sheets 即時同步設定（尚未綁定或需更換試算表網址請點此展開）</summary>
-          <div class="setup-grid">
+        <div class="setup-panel pdf-hide" id="sync-setup-panel" hidden>
+          <div class="setup-grid" style="margin-top:0;">
             <p style="margin:0; font-size:0.85rem; color:var(--ink-soft);">
               貼上由 <code>GoogleSheets_任務同步_Code.gs</code> 部署產生的 Apps Script「網頁應用程式網址」（結尾為 <code>/exec</code>），四位兄弟開啟同一份網頁即可即時雙向同步進度。（詳細圖文步驟請見資料夾內 <code>GoogleSheets_即時同步設定指南.md</code>）
             </p>
@@ -1440,7 +1588,7 @@
             </div>
             <div id="setup-msg" style="font-size:0.83rem; color:#1f4f4a; font-weight:700;"></div>
           </div>
-        </details>
+        </div>
 
         <div id="seed-banner" class="callout warn pdf-hide" style="display:none; margin:0 0 12px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
@@ -1489,6 +1637,15 @@
             <tbody id="task-tbody"></tbody>
           </table>
         </div>
+      </div>
+
+      <div id="task-timeline-card" class="card tint-sky">
+        <h2 class="card-title">
+          <span class="title-pill"><span class="pebble teal"></span> 執行任務時間軸</span>
+          <span style="font-size:0.82rem; color:var(--ink-soft); font-weight:600;">點擊任一階段或項目可快速前往切換狀態</span>
+        </h2>
+        <div id="tl-summary" class="tl-summary-strip"></div>
+        <div id="tl-track" class="tl-track"></div>
       </div>
 
       <div class="card tint-blush">
@@ -1563,15 +1720,6 @@
             </ul>
           </div>
         </div>
-      </div>
-
-      <div id="task-timeline-card" class="card tint-sky">
-        <h2 class="card-title">
-          <span class="title-pill"><span class="pebble teal"></span> 執行任務時間軸圖（與上方任務進度即時連動）</span>
-          <span style="font-size:0.82rem; color:var(--ink-soft); font-weight:600;">點擊任一階段或項目可快速前往切換狀態</span>
-        </h2>
-        <div id="tl-summary" class="tl-summary-strip"></div>
-        <div id="tl-track" class="tl-track"></div>
       </div>
     </section>
 
@@ -1895,6 +2043,186 @@
       </div>
     </section>
 
+    <!-- TAB 5: MEDICATION RECORD -->
+    <section id="tab-meds" class="tab-panel">
+      <div class="card tint-blush">
+        <h2 class="card-title"><span class="title-pill"><span class="pebble peach"></span> 當前用藥安全提醒與重點整併</span></h2>
+        <div class="callout warn" style="margin-top:0;">
+          <h4>🚨 止痛藥擇一與防跌警訊（急性腰痛｜11/3 ＆ 12/8 藥單）</h4>
+          <ul class="tight">
+            <li><strong>希樂葆 200mg（11/3 開立）：</strong>每天早餐飯後 1 粒，抗發炎止痛較穩定，且較不易造成頭暈嗜睡。</li>
+            <li><strong>妥美亭（12/8 開立，三餐飯後各半粒）：</strong>屬強中樞止痛藥，易頭暈、無力、想睡，<strong>極易發生二次跌倒（骨折風險極高）</strong>。</li>
+            <li><strong>切勿自行疊加：</strong>希樂葆與妥美亭切勿同時自行疊加至最大量，後續須由醫師評估保留哪一種。</li>
+          </ul>
+        </div>
+        <div class="callout info">
+          <h4>💩 腸胃排便用藥整併（避免重複服藥）</h4>
+          <ul class="tight">
+            <li><strong>氧化鎂（11/3 與 12/8 重複開立）：只能吃一份！</strong>依 12/8 劑量（三餐飯後各 2 粒，一天共 6 粒）。若大便變軟或出現腹瀉，減為三餐各 1 粒或暫停。</li>
+            <li><strong>清立飄（12/8 開立，睡前備用）：</strong>僅在「氧化鎂一天 6 粒仍超過 2～3 天沒排便」時於睡前加吃 2 粒；順利排便就停掉。</li>
+          </ul>
+        </div>
+        <div class="inner-slab">
+          <p style="margin:0 0 6px;font-weight:800;color:var(--ink);">🩺 基礎用藥（8/11 神經內科／心臟科）— 必須維持規律服用</p>
+          <ul class="tight">
+            <li><strong>脈優 5mg（降血壓）：</strong>每天早上飯後 1 粒，<strong>不可擅自停藥</strong>。</li>
+            <li><strong>美道普 200/50mg（治手抖／帕金森氏症）：</strong>三餐飯前 30～60 分鐘（空腹）各 1 粒，<strong>不可擅自停藥</strong>（停藥會更僵硬、加重腰部負擔與跌倒風險），且須避開牛奶、豆漿、蛋肉同時服用。</li>
+            <li><strong>杏銀 9.6mg（末梢循環）：</strong>每天早上飯後 1 粒（屬輔助性質，若覺藥量過多可先與醫師討論是否暫緩）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card tint-sky">
+        <h2 class="card-title"><span class="title-pill"><span class="pebble teal"></span> 每日 7 時段服藥時刻表（對照配藥盤擺藥）</span></h2>
+        <div class="med-slot-grid">
+          <div class="med-slot-card">
+            <div class="med-slot-head">
+              <span class="med-time-pill med-time-pre">🌅 早餐前（空腹）</span>
+            </div>
+            <div class="med-drug-list">
+              <span class="med-drug-chip">美道普 1 粒</span>
+            </div>
+            <div class="med-slot-note">飯前 30～60 分鐘吃，避免與牛奶、豆漿、蛋肉同時下肚。</div>
+          </div>
+
+          <div class="med-slot-card med-choice">
+            <div class="med-slot-head">
+              <span class="med-time-pill med-time-post">🍳 早餐飯後</span>
+              <span class="badge b-next">止痛藥擇一</span>
+            </div>
+            <div class="med-drug-list">
+              <span class="med-drug-chip">脈優 1 粒</span>
+              <span class="med-drug-chip">彌可保 1 粒</span>
+              <span class="med-drug-chip">氧化鎂 2 粒</span>
+              <span class="med-drug-chip warn">希樂葆 1 粒 或 妥美亭 0.5 粒</span>
+            </div>
+            <div class="med-slot-note">依醫師評估擇一止痛藥；杏銀 1 粒（若醫師同意可續服）。</div>
+          </div>
+
+          <div class="med-slot-card">
+            <div class="med-slot-head">
+              <span class="med-time-pill med-time-pre">☀️ 午餐前（空腹）</span>
+            </div>
+            <div class="med-drug-list">
+              <span class="med-drug-chip">美道普 1 粒</span>
+            </div>
+            <div class="med-slot-note">飯前 30～60 分鐘空腹服用。</div>
+          </div>
+
+          <div class="med-slot-card">
+            <div class="med-slot-head">
+              <span class="med-time-pill med-time-post">🍱 午餐飯後</span>
+            </div>
+            <div class="med-drug-list">
+              <span class="med-drug-chip">彌可保 1 粒</span>
+              <span class="med-drug-chip">氧化鎂 2 粒</span>
+              <span class="med-drug-chip warn">若吃妥美亭：0.5 粒</span>
+            </div>
+            <div class="med-slot-note">希樂葆只在早餐吃一次；僅在服用妥美亭時此餐加 0.5 粒。</div>
+          </div>
+
+          <div class="med-slot-card">
+            <div class="med-slot-head">
+              <span class="med-time-pill med-time-pre">🌆 晚餐前（空腹）</span>
+            </div>
+            <div class="med-drug-list">
+              <span class="med-drug-chip">美道普 1 粒</span>
+            </div>
+            <div class="med-slot-note">飯前 30～60 分鐘空腹服用。</div>
+          </div>
+
+          <div class="med-slot-card">
+            <div class="med-slot-head">
+              <span class="med-time-pill med-time-post">🍲 晚餐飯後</span>
+            </div>
+            <div class="med-drug-list">
+              <span class="med-drug-chip">彌可保 1 粒</span>
+              <span class="med-drug-chip">氧化鎂 2 粒</span>
+              <span class="med-drug-chip warn">若吃妥美亭：0.5 粒</span>
+            </div>
+            <div class="med-slot-note">若已出現軟便或腹瀉，氧化鎂應減為各 1 粒或暫停。</div>
+          </div>
+
+          <div class="med-slot-card">
+            <div class="med-slot-head">
+              <span class="med-time-pill med-time-night">🌙 睡前</span>
+              <span class="badge b-auto">備用</span>
+            </div>
+            <div class="med-drug-list">
+              <span class="med-drug-chip">清立飄 2 粒（備用）</span>
+            </div>
+            <div class="med-slot-note">氧化鎂吃滿一天 6 粒仍超過 2～3 天未排便才吃，排便正常則跳過。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tint-sage">
+        <h2 class="card-title"><span class="title-pill"><span class="pebble sky"></span> 藥單明細一覽（依科別與開立日期）</span></h2>
+        <div class="table-wrap">
+          <table class="resp-table">
+            <thead>
+              <tr>
+                <th>分類／開立日</th>
+                <th>藥名與規格</th>
+                <th>用法與劑量</th>
+                <th>用途與安全提醒</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge b-prog">基礎用藥 8/11</span></td>
+                <td><strong>脈優 5mg</strong></td>
+                <td>每日早餐飯後 1 粒</td>
+                <td>降血壓，必須維持規律服用、不可擅自停藥。</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-prog">基礎用藥 8/11</span></td>
+                <td><strong>美道普 200/50mg</strong></td>
+                <td>三餐飯前 30～60 分鐘各 1 粒</td>
+                <td>治手抖／帕金森氏症；不可擅停（否則更僵硬易跌倒），避開牛奶、豆漿、蛋肉同服。</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-prog">基礎用藥 8/11</span></td>
+                <td><strong>杏銀 9.6mg</strong></td>
+                <td>每日早餐飯後 1 粒</td>
+                <td>末梢循環輔助用藥；若覺藥量過多可先與醫師討論是否暫緩。</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-wait">腰痛修復 11/3</span></td>
+                <td><strong>彌可保 250mcg</strong></td>
+                <td>三餐飯後各 1 粒</td>
+                <td>維生素 B12 神經修復藥，可繼續規律服用。</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-wait">腰痛止痛 11/3</span></td>
+                <td><strong>希樂葆 200mg</strong></td>
+                <td>每日早餐飯後 1 粒</td>
+                <td>抗發炎止痛較穩定、較不易頭暈嗜睡；勿與妥美亭自行疊加。</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-next">腰痛止痛 12/8</span></td>
+                <td><strong>妥美亭</strong></td>
+                <td>三餐飯後各 0.5 粒</td>
+                <td>強中樞止痛藥，易頭暈、無力、想睡，極易二次跌倒（高骨折風險），須由醫師評估去留。</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-tzu">腸胃整併 12/8</span></td>
+                <td><strong>氧化鎂</strong></td>
+                <td>三餐飯後各 2 粒（每日 6 粒）</td>
+                <td>11/3 與 12/8 重複開立，只能吃一份！軟便或腹瀉時減為各 1 粒或暫停。</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-auto">腸胃備用 12/8</span></td>
+                <td><strong>清立飄</strong></td>
+                <td>睡前 2 粒（備用）</td>
+                <td>氧化鎂滿 6 粒仍 2～3 天未排便時加吃，順利排便即停。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </main>
 </div>
 
@@ -2022,22 +2350,22 @@
   const STATUS_OPTIONS = ["本週急辦", "進行中", "等回覆", "等公文", "洽慈濟", "待決議", "長期觀察", "已上線", "已完成"];
 
   const DEFAULT_TASKS = [
-    { id: "T01", status: "進行中", category: "設備採購", title: "購買配藥盤（大）、刮水刀、拖把組", owner: "經堯", due: "本週日", note: "買齊帶去供下週一（12/14）居服啟用清潔與日常服藥使用", isEquip: true, equipCat: "sun", equipSpec: "配藥盤（藥量分類）、浴室刮水刀防滑、拖把組" },
-    { id: "T02", status: "進行中", category: "設備採購", title: "帶現有靠背椅給姑姑試用", owner: "經堯", due: "本週日", note: "姑姑已先墊高椅子（須膝蓋撐90度才起得來），暫不新買、帶現有一組（約千元級）試用", isEquip: true, equipCat: "sun", equipSpec: "須膝蓋撐90度才能起身" },
-    { id: "T03", status: "本週急辦", category: "行政溝通", title: "向兩位姑姑說明居服範圍與前一天取消規定", owner: "經堯", due: "本週日", note: "說明週一三五 08:30–09:30（洗曬衣＋房廁掃拖＋陪伴），煮飯三姑可自理先不辦；提醒服務需前一天前取消，否則需支付車馬費 NT$ 200", isEquip: false },
-    { id: "T04", status: "進行中", category: "行政溝通", title: "初期公基金建帳與雲端照顧 SOP 整理", owner: "經堯", due: "12月起長期", note: "初期公基金由經堯記帳；彙整每次探視狀況為照顧 SOP", isEquip: false },
-    { id: "T06", status: "進行中", category: "外部申請", title: "將輔具購買補助與選型丟群組請專業團隊建議", owner: "慶榮", due: "公文核准前", note: "把助行器、洗澡椅、廁所護具等需求與尺寸丟群組，先請專業團隊提供補助與選型建議", isEquip: false },
-    { id: "T07", status: "等公文", category: "外部申請", title: "對接達晨居服單位與追蹤長照核准公文", owner: "慶榮", due: "12/14 啟用前", note: "已先跟居服打預防針（簽到不拍照、輪替不指定人員）；追蹤核准公文以利後續採購補助輔具", isEquip: false },
-    { id: "T16", status: "本週急辦", category: "會議決策", title: "協調下次四兄弟會議／工業區面談時間", owner: "全體", due: "本週五（12/18）", note: "本週五（12/18）四兄弟開會／工業區面談，共同討論監視器方案、床組尺寸與後續公基金分攤比例", isEquip: false },
-    { id: "T12", status: "待決議", category: "設備採購", title: "監視器方案（裝設否／位置／權限）", owner: "大哥／全體", due: "本週五開會確認（12/18）", note: "安裝位置、觀看權限與長輩隱私感受較複雜，本週五（12/18）四兄弟開會共同討論定案", isEquip: true, equipCat: "next", equipSpec: "安裝位置、觀看權限與長輩隱私" },
-    { id: "T13", status: "待決議", category: "設備採購", title: "床組（床墊、床單備品尺寸確認與採購）", owner: "全體", due: "本週五開會確認（12/18）", note: "本週五（12/18）開會一併確認床墊、床單備品尺寸與採購（居服每月協助洗一次棉被）", isEquip: true, equipCat: "next", equipSpec: "床墊與替換床單尺寸確認" },
-    { id: "T15", status: "待決議", category: "會議決策", title: "拍板後續公基金追加分攤比例", owner: "大哥／全體", due: "本週五開會確認（12/18）", note: "本週五（12/18）開會決定未來追加採「依過去財產分配比例」或「四戶平均分攤」；臨時性支出需經大家同意才可動用", isEquip: false },
-    { id: "T08", status: "本週急辦", category: "設備採購", title: "助行器／行走杖選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "公文已核准，週六在姑姑體力允許下帶公文到核准輔具行選購", isEquip: true, equipCat: "doc", equipSpec: "行走輔助（可對照輪管助行器＋彈簧腿圖解）" },
-    { id: "T09", status: "本週急辦", category: "設備採購", title: "洗澡椅（60cm）實測選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "先量浴室寬度並參考專業團隊選型建議，確認是否選洗澡兼便桶兩用款；週六在姑姑體力允許下帶公文赴核准輔具行實測選購", isEquip: true, equipCat: "doc", equipSpec: "須量浴室門寬（附輪款式總寬約 57–60cm）" },
-    { id: "T10", status: "本週急辦", category: "設備採購", title: "廁所護具／起身扶手評估與安裝", owner: "慶榮／全體", due: "星期日上午", note: "星期日上午評估起身扶手與浴室門檻（墩）動線，確認補助與選型；無補助再自行安裝", isEquip: true, equipCat: "doc", equipSpec: "如廁起身扶手與浴室門檻動線安全" },
-    { id: "T17", status: "進行中", category: "就醫陪伴", title: "1/5 陪同姑姑就醫", owner: "經堯", due: "2027/01/05", note: "兄弟自行陪同就醫「交通費自付」；僅在大家都沒空請居服陪同（BA14）時才動用公基金", isEquip: false },
-    { id: "T18", status: "長期觀察", category: "長期觀察", title: "居服啟用試行一個月磨合與自主能力觀察", owner: "全體／士弘支援探視", due: "12/14 起試行 1 個月", note: "初期一三五盡量有人陪同緩衝，留意五姑與三姑情緒；持續觀察兩位姑姑自主能力（包含煮飯現由三姑自理），滾動調整長照項目與補助", isEquip: false },
-    { id: "T19", status: "已上線", category: "長期觀察", title: "每週一、三、五 08:30–09:30 居服定期洗衣清潔", owner: "居服團隊", due: "12/14 起每週一三五", note: "簽到不拍照、非固定人員輪替；務必記得服務需前一天前取消，否則需支付車馬費 NT$ 200／次", isEquip: true, equipCat: "next", equipSpec: "每週一、三、五早上 1 小時（清潔＋洗衣＋陪伴）" }
+    { id: "T01", status: "進行中", category: "設備採購", title: "購買配藥盤（大）、刮水刀、拖把組", owner: "經堯", due: "本週日", note: "買齊供 12/14 居服清潔與日常服藥使用", isEquip: true, equipCat: "sun", equipSpec: "配藥盤（藥量分類）、浴室刮水刀防滑、拖把組" },
+    { id: "T02", status: "進行中", category: "設備採購", title: "帶現有靠背椅給姑姑試用", owner: "經堯", due: "本週日", note: "姑姑已先墊高椅子（須膝蓋撐90度起身），先帶現有一組試用", isEquip: true, equipCat: "sun", equipSpec: "須膝蓋撐90度才能起身" },
+    { id: "T03", status: "本週急辦", category: "行政溝通", title: "向兩位姑姑說明居服範圍與前一天取消規定", owner: "經堯", due: "本週日", note: "說明一三五 08:30–09:30（不含煮飯）；前一天前取消否則車馬費 $200", isEquip: false },
+    { id: "T04", status: "進行中", category: "行政溝通", title: "初期公基金建帳與雲端照顧 SOP 整理", owner: "經堯", due: "12月起長期", note: "初期公基金由經堯記帳，並彙整探視狀況為照顧 SOP", isEquip: false },
+    { id: "T06", status: "進行中", category: "外部申請", title: "將輔具購買補助與選型丟群組請專業團隊建議", owner: "慶榮", due: "公文核准前", note: "將助行器、洗澡椅、廁所護具尺寸需求丟群組請團隊建議", isEquip: false },
+    { id: "T07", status: "等公文", category: "外部申請", title: "對接達晨居服單位與追蹤長照核准公文", owner: "慶榮", due: "12/14 啟用前", note: "已溝通簽到不拍照、輪替不指定人員；追蹤核准公文", isEquip: false },
+    { id: "T16", status: "本週急辦", category: "會議決策", title: "協調下次四兄弟會議／工業區面談時間", owner: "全體", due: "本週五（12/18）", note: "本週五（12/18）四兄弟開會／工業區面談，定案 3 項待決議", isEquip: false },
+    { id: "T12", status: "待決議", category: "設備採購", title: "監視器方案（裝設否／位置／權限）", owner: "大哥／全體", due: "本週五開會確認（12/18）", note: "討論裝設否、位置、觀看權限與長輩隱私，本週五（12/18）定案", isEquip: true, equipCat: "next", equipSpec: "安裝位置、觀看權限與長輩隱私" },
+    { id: "T13", status: "待決議", category: "設備採購", title: "床組（床墊、床單備品尺寸確認與採購）", owner: "全體", due: "本週五開會確認（12/18）", note: "本週五（12/18）確認尺寸與多備一組床單（居服每月洗一次棉被）", isEquip: true, equipCat: "next", equipSpec: "床墊與替換床單尺寸確認" },
+    { id: "T15", status: "待決議", category: "會議決策", title: "拍板後續公基金追加分攤比例", owner: "大哥／全體", due: "本週五開會確認（12/18）", note: "本週五（12/18）決定「財產比例」或「四戶均分」；臨時支出須共識", isEquip: false },
+    { id: "T08", status: "本週急辦", category: "設備採購", title: "助行器／行走杖選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "公文已核准，週六視姑姑體力帶公文赴核准輔具行選購", isEquip: true, equipCat: "doc", equipSpec: "行走輔助（可對照輪管助行器＋彈簧腿圖解）" },
+    { id: "T09", status: "本週急辦", category: "設備採購", title: "洗澡椅（60cm）實測選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "先量浴室寬並確認是否選便桶兩用款；週六帶公文實測選購", isEquip: true, equipCat: "doc", equipSpec: "須量浴室門寬（附輪款式總寬約 57–60cm）" },
+    { id: "T10", status: "本週急辦", category: "設備採購", title: "廁所護具／起身扶手評估與安裝", owner: "慶榮／全體", due: "星期日上午", note: "週日上午評估起身扶手與浴室門檻動線，確認補助或自行安裝", isEquip: true, equipCat: "doc", equipSpec: "如廁起身扶手與浴室門檻動線安全" },
+    { id: "T17", status: "進行中", category: "就醫陪伴", title: "1/5 陪同姑姑就醫", owner: "經堯", due: "2027/01/05", note: "兄弟自行陪診交通費自付；皆無空請居服（BA14）才動用公基金", isEquip: false },
+    { id: "T18", status: "長期觀察", category: "長期觀察", title: "居服啟用試行一個月磨合與自主能力觀察", owner: "全體／士弘支援探視", due: "12/14 起試行 1 個月", note: "初期一三五盡量陪同緩衝，留意三五姑情緒與自主能力以滾動調整", isEquip: false },
+    { id: "T19", status: "已上線", category: "長期觀察", title: "每週一、三、五 08:30–09:30 居服定期洗衣清潔", owner: "居服團隊", due: "12/14 起每週一三五", note: "簽到不拍照、非固定輪替；前一天前取消否則車馬費 $200", isEquip: true, equipCat: "next", equipSpec: "每週一、三、五早上 1 小時（清潔＋洗衣＋陪伴）" }
   ];
 
   const DEFAULT_EVENTS = [
@@ -2353,25 +2681,25 @@
       const dueText = formatDisplayDate(t.due);
       const updatedTime = formatDisplayTime(t.updatedAt);
       const updatedInfo = (t.updatedBy || updatedTime)
-        ? `<div class="task-meta-note">最後更新：${escapeHtml(t.updatedBy || "")} ${escapeHtml(updatedTime)}</div>`
+        ? `<details class="task-meta-details"><summary>▸ 更新紀錄</summary><div class="task-meta-note">最後更新：${escapeHtml(t.updatedBy || "")} ${escapeHtml(updatedTime)}</div></details>`
         : "";
       const actionBtn = meta.group === "done"
         ? `<button class="clay-btn reopen-btn" onclick="reopenTask('${escapeHtml(t.id)}')">↩️ 恢復</button>`
         : `<button class="clay-btn done-btn" onclick="completeTask('${escapeHtml(t.id)}')">✅ 完成</button>`;
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>
+        <td class="td-status">
           <select class="status-select ${meta.cls} pdf-hide" onchange="quickStatusChange('${escapeHtml(t.id)}', this.value)">${opts}</select>
           <span class="badge ${meta.badge} print-only">${escapeHtml(t.status)}</span>
         </td>
-        <td>
+        <td class="td-title">
           <span class="cat-tag">${escapeHtml(t.category)}</span><br>
           <strong>${escapeHtml(t.title)}</strong>
         </td>
-        <td>${escapeHtml(t.owner)}</td>
-        <td>${escapeHtml(dueText)}</td>
-        <td>${escapeHtml(t.note)}${updatedInfo}</td>
-        <td class="pdf-hide" style="white-space:nowrap;">
+        <td class="td-owner">${escapeHtml(t.owner)}</td>
+        <td class="td-due">${escapeHtml(dueText)}</td>
+        <td class="td-note">${escapeHtml(t.note)}${updatedInfo}</td>
+        <td class="td-action pdf-hide" style="white-space:nowrap;">
           ${actionBtn}
         </td>
       `;
@@ -2809,6 +3137,20 @@
     return taskPromise;
   }
 
+  function toggleSyncSetup() {
+    const panel = document.getElementById("sync-setup-panel");
+    const btn = document.getElementById("sync-setup-toggle");
+    if (!panel) return;
+    const isHidden = panel.hasAttribute("hidden");
+    if (isHidden) {
+      panel.removeAttribute("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+    } else {
+      panel.setAttribute("hidden", "");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  }
+
   function showSetupMsg(msg) {
     const el = document.getElementById("setup-msg");
     if (el) el.textContent = msg;
@@ -2881,7 +3223,7 @@
   }
 
   // Auto-label existing static tables
-  ["contract", "fund"].forEach((id) => {
+  ["contract", "fund", "meds"].forEach((id) => {
     document.querySelectorAll(`#tab-${id} table.resp-table`).forEach((tbl, idx) => {
       if (!tbl.id) tbl.id = `tbl-${id}-${idx}`;
       applyTableLabels(tbl.id);

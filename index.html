@@ -2055,6 +2055,8 @@
   let eventCatFilter = "all";
   let equipCatFilter = "all";
   let lastSyncText = "";
+  let cloudWriteChain = Promise.resolve();
+  let pendingCloudOps = 0;
 
   function loadCachedEvents() {
     try {
@@ -2686,11 +2688,13 @@
       setSyncIndicator("", "本機模式（尚未設定 Google Sheets 同步網址）");
       return;
     }
+    if (pendingCloudOps > 0) return;
     setSyncIndicator("syncing", "正在與 Google Sheets 同步最新任務、行事曆與花費...");
     try {
       const sep = url.includes("?") ? "&" : "?";
       const res = await fetch(url + sep + "t=" + Date.now(), { method: "GET", redirect: "follow" });
       const data = await res.json();
+      if (pendingCloudOps > 0) return;
       if (!data || !data.ok) throw new Error((data && data.error) || "回傳格式錯誤");
       if (data.fundStats) {
         fundStats = data.fundStats;
@@ -2724,39 +2728,49 @@
     }
   }
 
-  async function pushTaskToCloud(action, extra) {
+  function pushTaskToCloud(action, extra) {
     const url = getApiUrl();
     if (!url) {
       setSyncIndicator("", "已儲存在本機瀏覽器（尚未綁定 Google Sheets，別人手機不會看到）");
-      return;
+      return Promise.resolve();
     }
-    setSyncIndicator("syncing", "正在寫入 Google Sheets...");
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action, ...extra }),
-        redirect: "follow"
-      });
-      const data = await res.json();
-      if (!data || !data.ok) throw new Error((data && data.error) || "寫入失敗");
-      if (Array.isArray(data.tasks) && data.tasks.length > 0) {
-        const specMap = new Map(DEFAULT_TASKS.map((d) => [d.id, d]));
-        tasks = data.tasks.map((ct) => ({ ...(specMap.get(ct.id) || {}), ...ct }));
-        saveCachedTasks(tasks);
-        renderTasks();
+    pendingCloudOps += 1;
+    setSyncIndicator("syncing", `正在排隊寫入 Google Sheets（${pendingCloudOps} 筆）...`);
+    const taskPromise = cloudWriteChain.then(async () => {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...extra }),
+          redirect: "follow"
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || "寫入失敗");
+        // Only overwrite local UI state when no newer local writes are still queued
+        if (pendingCloudOps <= 1) {
+          if (Array.isArray(data.tasks) && data.tasks.length > 0) {
+            const specMap = new Map(DEFAULT_TASKS.map((d) => [d.id, d]));
+            tasks = data.tasks.map((ct) => ({ ...(specMap.get(ct.id) || {}), ...ct }));
+            saveCachedTasks(tasks);
+            renderTasks();
+          }
+          if (Array.isArray(data.events)) {
+            events = data.events;
+            saveCachedEvents(events);
+            renderEvents();
+          }
+          lastSyncText = data.serverTime || formatNow();
+          setSyncIndicator("online", `已即時同步至 Google Sheets（${lastSyncText}）`);
+        }
+      } catch (err) {
+        setSyncIndicator("error", "寫入 Google Sheets 失敗（已先暫存本機）");
+        alert("寫入雲端失敗，已先幫你保存在目前裝置。請檢查網路或同步網址。\n錯誤：" + err.message);
+      } finally {
+        pendingCloudOps = Math.max(0, pendingCloudOps - 1);
       }
-      if (Array.isArray(data.events)) {
-        events = data.events;
-        saveCachedEvents(events);
-        renderEvents();
-      }
-      lastSyncText = data.serverTime || formatNow();
-      setSyncIndicator("online", `已即時同步至 Google Sheets（${lastSyncText}）`);
-    } catch (err) {
-      setSyncIndicator("error", "寫入 Google Sheets 失敗（已先暫存本機）");
-      alert("寫入雲端失敗，已先幫你保存在目前裝置。請檢查網路或同步網址。\n錯誤：" + err.message);
-    }
+    });
+    cloudWriteChain = taskPromise.catch(() => {});
+    return taskPromise;
   }
 
   function showSetupMsg(msg) {

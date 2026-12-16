@@ -3021,25 +3021,29 @@
   }
 
   // 【重要行事曆 ↔ 統一任務追蹤表 連動規則】
-  // 1. 既有關聯配對（1 對 1）：
+  // 1. 既有關聯配對（1 對 1 完整連動：標題／日期／負責人／說明）：
   //    - E04（陪同姑姑回診就醫）↔ T17
   //    - E05（本週五四兄弟開會確認待決議）↔ T16
   //    - E03（星期日上午廁所護具／起身扶手評估）↔ T10
-  // 2. 動態新建配對：
+  // 2. 群組／多任務關聯配對（1 對多連動：同步更新負責人）：
+  //    - E02（週六早上帶公文選購助行器／洗澡椅）→ 同步更新 T08、T09 的「主責／協作人」與時間軸顯示（保留各自輔具名稱與備註）。
+  //    - E01（達晨居家長照正式啟用）→ 同步更新 T19 的「主責／協作人」。
+  // 3. 動態新建配對：
   //    - 在行事曆新增記事並勾選「同步連動至任務追蹤表」時，會建立任務編號 `TE_<事件數字>`（如 E09 → TE09），日後兩邊皆可互相連動。
-  // 3. 同步欄位規則：
-  //    - 行事曆儲存時（若有勾選連動）：自動將行事曆的「標題、日期（預計時程）、負責人員、詳細說明」同步覆寫到對應任務，並即時寫入 Google Sheets。
-  //    - 任務彈窗儲存時（若有 1 對 1 關聯行事曆）：同步更新行事曆的「標題、負責人員、說明」（若預計時程為 YYYY/MM/DD 格式亦同步更新日期）。
   // 4. 不自動連動項目：
-  //    - E06（12/08 骨科）、E07（12/15 家醫科）、E08（12/17 訪視）屬已發生歷史記事，E01（12/14 居服啟用）與 E02（12/19 涵蓋 T08/T09 多項輔具）預設不勾選連動，避免覆寫個別細節；若有手動勾選才另建立任務。
+  //    - E06（12/08 骨科）、E07（12/15 家醫科）、E08（12/17 訪視）屬已發生歷史記事，預設不勾選連動；若有手動勾選才另建立任務。
   const EVENT_TASK_MAP = { E04: "T17", E05: "T16", E03: "T10" };
   const TASK_EVENT_MAP = { T17: "E04", T16: "E05", T10: "E03" };
+  const EVENT_SHARED_TASKS_MAP = { E02: ["T08", "T09"], E01: ["T19"] };
 
-  function findLinkedTaskId(evId) {
-    if (!evId) return "";
-    if (EVENT_TASK_MAP[evId]) return EVENT_TASK_MAP[evId];
+  function findLinkedTaskIds(evId) {
+    if (!evId) return { ids: [], sharedOnly: false };
+    if (EVENT_TASK_MAP[evId]) return { ids: [EVENT_TASK_MAP[evId]], sharedOnly: false };
+    if (EVENT_SHARED_TASKS_MAP[evId]) return { ids: EVENT_SHARED_TASKS_MAP[evId], sharedOnly: true };
     const teId = "TE" + evId.replace(/^E/, "");
-    return tasks.some((t) => t.id === teId) ? teId : "";
+    return tasks.some((t) => t.id === teId)
+      ? { ids: [teId], sharedOnly: false }
+      : { ids: [], sharedOnly: false };
   }
 
   function findLinkedEventId(taskId) {
@@ -3079,11 +3083,16 @@
     const syncCb = document.getElementById("em-synctask");
     const syncLbl = document.getElementById("em-synctask-label");
     if (syncCb && syncLbl) {
-      const linkedId = isNew ? "" : findLinkedTaskId(ev.id);
-      syncCb.checked = isNew ? true : Boolean(linkedId);
-      syncLbl.textContent = linkedId
-        ? `同步更新「家庭長照統一任務追蹤表」對應任務（${linkedId}）`
-        : "同步更新／建立「家庭長照統一任務追蹤表」連動項目";
+      const linkInfo = isNew ? { ids: [], sharedOnly: false } : findLinkedTaskIds(ev.id);
+      const hasLinked = linkInfo.ids.length > 0;
+      syncCb.checked = isNew ? true : hasLinked;
+      if (hasLinked && linkInfo.sharedOnly) {
+        syncLbl.textContent = `同步更新「家庭長照統一任務追蹤表」＆時間軸負責人（${linkInfo.ids.join("、")}）`;
+      } else if (hasLinked) {
+        syncLbl.textContent = `同步更新「家庭長照統一任務追蹤表」＆時間軸對應任務（${linkInfo.ids.join("、")}）`;
+      } else {
+        syncLbl.textContent = "同步更新／建立「家庭長照統一任務追蹤表」連動項目";
+      }
     }
     document.getElementById("em-delete-btn").style.display = isNew ? "none" : "inline-block";
     modal.classList.add("open");
@@ -3129,37 +3138,57 @@
     saveCachedEvents(events);
     renderEvents();
 
-    // 依規則同步更新／建立連動任務
+    // 依規則同步更新／建立連動任務（並立即重繪追蹤表與時間軸）
     const shouldSyncTask = !!(document.getElementById("em-synctask") && document.getElementById("em-synctask").checked);
-    let syncedTask = null;
+    const syncedTasksToPush = [];
     if (shouldSyncTask) {
-      const linkedId = findLinkedTaskId(updatedEv.id) || ("TE" + updatedEv.id.replace(/^E/, ""));
-      const tIdx = tasks.findIndex((x) => x.id === linkedId);
-      if (tIdx >= 0) {
-        syncedTask = {
-          ...tasks[tIdx],
-          title: updatedEv.title,
-          owner: updatedEv.owner,
-          due: updatedEv.date,
-          note: updatedEv.note,
-          updatedBy: actor,
-          updatedAt: formatNow()
-        };
-        tasks[tIdx] = syncedTask;
+      const linkInfo = findLinkedTaskIds(updatedEv.id);
+      if (linkInfo.ids.length > 0 && linkInfo.sharedOnly) {
+        // 1 對多關聯（如 E02 -> T08, T09）：同步負責人員，保留各別輔具名稱與說明
+        linkInfo.ids.forEach((tid) => {
+          const tIdx = tasks.findIndex((x) => x.id === tid);
+          if (tIdx >= 0) {
+            const syncedTask = {
+              ...tasks[tIdx],
+              owner: updatedEv.owner,
+              updatedBy: actor,
+              updatedAt: formatNow()
+            };
+            tasks[tIdx] = syncedTask;
+            syncedTasksToPush.push(syncedTask);
+          }
+        });
       } else {
-        syncedTask = {
-          id: linkedId,
-          status: "進行中",
-          category: eventCatToTaskCat(updatedEv.category),
-          title: updatedEv.title,
-          owner: updatedEv.owner,
-          due: updatedEv.date,
-          note: updatedEv.note,
-          isEquip: false,
-          updatedBy: actor,
-          updatedAt: formatNow()
-        };
-        tasks.push(syncedTask);
+        const linkedId = (linkInfo.ids[0]) || ("TE" + updatedEv.id.replace(/^E/, ""));
+        const tIdx = tasks.findIndex((x) => x.id === linkedId);
+        let syncedTask;
+        if (tIdx >= 0) {
+          syncedTask = {
+            ...tasks[tIdx],
+            title: updatedEv.title,
+            owner: updatedEv.owner,
+            due: updatedEv.date,
+            note: updatedEv.note,
+            updatedBy: actor,
+            updatedAt: formatNow()
+          };
+          tasks[tIdx] = syncedTask;
+        } else {
+          syncedTask = {
+            id: linkedId,
+            status: "進行中",
+            category: eventCatToTaskCat(updatedEv.category),
+            title: updatedEv.title,
+            owner: updatedEv.owner,
+            due: updatedEv.date,
+            note: updatedEv.note,
+            isEquip: false,
+            updatedBy: actor,
+            updatedAt: formatNow()
+          };
+          tasks.push(syncedTask);
+        }
+        syncedTasksToPush.push(syncedTask);
       }
       saveCachedTasks(tasks);
       renderTasks();
@@ -3167,8 +3196,8 @@
 
     closeEventModal();
     await pushTaskToCloud("upsert_event", { event: updatedEv, actor });
-    if (syncedTask) {
-      await pushTaskToCloud("upsert", { task: syncedTask, actor });
+    for (const st of syncedTasksToPush) {
+      await pushTaskToCloud("upsert", { task: st, actor });
     }
   }
 

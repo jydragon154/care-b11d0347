@@ -890,6 +890,10 @@
       font-size: 0.84rem;
       color: var(--ink-soft);
       line-height: 1.45;
+      white-space: pre-line;
+    }
+    .task-note-text {
+      white-space: pre-line;
     }
     .cal-edit-btn {
       flex: 0 0 auto;
@@ -2333,6 +2337,10 @@
       <label for="em-note">詳細說明與注意事項</label>
       <textarea id="em-note" rows="3" placeholder="記錄看診科別、時間、醫囑、突發處理結果或開會地點"></textarea>
     </div>
+    <div class="form-field" style="display:flex;align-items:center;gap:8px;">
+      <input type="checkbox" id="em-synctask" style="width:auto;" />
+      <label for="em-synctask" id="em-synctask-label" style="margin:0;">同步連動更新／建立「家庭長照統一任務追蹤表」項目</label>
+    </div>
     <div class="modal-actions">
       <button id="em-delete-btn" class="clay-btn" style="background:#f7d2cc;color:#7e251d;margin-right:auto;" onclick="deleteCurrentEvent()">🗑️ 刪除</button>
       <button class="clay-btn" onclick="closeEventModal()">取消</button>
@@ -2366,7 +2374,9 @@
     { id: "T09", status: "本週急辦", category: "設備採購", title: "洗澡椅（60cm）實測選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "先量浴室寬並確認是否選便桶兩用款；週六帶公文實測選購", isEquip: true, equipCat: "doc", equipSpec: "須量浴室門寬（附輪款式總寬約 57–60cm）" },
     { id: "T10", status: "本週急辦", category: "設備採購", title: "廁所護具／起身扶手評估與安裝", owner: "慶榮／全體", due: "星期日上午", note: "週日上午評估起身扶手與浴室門檻動線，確認補助或自行安裝", isEquip: true, equipCat: "doc", equipSpec: "如廁起身扶手與浴室門檻動線安全" },
     { id: "T20", status: "本週急辦", category: "用藥照護", title: "分藥盒配藥", owner: "慶榮", due: "星期日（12/20）", note: "協助分裝 7 時段配藥盒並提醒按時定量服藥（勿自行增減）", isEquip: false },
-    { id: "T17", status: "進行中", category: "就醫陪伴", title: "陪同姑姑就醫", owner: "經堯", due: "2027/01/05", note: "兄弟自行陪診交通費自付；皆無空請居服（BA14）才動用公基金", isEquip: false },
+    { id: "T17", status: "進行中", category: "就醫陪伴", title: "陪同姑姑回診就醫", owner: "經堯", due: "2027/01/05", note: "1.目前狀況
+2.榮總開立的是什麼，作用、有需要嗎？
+3.上次回診可以持續注射嗎？", isEquip: false },
     { id: "T18", status: "長期觀察", category: "長期觀察", title: "居服啟用試行一個月磨合與自主能力觀察", owner: "全體／士弘支援探視", due: "12/14 起試行 1 個月", note: "初期一三五盡量陪同緩衝，留意三五姑情緒與自主能力以滾動調整", isEquip: false },
     { id: "T19", status: "已上線", category: "長期觀察", title: "每週一、三、五 08:30–09:30 居服定期洗衣清潔", owner: "居服團隊", due: "12/14 起每週一三五", note: "簽到不拍照、非固定輪替；前一天前取消否則車馬費 $200", isEquip: true, equipCat: "next", equipSpec: "每週一、三、五早上 1 小時（清潔＋洗衣＋陪伴）" }
   ];
@@ -2379,7 +2389,9 @@
     { id: "E05", date: "2026/12/18", category: "會議決策", title: "本週五四兄弟開會確認 3 項待決議", owner: "全體", note: "討論定案：1.監視器方案 2.床組尺寸與採購 3.後續公基金追加分攤比例" },
     { id: "E02", date: "2026/12/19", category: "輔具與居服", title: "週六早上帶公文選購助行器／洗澡椅", owner: "慶榮／經堯", note: "公文已核准；在姑姑體力允許下於週六早上前往東大路一段或福康路特約輔具行實測選購" },
     { id: "E03", date: "2026/12/20", category: "輔具與居服", title: "星期日上午廁所護具／起身扶手評估", owner: "慶榮／全體", note: "星期日上午實地評估起身扶手與浴室門檻（墩）動線，確認補助與安裝方式" },
-    { id: "E04", date: "2027/01/05", category: "回診就醫", title: "陪同姑姑回診就醫", owner: "經堯", note: "兄弟自行陪同就醫（交通費自付）；僅大家都沒空須請居服陪同（BA14）時才動用公基金" }
+    { id: "E04", date: "2027/01/05", category: "回診就醫", title: "陪同姑姑回診就醫", owner: "經堯", note: "1.目前狀況
+2.榮總開立的是什麼，作用、有需要嗎？
+3.上次回診可以持續注射嗎？" }
   ];
 
   let tasks = loadCachedTasks();
@@ -2712,7 +2724,7 @@
         </td>
         <td class="td-owner">${escapeHtml(t.owner)}</td>
         <td class="td-due">${escapeHtml(dueText)}</td>
-        <td class="td-note">${escapeHtml(t.note)}${updatedInfo}</td>
+        <td class="td-note"><span class="task-note-text">${escapeHtml(t.note)}</span>${updatedInfo}</td>
         <td class="td-action pdf-hide" style="white-space:nowrap;">
           ${actionBtn}
         </td>
@@ -2888,6 +2900,30 @@
     renderTasks();
     closeTaskModal();
     await pushTaskToCloud("upsert", { task: updatedTask, actor });
+
+    // 反向連動規則：若此任務有 1 對 1 關聯的行事曆記事，一併同步標題、主責人、說明與有效日期
+    const linkedEvId = findLinkedEventId(updatedTask.id);
+    if (linkedEvId) {
+      const eIdx = events.findIndex((x) => x.id === linkedEvId);
+      if (eIdx >= 0) {
+        const evDue = /^\d{4}[\/-]\d{1,2}[\/-]\d{1,2}$/.test(updatedTask.due)
+          ? updatedTask.due.replace(/-/g, "/")
+          : events[eIdx].date;
+        const syncedEv = {
+          ...events[eIdx],
+          date: evDue,
+          title: updatedTask.title,
+          owner: updatedTask.owner,
+          note: updatedTask.note,
+          updatedBy: actor,
+          updatedAt: formatNow()
+        };
+        events[eIdx] = syncedEv;
+        saveCachedEvents(events);
+        renderEvents();
+        await pushTaskToCloud("upsert_event", { event: syncedEv, actor });
+      }
+    }
   }
 
   async function deleteCurrentTask() {
@@ -2988,11 +3024,53 @@
     }).join("");
   }
 
+  // 【重要行事曆 ↔ 統一任務追蹤表 連動規則】
+  // 1. 既有關聯配對（1 對 1）：
+  //    - E04（陪同姑姑回診就醫）↔ T17
+  //    - E05（本週五四兄弟開會確認待決議）↔ T16
+  //    - E03（星期日上午廁所護具／起身扶手評估）↔ T10
+  // 2. 動態新建配對：
+  //    - 在行事曆新增記事並勾選「同步連動至任務追蹤表」時，會建立任務編號 `TE_<事件數字>`（如 E09 → TE09），日後兩邊皆可互相連動。
+  // 3. 同步欄位規則：
+  //    - 行事曆儲存時（若有勾選連動）：自動將行事曆的「標題、日期（預計時程）、負責人員、詳細說明」同步覆寫到對應任務，並即時寫入 Google Sheets。
+  //    - 任務彈窗儲存時（若有 1 對 1 關聯行事曆）：同步更新行事曆的「標題、負責人員、說明」（若預計時程為 YYYY/MM/DD 格式亦同步更新日期）。
+  // 4. 不自動連動項目：
+  //    - E06（12/08 骨科）、E07（12/15 家醫科）、E08（12/17 訪視）屬已發生歷史記事，E01（12/14 居服啟用）與 E02（12/19 涵蓋 T08/T09 多項輔具）預設不勾選連動，避免覆寫個別細節；若有手動勾選才另建立任務。
+  const EVENT_TASK_MAP = { E04: "T17", E05: "T16", E03: "T10" };
+  const TASK_EVENT_MAP = { T17: "E04", T16: "E05", T10: "E03" };
+
+  function findLinkedTaskId(evId) {
+    if (!evId) return "";
+    if (EVENT_TASK_MAP[evId]) return EVENT_TASK_MAP[evId];
+    const teId = "TE" + evId.replace(/^E/, "");
+    return tasks.some((t) => t.id === teId) ? teId : "";
+  }
+
+  function findLinkedEventId(taskId) {
+    if (!taskId) return "";
+    if (TASK_EVENT_MAP[taskId]) return TASK_EVENT_MAP[taskId];
+    if (/^TE\d+$/.test(taskId)) {
+      const evId = "E" + taskId.slice(2);
+      return events.some((e) => e.id === evId) ? evId : "";
+    }
+    return "";
+  }
+
+  function eventCatToTaskCat(evCat) {
+    switch (evCat) {
+      case "回診就醫": return "就醫陪伴";
+      case "會議決策": return "會議決策";
+      case "輔具與居服": return "設備採購";
+      default: return "行政溝通";
+    }
+  }
+
   function openEventModal(id) {
     const modal = document.getElementById("event-modal");
     const isNew = !id;
+    const todayStr = formatNow().slice(0, 10);
     const ev = isNew
-      ? { id: "", date: formatNow().slice(0, 10), category: "回診就醫", title: "", owner: getActor(), note: "" }
+      ? { id: "", date: todayStr, category: "回診就醫", title: "", owner: getActor(), note: "" }
       : events.find((x) => x.id === id);
     if (!ev) return;
     document.getElementById("event-modal-title").textContent = isNew ? "➕ 新增行事曆／照顧記事" : `📝 修改記事（${ev.id}）`;
@@ -3002,6 +3080,15 @@
     document.getElementById("em-title").value = ev.title || "";
     document.getElementById("em-owner").value = ev.owner || "";
     document.getElementById("em-note").value = ev.note || "";
+    const syncCb = document.getElementById("em-synctask");
+    const syncLbl = document.getElementById("em-synctask-label");
+    if (syncCb && syncLbl) {
+      const linkedId = isNew ? "" : findLinkedTaskId(ev.id);
+      syncCb.checked = isNew ? true : Boolean(linkedId);
+      syncLbl.textContent = linkedId
+        ? `同步更新「家庭長照統一任務追蹤表」對應任務（${linkedId}）`
+        : "同步更新／建立「家庭長照統一任務追蹤表」連動項目";
+    }
     document.getElementById("em-delete-btn").style.display = isNew ? "none" : "inline-block";
     modal.classList.add("open");
   }
@@ -3045,8 +3132,48 @@
     }
     saveCachedEvents(events);
     renderEvents();
+
+    // 依規則同步更新／建立連動任務
+    const shouldSyncTask = !!(document.getElementById("em-synctask") && document.getElementById("em-synctask").checked);
+    let syncedTask = null;
+    if (shouldSyncTask) {
+      const linkedId = findLinkedTaskId(updatedEv.id) || ("TE" + updatedEv.id.replace(/^E/, ""));
+      const tIdx = tasks.findIndex((x) => x.id === linkedId);
+      if (tIdx >= 0) {
+        syncedTask = {
+          ...tasks[tIdx],
+          title: updatedEv.title,
+          owner: updatedEv.owner,
+          due: updatedEv.date,
+          note: updatedEv.note,
+          updatedBy: actor,
+          updatedAt: formatNow()
+        };
+        tasks[tIdx] = syncedTask;
+      } else {
+        syncedTask = {
+          id: linkedId,
+          status: "進行中",
+          category: eventCatToTaskCat(updatedEv.category),
+          title: updatedEv.title,
+          owner: updatedEv.owner,
+          due: updatedEv.date,
+          note: updatedEv.note,
+          isEquip: false,
+          updatedBy: actor,
+          updatedAt: formatNow()
+        };
+        tasks.push(syncedTask);
+      }
+      saveCachedTasks(tasks);
+      renderTasks();
+    }
+
     closeEventModal();
     await pushTaskToCloud("upsert_event", { event: updatedEv, actor });
+    if (syncedTask) {
+      await pushTaskToCloud("upsert", { task: syncedTask, actor });
+    }
   }
 
   async function deleteCurrentEvent() {

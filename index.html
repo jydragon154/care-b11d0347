@@ -1582,7 +1582,7 @@
             <input id="sheet-api-input" class="setup-input" type="url" placeholder="https://script.google.com/macros/s/xxxxxxxx/exec" />
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="clay-btn accent" onclick="saveSheetApiUrl()">💾 儲存網址並同步</button>
-              <button class="clay-btn" onclick="mergeDefaultsToCloud()">📤 補齊匯入預設 16 項任務（保留現有修改）</button>
+              <button class="clay-btn" onclick="mergeDefaultsToCloud()">📤 補齊匯入預設 17 項任務（保留現有修改）</button>
               <button class="clay-btn" onclick="resetLocalDefaults()">🔁 重設本機為預設任務</button>
               <button class="clay-btn" onclick="clearSheetApiUrl()">🧹 清除綁定網址</button>
             </div>
@@ -1606,7 +1606,8 @@
             <button class="clay-btn" data-tstatus="urgent" onclick="setTaskStatusFilter('urgent', this)">本週急辦</button>
             <button class="clay-btn" data-tstatus="wait" onclick="setTaskStatusFilter('wait', this)">等回覆／公文</button>
             <button class="clay-btn" data-tstatus="decide" onclick="setTaskStatusFilter('decide', this)">待決議</button>
-            <button class="clay-btn" data-tstatus="progress" onclick="setTaskStatusFilter('progress', this)">進行中／長期觀察</button>
+            <button class="clay-btn" data-tstatus="progress" onclick="setTaskStatusFilter('progress', this)">進行中</button>
+            <button class="clay-btn" data-tstatus="routine" onclick="setTaskStatusFilter('routine', this)">例行運作</button>
             <button class="clay-btn" data-tstatus="done" onclick="setTaskStatusFilter('done', this)">已完成</button>
             <button class="clay-btn" data-tstatus="all" onclick="setTaskStatusFilter('all', this)">全部</button>
           </div>
@@ -2046,28 +2047,28 @@
     <!-- TAB 5: MEDICATION RECORD -->
     <section id="tab-meds" class="tab-panel">
       <div class="card tint-blush">
-        <h2 class="card-title"><span class="title-pill"><span class="pebble peach"></span> 當前用藥安全提醒與重點整併</span></h2>
+        <h2 class="card-title"><span class="title-pill"><span class="pebble peach"></span> 當前用藥建議與安全重點</span></h2>
         <div class="callout warn" style="margin-top:0;">
-          <h4>🚨 止痛藥擇一與防跌警訊（急性腰痛｜11/3 ＆ 12/8 藥單）</h4>
+          <h4>🚨 止痛藥優先選擇與防跌警訊（11/3 ＆ 12/8 骨科）</h4>
           <ul class="tight">
-            <li><strong>希樂葆 200mg（11/3 開立）：</strong>每天早餐飯後 1 粒，抗發炎止痛較穩定，且較不易造成頭暈嗜睡。</li>
-            <li><strong>妥美亭（12/8 開立，三餐飯後各半粒）：</strong>屬強中樞止痛藥，易頭暈、無力、想睡，<strong>極易發生二次跌倒（骨折風險極高）</strong>。</li>
-            <li><strong>切勿自行疊加：</strong>希樂葆與妥美亭切勿同時自行疊加至最大量，後續須由醫師評估保留哪一種。</li>
+            <li><strong>建議優先用「希樂葆 200mg」（11/3 骨科）：</strong>每天早餐飯後 1 粒，或改用後續<strong>雅菁帶去看診所開立之止痛藥</strong>（抗發炎止痛較穩、較不易頭暈嗜睡）。</li>
+            <li><strong>妥美亭（12/8 骨科開立，三餐飯後各 0.5 粒）：</strong>副作用較多（易頭暈、無力、嗜睡），<strong>極易造成二次跌倒與骨折</strong>；<strong>切勿與希樂葆疊加</strong>，待回診由醫師評估去留。</li>
           </ul>
         </div>
         <div class="callout info">
-          <h4>💩 腸胃排便用藥整併（避免重複服藥）</h4>
+          <h4>💩 便祕用藥整併（12/15 澄清家醫科｜避免重複服藥）</h4>
           <ul class="tight">
-            <li><strong>氧化鎂（11/3 與 12/8 重複開立）：只能吃一份！</strong>依 12/8 劑量（三餐飯後各 2 粒，一天共 6 粒）。若大便變軟或出現腹瀉，減為三餐各 1 粒或暫停。</li>
-            <li><strong>清立飄（12/8 開立，睡前備用）：</strong>僅在「氧化鎂一天 6 粒仍超過 2～3 天沒排便」時於睡前加吃 2 粒；順利排便就停掉。</li>
+            <li><strong>氧化鎂（11/3 與 12/15 重複開立，只能吃一份！）：</strong>建議先依 <strong>12/15 家醫科劑量</strong>固定吃（三餐飯後各 2 粒，每日 6 粒）；若排便有改善（變軟或腹瀉）即可減量或暫停。</li>
+            <li><strong>清立飄（12/15 家醫科，睡前備用）：</strong>氧化鎂滿 6 粒仍超過 2～3 天未排便才於睡前加吃 2 粒；排便順暢即停。</li>
           </ul>
         </div>
         <div class="inner-slab">
-          <p style="margin:0 0 6px;font-weight:800;color:var(--ink);">🩺 基礎用藥（8/11 神經內科／心臟科）— 必須維持規律服用</p>
+          <p style="margin:0 0 6px;font-weight:800;color:var(--ink);">🩺 基礎用藥（8/11 中國醫開立）— 須再向姑姑確認實際狀況</p>
           <ul class="tight">
-            <li><strong>脈優 5mg（降血壓）：</strong>每天早上飯後 1 粒，<strong>不可擅自停藥</strong>。</li>
-            <li><strong>美道普 200/50mg（治手抖／帕金森氏症）：</strong>三餐飯前 30～60 分鐘（空腹）各 1 粒，<strong>不可擅自停藥</strong>（停藥會更僵硬、加重腰部負擔與跌倒風險），且須避開牛奶、豆漿、蛋肉同時服用。</li>
-            <li><strong>杏銀 9.6mg（末梢循環）：</strong>每天早上飯後 1 粒（屬輔助性質，若覺藥量過多可先與醫師討論是否暫緩）。</li>
+            <li><strong>脈優 5mg（降血壓）：</strong>每日早餐飯後 1 粒（不可擅自停藥）。</li>
+            <li><strong>美道普 200/50mg（治手抖／帕金森氏症）：</strong>三餐飯前 30～60 分鐘空腹各 1 粒（不可擅停，且避開牛奶、豆漿、蛋肉同時下肚）。</li>
+            <li><strong>杏銀 9.6mg（末梢循環）：</strong>每日早餐飯後 1 粒（輔助性質，可與醫師討論是否保留）。</li>
+            <li><strong>⚠️ 家族確認備註：</strong>8/11 應為中國醫開立之處方，目前實際服藥情形與是否續服，須再向姑姑詢問確認；並提醒<strong>切勿不準時服藥或自行增減藥量</strong>。</li>
           </ul>
         </div>
       </div>
@@ -2094,9 +2095,9 @@
               <span class="med-drug-chip">脈優 1 粒</span>
               <span class="med-drug-chip">彌可保 1 粒</span>
               <span class="med-drug-chip">氧化鎂 2 粒</span>
-              <span class="med-drug-chip warn">希樂葆 1 粒 或 妥美亭 0.5 粒</span>
+              <span class="med-drug-chip warn">建議希樂葆 1 粒（或妥美亭 0.5 粒擇一）</span>
             </div>
-            <div class="med-slot-note">依醫師評估擇一止痛藥；杏銀 1 粒（若醫師同意可續服）。</div>
+            <div class="med-slot-note">優先選用 11/3 希樂葆或雅菁帶診所開止痛藥（8/11 中國醫藥方另與姑姑確認）。</div>
           </div>
 
           <div class="med-slot-card">
@@ -2118,7 +2119,7 @@
               <span class="med-drug-chip">氧化鎂 2 粒</span>
               <span class="med-drug-chip warn">若吃妥美亭：0.5 粒</span>
             </div>
-            <div class="med-slot-note">希樂葆只在早餐吃一次；僅在服用妥美亭時此餐加 0.5 粒。</div>
+            <div class="med-slot-note">希樂葆只在早餐吃一次；排便有改善時氧化鎂可減量。</div>
           </div>
 
           <div class="med-slot-card">
@@ -2140,7 +2141,7 @@
               <span class="med-drug-chip">氧化鎂 2 粒</span>
               <span class="med-drug-chip warn">若吃妥美亭：0.5 粒</span>
             </div>
-            <div class="med-slot-note">若已出現軟便或腹瀉，氧化鎂應減為各 1 粒或暫停。</div>
+            <div class="med-slot-note">若已出現軟便或腹瀉，氧化鎂可減為各 1 粒或暫停。</div>
           </div>
 
           <div class="med-slot-card">
@@ -2151,7 +2152,7 @@
             <div class="med-drug-list">
               <span class="med-drug-chip">清立飄 2 粒（備用）</span>
             </div>
-            <div class="med-slot-note">氧化鎂吃滿一天 6 粒仍超過 2～3 天未排便才吃，排便正常則跳過。</div>
+            <div class="med-slot-note">氧化鎂滿 6 粒仍超過 2～3 天未排便才吃，排便順暢則跳過。</div>
           </div>
         </div>
       </div>
@@ -2165,57 +2166,57 @@
                 <th>分類／開立日</th>
                 <th>藥名與規格</th>
                 <th>用法與劑量</th>
-                <th>用途與安全提醒</th>
+                <th>用途與用藥建議</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="badge b-prog">基礎用藥 8/11</span></td>
+                <td><span class="badge b-prog">8/11 中國醫</span></td>
                 <td><strong>脈優 5mg</strong></td>
                 <td>每日早餐飯後 1 粒</td>
-                <td>降血壓，必須維持規律服用、不可擅自停藥。</td>
+                <td>降血壓（不可擅停）；8/11 中國醫處方，須再向姑姑確認服藥狀況。</td>
               </tr>
               <tr>
-                <td><span class="badge b-prog">基礎用藥 8/11</span></td>
+                <td><span class="badge b-prog">8/11 中國醫</span></td>
                 <td><strong>美道普 200/50mg</strong></td>
                 <td>三餐飯前 30～60 分鐘各 1 粒</td>
-                <td>治手抖／帕金森氏症；不可擅停（否則更僵硬易跌倒），避開牛奶、豆漿、蛋肉同服。</td>
+                <td>治手抖／帕金森氏症（不可擅停、避開奶豆蛋肉）；8/11 中國醫處方，須再向姑姑確認。</td>
               </tr>
               <tr>
-                <td><span class="badge b-prog">基礎用藥 8/11</span></td>
+                <td><span class="badge b-prog">8/11 中國醫</span></td>
                 <td><strong>杏銀 9.6mg</strong></td>
                 <td>每日早餐飯後 1 粒</td>
-                <td>末梢循環輔助用藥；若覺藥量過多可先與醫師討論是否暫緩。</td>
+                <td>末梢循環輔助用藥；8/11 中國醫處方，須再確認是否續服。</td>
               </tr>
               <tr>
-                <td><span class="badge b-wait">腰痛修復 11/3</span></td>
+                <td><span class="badge b-wait">11/3 骨科</span></td>
                 <td><strong>彌可保 250mcg</strong></td>
                 <td>三餐飯後各 1 粒</td>
                 <td>維生素 B12 神經修復藥，可繼續規律服用。</td>
               </tr>
               <tr>
-                <td><span class="badge b-wait">腰痛止痛 11/3</span></td>
+                <td><span class="badge b-wait">11/3 骨科</span></td>
                 <td><strong>希樂葆 200mg</strong></td>
                 <td>每日早餐飯後 1 粒</td>
-                <td>抗發炎止痛較穩定、較不易頭暈嗜睡；勿與妥美亭自行疊加。</td>
+                <td>建議優先採用（或改用雅菁帶看診所開之止痛藥），抗發炎止痛且不易頭暈。</td>
               </tr>
               <tr>
-                <td><span class="badge b-next">腰痛止痛 12/8</span></td>
+                <td><span class="badge b-next">12/8 骨科</span></td>
                 <td><strong>妥美亭</strong></td>
                 <td>三餐飯後各 0.5 粒</td>
-                <td>強中樞止痛藥，易頭暈、無力、想睡，極易二次跌倒（高骨折風險），須由醫師評估去留。</td>
+                <td>12/8 澄清骨科開立，副作用較多（頭暈、嗜睡、易二次跌倒），切勿與希樂葆疊加。</td>
               </tr>
               <tr>
-                <td><span class="badge b-tzu">腸胃整併 12/8</span></td>
+                <td><span class="badge b-tzu">12/15 家醫科</span></td>
                 <td><strong>氧化鎂</strong></td>
                 <td>三餐飯後各 2 粒（每日 6 粒）</td>
-                <td>11/3 與 12/8 重複開立，只能吃一份！軟便或腹瀉時減為各 1 粒或暫停。</td>
+                <td>11/3 與 12/15 重複開立，只能吃一份！依 12/15 家醫科劑量先固定吃，有改善即可減量。</td>
               </tr>
               <tr>
-                <td><span class="badge b-auto">腸胃備用 12/8</span></td>
+                <td><span class="badge b-auto">12/15 家醫科</span></td>
                 <td><strong>清立飄</strong></td>
                 <td>睡前 2 粒（備用）</td>
-                <td>氧化鎂滿 6 粒仍 2～3 天未排便時加吃，順利排便即停。</td>
+                <td>12/15 家醫科開立；氧化鎂滿 6 粒仍 2～3 天未排便時加吃，順暢即停。</td>
               </tr>
             </tbody>
           </table>
@@ -2268,6 +2269,7 @@
           <option value="會議決策">會議決策</option>
           <option value="行政溝通">行政溝通</option>
           <option value="就醫陪伴">就醫陪伴</option>
+          <option value="用藥照護">用藥照護</option>
           <option value="長期觀察">長期觀察</option>
         </select>
       </div>
@@ -2363,13 +2365,17 @@
     { id: "T08", status: "本週急辦", category: "設備採購", title: "助行器／行走杖選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "公文已核准，週六視姑姑體力帶公文赴核准輔具行選購", isEquip: true, equipCat: "doc", equipSpec: "行走輔助（可對照輪管助行器＋彈簧腿圖解）" },
     { id: "T09", status: "本週急辦", category: "設備採購", title: "洗澡椅（60cm）實測選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "先量浴室寬並確認是否選便桶兩用款；週六帶公文實測選購", isEquip: true, equipCat: "doc", equipSpec: "須量浴室門寬（附輪款式總寬約 57–60cm）" },
     { id: "T10", status: "本週急辦", category: "設備採購", title: "廁所護具／起身扶手評估與安裝", owner: "慶榮／全體", due: "星期日上午", note: "週日上午評估起身扶手與浴室門檻動線，確認補助或自行安裝", isEquip: true, equipCat: "doc", equipSpec: "如廁起身扶手與浴室門檻動線安全" },
+    { id: "T20", status: "本週急辦", category: "用藥照護", title: "12/20 分藥盒配藥", owner: "慶榮", due: "星期日（12/20）", note: "協助分裝 7 時段配藥盒並提醒按時定量服藥（勿自行增減）", isEquip: false },
     { id: "T17", status: "進行中", category: "就醫陪伴", title: "1/5 陪同姑姑就醫", owner: "經堯", due: "2027/01/05", note: "兄弟自行陪診交通費自付；皆無空請居服（BA14）才動用公基金", isEquip: false },
     { id: "T18", status: "長期觀察", category: "長期觀察", title: "居服啟用試行一個月磨合與自主能力觀察", owner: "全體／士弘支援探視", due: "12/14 起試行 1 個月", note: "初期一三五盡量陪同緩衝，留意三五姑情緒與自主能力以滾動調整", isEquip: false },
     { id: "T19", status: "已上線", category: "長期觀察", title: "每週一、三、五 08:30–09:30 居服定期洗衣清潔", owner: "居服團隊", due: "12/14 起每週一三五", note: "簽到不拍照、非固定輪替；前一天前取消否則車馬費 $200", isEquip: true, equipCat: "next", equipSpec: "每週一、三、五早上 1 小時（清潔＋洗衣＋陪伴）" }
   ];
 
   const DEFAULT_EVENTS = [
+    { id: "E06", date: "2026/12/08", category: "回診就醫", title: "澄清骨科回診（骨裂・第 3 次 X 光・針劑）", owner: "全體", note: "確診骨裂，第 3 次 X 光、施打約 NT$ 8,000 針劑並開立「妥美亭」；前兩次 X 光分別照腰部（彰化推拿要求）與脖子" },
     { id: "E01", date: "2026/12/14", category: "輔具與居服", title: "達晨居家長照正式啟用", owner: "居服團隊／全體", note: "每週一、三、五 08:30–09:30 清潔洗衣與陪伴；服務需前一天前取消否則收車馬費 NT$ 200" },
+    { id: "E07", date: "2026/12/15", category: "回診就醫", title: "澄清家醫科看診（便祕）", owner: "全體", note: "因便祕就診澄清家醫科，調整氧化鎂（三餐飯後各 2 粒）與清立飄備用處方" },
+    { id: "E08", date: "2026/12/17", category: "突發狀況", title: "四姑無法下床行動・慶榮訪視與用藥告誡", owner: "慶榮", note: "1.行動力變差、負面情緒影響三姑（三姑曾提議請看護並搬去大姑家） 2.自主能力變弱但仍可下床，先評估是否增加長照時數，若惡化再請整日看護 3.用藥不準時且自行增減藥量，已口頭告誡" },
     { id: "E05", date: "2026/12/18", category: "會議決策", title: "本週五四兄弟開會確認 3 項待決議", owner: "全體", note: "討論定案：1.監視器方案 2.床組尺寸與採購 3.後續公基金追加分攤比例" },
     { id: "E02", date: "2026/12/19", category: "輔具與居服", title: "週六早上帶公文選購助行器／洗澡椅", owner: "慶榮／經堯", note: "公文已核准；在姑姑體力允許下於週六早上前往東大路一段或福康路特約輔具行實測選購" },
     { id: "E03", date: "2026/12/20", category: "輔具與居服", title: "星期日上午廁所護具／起身扶手評估", owner: "慶榮／全體", note: "星期日上午實地評估起身扶手與浴室門檻（墩）動線，確認補助與安裝方式" },
@@ -2457,7 +2463,7 @@
       case "洽慈濟": return { cls: "st-tzu", badge: "b-tzu", group: "wait" };
       case "待決議": return { cls: "st-decide", badge: "b-decide", group: "decide" };
       case "長期觀察":
-      case "已上線": return { cls: "st-obs", badge: "b-auto", group: "progress" };
+      case "已上線": return { cls: "st-obs", badge: "b-auto", group: "routine" };
       case "已完成": return { cls: "st-done", badge: "b-done", group: "done" };
       default: return { cls: "st-obs", badge: "b-auto", group: "progress" };
     }
@@ -2493,7 +2499,7 @@
   function renderTaskStats() {
     const wrap = document.getElementById("task-stats");
     if (!wrap) return;
-    const counts = { all: tasks.length, urgent: 0, wait: 0, decide: 0, progress: 0, done: 0 };
+    const counts = { all: tasks.length, urgent: 0, wait: 0, decide: 0, progress: 0, routine: 0, done: 0 };
     tasks.forEach((t) => {
       const g = statusMeta(t.status).group;
       if (counts[g] !== undefined) counts[g] += 1;
@@ -2503,7 +2509,8 @@
       <span class="stat-pill" style="background:#f7d2cc;color:#7e251d;">🔥 本週急辦 <strong>${counts.urgent}</strong></span>
       <span class="stat-pill" style="background:#fbe5be;color:#7c4a08;">⏳ 等公文／慈濟 <strong>${counts.wait}</strong></span>
       <span class="stat-pill" style="background:#f3dff6;color:#5b2369;">🗳️ 待決議 <strong>${counts.decide}</strong></span>
-      <span class="stat-pill" style="background:#dcecfb;color:#194b7a;">👀 進行中／觀察 <strong>${counts.progress}</strong></span>
+      <span class="stat-pill" style="background:#dcecfb;color:#194b7a;">👀 進行中 <strong>${counts.progress}</strong></span>
+      <span class="stat-pill" style="background:#e8e6e0;color:#475569;">🔄 例行運作 <strong>${counts.routine}</strong></span>
       <span class="stat-pill" style="background:#d4ecd5;color:#1e5628;">✅ 已完成 <strong>${counts.done}</strong></span>
     `;
   }
@@ -2512,7 +2519,7 @@
     { key: "s1", seq: "第 1 站", dateMain: "12/13 前", dateSub: "本週日", shortTitle: "啟用前準備與行政溝通", timeLabel: "🗓️ 12/13 前（本週日）", dotCls: "urgent", tagBg: "#f7d2cc", ids: new Set(["T01", "T02", "T03", "T07"]) },
     { key: "s2", seq: "第 2 站", dateMain: "12/14", dateSub: "週一啟用", shortTitle: "12/14 居服啟用與建帳", timeLabel: "🏥 12/14（週一）起", dotCls: "active", tagBg: "#dcecfb", ids: new Set(["T19", "T06", "T04"]) },
     { key: "s3", seq: "第 3 站", dateMain: "本週五", dateSub: "12/18", shortTitle: "四兄弟開會與 3 項決議", timeLabel: "🗳️ 本週五（12/18）開會決議", dotCls: "decide", tagBg: "#f3dff6", ids: new Set(["T16", "T12", "T13", "T15"]) },
-    { key: "s4", seq: "第 4 站", dateMain: "本週六～日", dateSub: "12/19–20", shortTitle: "輔具選購與廁所護具評估", timeLabel: "🛒 本週六（12/19）＆週日（12/20）", dotCls: "urgent", tagBg: "#fbe5be", ids: new Set(["T08", "T09", "T10"]) },
+    { key: "s4", seq: "第 4 站", dateMain: "本週六～日", dateSub: "12/19–20", shortTitle: "輔具選購、扶手評估與配藥", timeLabel: "🛒 本週六（12/19）＆週日（12/20）", dotCls: "urgent", tagBg: "#fbe5be", ids: new Set(["T08", "T09", "T10", "T20"]) },
     { key: "s5", seq: "第 5 站", dateMain: "12/14–1/5", dateSub: "觀察與就醫", shortTitle: "1 個月觀察與 1/5 就醫", timeLabel: "📅 12/14 ～ 2027/01/05", dotCls: "active", tagBg: "#cde5f5", ids: new Set(["T17", "T18"]) },
     { key: "s6", seq: "新增項", dateMain: "待排程", dateSub: "臨時新增", shortTitle: "臨時／新增排程", timeLabel: "🆕 新增待辦事項", dotCls: "active", tagBg: "#eef3ef", ids: new Set() }
   ];
@@ -2525,7 +2532,7 @@
     if (due.includes("本週日")) return "s1";
     if (due.includes("12/14") && !due.includes("1 個月")) return "s2";
     if (due.includes("本週五") || due.includes("12/18") || t.status === "待決議") return "s3";
-    if (due.includes("週六") || due.includes("12/19") || due.includes("星期日")) return "s4";
+    if (due.includes("週六") || due.includes("12/19") || due.includes("12/20") || due.includes("星期日")) return "s4";
     if (due.includes("2027") || due.includes("1 月") || due.includes("1個月") || t.status === "長期觀察") return "s5";
     return "s6";
   }
@@ -2545,8 +2552,10 @@
 
     sumEl.innerHTML = visibleStages.map((st) => {
       const list = grouped.get(st.key) || [];
-      const doneCount = list.filter((x) => statusMeta(x.status).group === "done").length;
-      const allDone = list.length > 0 && doneCount === list.length;
+      const trackable = list.filter((x) => statusMeta(x.status).group !== "routine");
+      const doneCount = trackable.filter((x) => statusMeta(x.status).group === "done").length;
+      const allDone = trackable.length > 0 && doneCount === trackable.length;
+      const progLabel = trackable.length === 0 ? "🔄 持續運作中" : `已完成 ${doneCount} / ${trackable.length}`;
       return `
         <div class="tl-step-box" onclick="document.getElementById('tl-node-${st.key}').scrollIntoView({behavior:'smooth',block:'center'})">
           <div class="tl-step-top">
@@ -2554,26 +2563,29 @@
             <span>${allDone ? "✅" : "▶"}</span>
           </div>
           <div class="tl-step-title">${escapeHtml(st.shortTitle)}</div>
-          <span class="tl-step-prog ${allDone ? "all-done" : ""}">已完成 ${doneCount} / ${list.length}</span>
+          <span class="tl-step-prog ${allDone ? "all-done" : ""}">${progLabel}</span>
         </div>
       `;
     }).join("");
 
     trackEl.innerHTML = visibleStages.map((st) => {
       const list = grouped.get(st.key) || [];
-      const doneCount = list.filter((x) => statusMeta(x.status).group === "done").length;
-      const allDone = list.length > 0 && doneCount === list.length;
+      const trackable = list.filter((x) => statusMeta(x.status).group !== "routine");
+      const doneCount = trackable.filter((x) => statusMeta(x.status).group === "done").length;
+      const allDone = trackable.length > 0 && doneCount === trackable.length;
+      const progBadge = trackable.length === 0 ? "🔄 持續運作中" : `${doneCount} / ${trackable.length} 完成`;
       const dotCls = allDone ? "done" : st.dotCls;
       const itemsHtml = list.length === 0
         ? `<div style="font-size:0.84rem;color:var(--ink-soft);">此階段目前無排定項目。</div>`
         : list.map((t) => {
             const meta = statusMeta(t.status);
             const isDone = meta.group === "done";
+            const isRoutine = meta.group === "routine";
             const dueText = formatDisplayDate(t.due);
             return `
               <div class="tl-task-item ${isDone ? "is-done" : ""}" onclick="goTab('overview', 'task-tracker-card')" title="點擊回到上方任務表切換狀態">
                 <div class="tl-task-top">
-                  <span class="badge ${meta.badge}">${escapeHtml(t.status)}</span>
+                  <span class="badge ${meta.badge}">${escapeHtml(t.status)}${isRoutine ? "（免結案）" : ""}</span>
                   <span class="tl-task-meta">${escapeHtml(t.owner || "全體")}</span>
                 </div>
                 <div class="tl-task-name">${escapeHtml(t.title)}</div>
@@ -2592,7 +2604,7 @@
           <div class="tl-card">
             <div class="tl-card-head">
               <span class="tl-time-tag" style="background:${st.tagBg};">${escapeHtml(st.timeLabel)} · ${escapeHtml(st.shortTitle)}</span>
-              <span class="tl-step-prog ${allDone ? "all-done" : ""}">${doneCount} / ${list.length} 完成</span>
+              <span class="tl-step-prog ${allDone ? "all-done" : ""}">${progBadge}</span>
             </div>
             <div class="tl-task-list">${itemsHtml}</div>
           </div>
@@ -2650,7 +2662,7 @@
 
     const filtered = tasks.filter((t) => {
       const g = statusMeta(t.status).group;
-      if (taskStatusFilter === "todo" && g === "done") return false;
+      if (taskStatusFilter === "todo" && (g === "done" || g === "routine")) return false;
       if (taskStatusFilter !== "all" && taskStatusFilter !== "todo" && g !== taskStatusFilter) return false;
       if (taskOwnerFilter !== "all") {
         if (!(t.owner || "").includes(taskOwnerFilter)) return false;
@@ -2685,7 +2697,9 @@
         : "";
       const actionBtn = meta.group === "done"
         ? `<button class="clay-btn reopen-btn" onclick="reopenTask('${escapeHtml(t.id)}')">↩️ 恢復</button>`
-        : `<button class="clay-btn done-btn" onclick="completeTask('${escapeHtml(t.id)}')">✅ 完成</button>`;
+        : meta.group === "routine"
+          ? `<span class="badge b-auto" title="持續運作項目不需按完成">🔄 持續運作</span>`
+          : `<button class="clay-btn done-btn" onclick="completeTask('${escapeHtml(t.id)}')">✅ 完成</button>`;
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td class="td-status">

@@ -1541,6 +1541,7 @@
           <button class="clay-btn" data-ecat="突發狀況" onclick="setEventCatFilter('突發狀況', this)">突發狀況</button>
           <button class="clay-btn" data-ecat="會議決策" onclick="setEventCatFilter('會議決策', this)">會議決策</button>
           <button class="clay-btn" data-ecat="輔具與居服" onclick="setEventCatFilter('輔具與居服', this)">輔具與居服</button>
+          <button class="clay-btn" data-ecat="用藥照護" onclick="setEventCatFilter('用藥照護', this)">用藥照護</button>
           <button class="clay-btn" data-ecat="其他記事" onclick="setEventCatFilter('其他記事', this)">其他記事</button>
         </div>
         <div id="calendar-list" class="cal-list"></div>
@@ -1662,7 +1663,7 @@
           <ul class="tight">
             <li><strong>照顧對象與互動原則：</strong>現階段以<strong>四姑</strong>為主、同時兼顧<strong>三姑</strong>的感受與溝通，並留意<strong>五姑</strong>對長輩情緒與居服接受度的影響。</li>
             <li><strong>不切死單一專責、相互補位：</strong>大家共同分擔，先以「試行一個月、且戰且走」觀察長輩與居服團隊的磨合狀況。</li>
-            <li><strong>輔具選購與評估原則：</strong>公文已核准，週六由<strong>慶榮／經堯</strong>在姑姑體力允許下帶公文至核准輔具行選購助行器／行走杖與洗澡椅；廁所護具／起身扶手於<strong>星期日上午</strong>評估與安裝。</li>
+            <li><strong>輔具選購與評估原則：</strong>公文已核准，週六視姑姑體力帶公文至核准輔具行選購助行器／行走杖與洗澡椅；星期日上午評估廁所護具／起身扶手（目前負責人員與進度依上方行事曆與追蹤表即時為準）。</li>
             <li><strong>居家煮飯暫緩與觀察調整：</strong>目前<strong>三姑尚能自理煮飯，暫不辦理申請</strong>；未來持續觀察兩位姑姑的自主能力，再滾動調整長照服務項目及補助申請。</li>
             <li><strong>長照觀念溝通：</strong>持續開導長輩「花小錢省大錢」，避免為了省洗棉被等小錢而跌倒花大錢就醫；另提醒兩位姑姑<strong>服務需前一天前取消，否則需支付車馬費 NT$ 200</strong>。</li>
             <li><strong>就醫交通費與公帳規則：</strong>兄弟自行陪同就醫「交通費自付」；僅在大家都沒空、須請居服人員陪同就醫時才動用公基金。其他有臨時性的支出，需經大家同意才可以動用公基金。</li>
@@ -1679,52 +1680,11 @@
       </div>
 
       <div class="card tint-sage">
-        <h2 class="card-title"><span class="title-pill"><span class="pebble sky"></span> 四位兄弟近期分工與行動清單</span></h2>
-        <div class="role-grid">
-          <div class="role-card">
-            <div class="role-head">
-              <span class="role-avatar" style="background:var(--sky);">堯</span>
-              <h4>經堯（二哥）</h4>
-            </div>
-            <ul class="tight">
-              <li><strong>本週日：</strong>買配藥盤、刮水刀、拖把組；帶現有一組靠背椅給姑姑試用。</li>
-              <li><strong>週六輔具採買：</strong>與慶榮共同在姑姑體力允許下，帶已核准公文選購助行器／行走杖與洗澡椅（60cm）。</li>
-              <li><strong>1/5（預定）：</strong>陪同姑姑就醫。</li>
-              <li><strong>行政記帳：</strong>負責初期公基金記帳與雲端照顧 SOP 整理；向姑姑說明居服工作範圍。</li>
-            </ul>
-          </div>
-          <div class="role-card">
-            <div class="role-head">
-              <span class="role-avatar" style="background:var(--sage);">慶</span>
-              <h4>慶榮</h4>
-            </div>
-            <ul class="tight">
-              <li><strong>長照窗口：</strong>持續對接達晨居服與長照專員、追蹤公文與輔具補助建議。</li>
-              <li><strong>週六採買＆週日評估：</strong>與經堯於週六帶公文選購助行器與洗澡椅；星期日上午共同評估廁所護具／起身扶手。</li>
-              <li><strong>磨合緩衝：</strong>已先跟居服單位打預防針，協助收集雙方回饋。</li>
-            </ul>
-          </div>
-          <div class="role-card">
-            <div class="role-head">
-              <span class="role-avatar" style="background:var(--peach);">士</span>
-              <h4>士弘</h4>
-            </div>
-            <ul class="tight">
-              <li><strong>適應期支援：</strong>配合於平日晚上或假日探視，觀察姑姑自主能力與收集相處回饋。</li>
-              <li><strong>會議協調：</strong>本週五（12/18）與全體開會／工業區面談討論待決議事項。</li>
-            </ul>
-          </div>
-          <div class="role-card">
-            <div class="role-head">
-              <span class="role-avatar" style="background:var(--blush);">哥</span>
-              <h4>大哥（待同步）</h4>
-            </div>
-            <ul class="tight">
-              <li><strong>本週五開會拍板：</strong>共同確認監視器裝設、床組尺寸與後續公基金分攤比例。</li>
-              <li><strong>會議時間：</strong>本週五（12/18）與全體共同開會定案。</li>
-            </ul>
-          </div>
-        </div>
+        <h2 class="card-title">
+          <span class="title-pill"><span class="pebble sky"></span> 四位兄弟近期分工與行動清單</span>
+          <span style="font-size:0.8rem;color:var(--ink-soft);font-weight:600;">已與上方行事曆／任務追蹤表即時連動</span>
+        </h2>
+        <div id="role-grid" class="role-grid"></div>
       </div>
     </section>
 
@@ -2321,6 +2281,7 @@
           <option value="突發狀況">突發狀況</option>
           <option value="會議決策">會議決策</option>
           <option value="輔具與居服">輔具與居服</option>
+          <option value="用藥照護">用藥照護</option>
           <option value="其他記事">其他記事</option>
         </select>
       </div>
@@ -2370,9 +2331,9 @@
     { id: "T12", status: "待決議", category: "設備採購", title: "監視器方案（裝設否／位置／權限）", owner: "大哥／全體", due: "本週五開會確認（12/18）", note: "討論裝設否、位置、觀看權限與長輩隱私，本週五（12/18）定案", isEquip: true, equipCat: "next", equipSpec: "安裝位置、觀看權限與長輩隱私" },
     { id: "T13", status: "待決議", category: "設備採購", title: "床組（床墊、床單備品尺寸確認與採購）", owner: "全體", due: "本週五開會確認（12/18）", note: "本週五（12/18）確認尺寸與多備一組床單（居服每月洗一次棉被）", isEquip: true, equipCat: "next", equipSpec: "床墊與替換床單尺寸確認" },
     { id: "T15", status: "待決議", category: "會議決策", title: "拍板後續公基金追加分攤比例", owner: "大哥／全體", due: "本週五開會確認（12/18）", note: "本週五（12/18）決定「財產比例」或「四戶均分」；臨時支出須共識", isEquip: false },
-    { id: "T08", status: "本週急辦", category: "設備採購", title: "助行器／行走杖選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "公文已核准，週六視姑姑體力帶公文赴核准輔具行選購", isEquip: true, equipCat: "doc", equipSpec: "行走輔助（可對照輪管助行器＋彈簧腿圖解）" },
-    { id: "T09", status: "本週急辦", category: "設備採購", title: "洗澡椅（60cm）實測選購", owner: "慶榮／經堯", due: "公文已核准（週六）", note: "先量浴室寬並確認是否選便桶兩用款；週六帶公文實測選購", isEquip: true, equipCat: "doc", equipSpec: "須量浴室門寬（附輪款式總寬約 57–60cm）" },
-    { id: "T10", status: "本週急辦", category: "設備採購", title: "廁所護具／起身扶手評估與安裝", owner: "慶榮／全體", due: "星期日上午", note: "週日上午評估起身扶手與浴室門檻動線，確認補助或自行安裝", isEquip: true, equipCat: "doc", equipSpec: "如廁起身扶手與浴室門檻動線安全" },
+    { id: "T08", status: "本週急辦", category: "設備採購", title: "助行器／行走杖選購", owner: "經堯", due: "公文已核准（週六）", note: "公文已核准，週六視姑姑體力帶公文赴核准輔具行選購", isEquip: true, equipCat: "doc", equipSpec: "行走輔助（可對照輪管助行器＋彈簧腿圖解）" },
+    { id: "T09", status: "本週急辦", category: "設備採購", title: "洗澡椅（60cm）實測選購", owner: "經堯", due: "公文已核准（週六）", note: "先量浴室寬並確認是否選便桶兩用款；週六帶公文實測選購", isEquip: true, equipCat: "doc", equipSpec: "須量浴室門寬（附輪款式總寬約 57–60cm）" },
+    { id: "T10", status: "本週急辦", category: "設備採購", title: "廁所護具／起身扶手評估與安裝", owner: "慶榮", due: "星期日上午", note: "週日上午評估起身扶手與浴室門檻動線，確認補助或自行安裝", isEquip: true, equipCat: "doc", equipSpec: "如廁起身扶手與浴室門檻動線安全" },
     { id: "T20", status: "本週急辦", category: "用藥照護", title: "分藥盒配藥", owner: "慶榮", due: "星期日（12/20）", note: "協助分裝 7 時段配藥盒並提醒按時定量服藥（勿自行增減）", isEquip: false },
     { id: "T17", status: "進行中", category: "就醫陪伴", title: "陪同姑姑回診就醫", owner: "經堯", due: "2027/01/05", note: "1.目前狀況\n2.榮總開立的是什麼，作用、有需要嗎？\n3.上次回診可以持續注射嗎？", isEquip: false },
     { id: "T18", status: "長期觀察", category: "長期觀察", title: "居服啟用試行一個月磨合與自主能力觀察", owner: "全體／士弘支援探視", due: "12/14 起試行 1 個月", note: "初期一三五盡量陪同緩衝，留意三五姑情緒與自主能力以滾動調整", isEquip: false },
@@ -2385,8 +2346,9 @@
     { id: "E07", date: "2026/12/15", category: "回診就醫", title: "澄清家醫科看診（便祕）", owner: "全體", note: "因便祕就診澄清家醫科，調整氧化鎂（三餐飯後各 2 粒）與清立飄備用處方" },
     { id: "E08", date: "2026/12/17", category: "突發狀況", title: "四姑無法下床行動・慶榮訪視與用藥告誡", owner: "慶榮", note: "1.行動力變差、負面情緒影響三姑（三姑曾提議請看護並搬去大姑家） 2.自主能力變弱但仍可下床，先評估是否增加長照時數，若惡化再請整日看護 3.用藥不準時且自行增減藥量，已口頭告誡" },
     { id: "E05", date: "2026/12/18", category: "會議決策", title: "本週五四兄弟開會確認 3 項待決議", owner: "全體", note: "討論定案：1.監視器方案 2.床組尺寸與採購 3.後續公基金追加分攤比例" },
-    { id: "E02", date: "2026/12/19", category: "輔具與居服", title: "週六早上帶公文選購助行器／洗澡椅", owner: "慶榮／經堯", note: "公文已核准；在姑姑體力允許下於週六早上前往東大路一段或福康路特約輔具行實測選購" },
-    { id: "E03", date: "2026/12/20", category: "輔具與居服", title: "星期日上午廁所護具／起身扶手評估", owner: "慶榮／全體", note: "星期日上午實地評估起身扶手與浴室門檻（墩）動線，確認補助與安裝方式" },
+    { id: "E02", date: "2026/12/19", category: "輔具與居服", title: "週六早上帶公文選購助行器／洗澡椅", owner: "經堯", note: "公文已核准；在姑姑體力允許下於週六早上前往東大路一段或福康路特約輔具行實測選購" },
+    { id: "E03", date: "2026/12/20", category: "輔具與居服", title: "星期日上午廁所護具／起身扶手評估", owner: "慶榮", note: "星期日上午實地評估起身扶手與浴室門檻（墩）動線，確認補助與安裝方式" },
+    { id: "E09", date: "2026/12/20", category: "用藥照護", title: "分藥盒配藥", owner: "慶榮", note: "協助分裝 7 時段配藥盒並提醒按時定量服藥（勿自行增減）" },
     { id: "E04", date: "2027/01/05", category: "回診就醫", title: "陪同姑姑回診就醫", owner: "經堯", note: "1.目前狀況\n2.榮總開立的是什麼，作用、有需要嗎？\n3.上次回診可以持續注射嗎？" }
   ];
 
@@ -2621,9 +2583,56 @@
     }).join("");
   }
 
+  function renderRoleCards() {
+    const wrap = document.getElementById("role-grid");
+    if (!wrap) return;
+    const members = [
+      { key: "經堯", label: "經堯（二哥）", avatar: "堯", bg: "var(--sky)" },
+      { key: "慶榮", label: "慶榮", avatar: "慶", bg: "var(--sage)" },
+      { key: "士弘", label: "士弘", avatar: "士", bg: "var(--peach)" },
+      { key: "大哥", label: "大哥", avatar: "哥", bg: "var(--blush)" }
+    ];
+    wrap.innerHTML = members.map((m) => {
+      const related = tasks.filter((t) => {
+        const ow = String(t.owner || "");
+        return ow.includes(m.key) || ow.includes("全體");
+      });
+      const personalActive = related.filter((t) => !String(t.owner || "").includes("全體") && statusMeta(t.status).group !== "done");
+      const sharedActive = related.filter((t) => String(t.owner || "").includes("全體") && statusMeta(t.status).group !== "done");
+      const activeItems = [...personalActive, ...sharedActive];
+      const doneItems = related.filter((t) => statusMeta(t.status).group === "done" && !String(t.owner || "").includes("全體"));
+
+      const activeHtml = activeItems.map((t) => {
+        const isShared = String(t.owner || "").includes("全體");
+        const dueText = formatDisplayDate(t.due) || "待排";
+        const tag = isShared ? `（${escapeHtml(t.owner)}）` : "";
+        return `<li><strong>${escapeHtml(dueText)}｜${escapeHtml(t.status)}：</strong>${escapeHtml(t.title)}${tag}</li>`;
+      }).join("");
+
+      const doneHtml = doneItems.length > 0
+        ? `<li style="color:var(--ink-soft);"><strong>✅ 已完成 ${doneItems.length} 項：</strong>${doneItems.map((d) => escapeHtml(d.title)).join("、")}</li>`
+        : "";
+
+      const listHtml = (activeHtml || doneHtml)
+        ? (activeHtml + doneHtml)
+        : `<li style="color:var(--ink-soft);">目前暫無待辦項目。</li>`;
+
+      return `
+        <div class="role-card">
+          <div class="role-head">
+            <span class="role-avatar" style="background:${m.bg};">${m.avatar}</span>
+            <h4>${m.label}</h4>
+          </div>
+          <ul class="tight">${listHtml}</ul>
+        </div>
+      `;
+    }).join("");
+  }
+
   function renderTasks() {
     renderTaskStats();
     renderTimeline();
+    renderRoleCards();
     const seedBanner = document.getElementById("seed-banner");
     const seedBannerText = document.getElementById("seed-banner-text");
     if (seedBanner && seedBannerText) {
@@ -2959,6 +2968,7 @@
       case "突發狀況": return "cal-cat-emerg";
       case "會議決策": return "cal-cat-meet";
       case "輔具與居服": return "cal-cat-equip";
+      case "用藥照護": return "cal-cat-med";
       default: return "cal-cat-other";
     }
   }
@@ -3025,15 +3035,18 @@
   //    - E04（陪同姑姑回診就醫）↔ T17
   //    - E05（本週五四兄弟開會確認待決議）↔ T16
   //    - E03（星期日上午廁所護具／起身扶手評估）↔ T10
+  //    - E09（分藥盒配藥）↔ T20
   // 2. 群組／多任務關聯配對（1 對多連動：同步更新負責人）：
   //    - E02（週六早上帶公文選購助行器／洗澡椅）→ 同步更新 T08、T09 的「主責／協作人」與時間軸顯示（保留各自輔具名稱與備註）。
   //    - E01（達晨居家長照正式啟用）→ 同步更新 T19 的「主責／協作人」。
   // 3. 動態新建配對：
-  //    - 在行事曆新增記事並勾選「同步連動至任務追蹤表」時，會建立任務編號 `TE_<事件數字>`（如 E09 → TE09），日後兩邊皆可互相連動。
-  // 4. 不自動連動項目：
+  //    - 在行事曆新增記事並勾選「同步連動至任務追蹤表」時，會建立任務編號 `TE_<事件數字>`（如 E10 → TE10），日後兩邊皆可互相連動。
+  // 4. 下方衍生區塊自動連動：
+  //    - 任務追蹤表每次變更，皆會即時重繪「執行任務時間軸」、「四位兄弟近期分工與行動清單」與「Tab 3 設備採購進度表」，只改一處即可全頁一致。
+  // 5. 不自動連動項目：
   //    - E06（12/08 骨科）、E07（12/15 家醫科）、E08（12/17 訪視）屬已發生歷史記事，預設不勾選連動；若有手動勾選才另建立任務。
-  const EVENT_TASK_MAP = { E04: "T17", E05: "T16", E03: "T10" };
-  const TASK_EVENT_MAP = { T17: "E04", T16: "E05", T10: "E03" };
+  const EVENT_TASK_MAP = { E04: "T17", E05: "T16", E03: "T10", E09: "T20" };
+  const TASK_EVENT_MAP = { T17: "E04", T16: "E05", T10: "E03", T20: "E09" };
   const EVENT_SHARED_TASKS_MAP = { E02: ["T08", "T09"], E01: ["T19"] };
 
   function findLinkedTaskIds(evId) {
@@ -3061,6 +3074,7 @@
       case "回診就醫": return "就醫陪伴";
       case "會議決策": return "會議決策";
       case "輔具與居服": return "設備採購";
+      case "用藥照護": return "用藥照護";
       default: return "行政溝通";
     }
   }
@@ -3501,15 +3515,19 @@
   }
 
   function copyLineSummary() {
-    const text = `【姑姑長照重點整理（12/11 會議＋達晨契約）】
-1. 服務啟用：12/14（週一）起，每週一、三、五 08:30–09:30（洗曬衣物、房廁掃拖＋互動陪伴；非固定人員輪替，簽到不拍照）。目前三姑可自理煮飯暫不辦理，未來持續觀察自主能力再調整申請。
-2. 契約預估月費：依契約附件四 BA13×6（186元）、BA14×2（218元）、BA15×14（434元）、BA20×14（392元），每月使用給付額度 7,720 元、一般戶 16% 自付合計約 1,230 元（每月10日前繳前月；服務需前一天前取消，否則需支付車馬費200元）。
-3. 近期分工與採購：
-   - 經堯：週日買配藥盤/刮水刀/拖把組、帶靠背椅試用、說明居服範圍；週六與慶榮帶公文選購助行器／洗澡椅；1/5陪診；初期公基金記帳。
-   - 慶榮：對接達晨與長照公文；週六與經堯選購助行器與洗澡椅；星期日上午評估廁所護具／起身扶手。
-   - 士弘：配合適應期探視，本週五（12/18）與全體開會／工業區面談。
-4. 公基金：自行陪診交通費自付；臨時性支出需經大家同意才可動用（明細記於雲端公基金記帳本）。
-5. 本週五（12/18）四兄弟開會共同確認：監視器方案、床組尺寸與採購、後續公基金分攤方式。`;
+    const activeBy = (name) => tasks
+      .filter((t) => statusMeta(t.status).group !== "done" && (String(t.owner || "").includes(name) || String(t.owner || "").includes("全體")))
+      .map((t) => `${t.title}（${formatDisplayDate(t.due) || t.status}）`)
+      .join("、") || "暫無待辦";
+    const text = `【姑姑長照重點整理（最新即時分工）】
+1. 服務啟用：12/14（週一）起，每週一、三、五 08:30–09:30（洗曬衣物、房廁掃拖＋互動陪伴；非固定人員輪替，簽到不拍照）。目前三姑可自理煮飯暫不辦理。
+2. 契約預估月費：依契約附件四 BA13×6（186元）、BA14×2（218元）、BA15×14（434元）、BA20×14（392元），每月給付額度 7,720 元、一般戶 16% 自付合計約 1,230 元（服務需前一天前取消，否則收車馬費200元）。
+3. 最新待辦分工：
+   - 經堯：${activeBy("經堯")}
+   - 慶榮：${activeBy("慶榮")}
+   - 士弘：${activeBy("士弘")}
+   - 大哥：${activeBy("大哥")}
+4. 公基金：自行陪診交通費自付；臨時性支出需經大家同意才可動用（明細記於雲端公基金記帳本）。`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => alert("已複製 LINE 群組重點摘要，可直接貼上！"));

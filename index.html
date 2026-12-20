@@ -1093,6 +1093,80 @@
       .gallery-video-item { grid-template-columns: 1fr; }
     }
 
+    /* Duty Roster (Weekday 5d + Weekend) & LINE PNG Generator */
+    .duty-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff9ec;
+      border-left: 5px solid #e6a23c;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      box-shadow: var(--pill-shadow);
+    }
+    .duty-ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .duty-select, .duty-input {
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 5px 8px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .duty-select { cursor: pointer; }
+    .duty-input { width: 100%; min-width: 125px; box-sizing: border-box; font-weight: 500; }
+    .duty-row-cur { background: #fffbf0 !important; }
+    .duty-mem-大哥 { background: #fbe2e0 !important; color: #8e2720 !important; border-color: #f3b8b3 !important; }
+    .duty-mem-經堯 { background: #dcecfb !important; color: #194b7a !important; border-color: #b4d4f5 !important; }
+    .duty-mem-慶榮 { background: #dcf0de !important; color: #1e5628 !important; border-color: #aedcb3 !important; }
+    .duty-mem-士弘 { background: #fde6d2 !important; color: #8a4711 !important; border-color: #f6c499 !important; }
+    .duty-wknd-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .duty-wknd-date { font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .duty-wknd-tag {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: #475569;
+      font-weight: 700;
+    }
+    .roster-modal-card {
+      background: var(--surface-pure);
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 96vw;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .roster-modal-card img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      background: #fff;
+    }
+
     ul.tight { margin: 6px 0; padding-left: 20px; }
     ul.tight li { margin-bottom: 6px; }
 
@@ -1545,6 +1619,52 @@
           <div class="kpi-val">一、三、五 08:30–09:30</div>
           <div class="kpi-sub">每次 1 小時（非固定人員輪替）</div>
         </div>
+      </div>
+
+      <!-- FAMILY DUTY ROSTER (WEEKDAY 5D + WEEKEND) -->
+      <div class="card tint-sage" id="duty-roster-card">
+        <div class="card-title">
+          <span class="title-pill"><span class="pebble teal"></span> 親屬輪值表（平日 5 天 ＋ 六日排班）</span>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" class="pdf-hide">
+            <button class="clay-btn accent" onclick="generateRosterPng()">🖼️ 產生 LINE 輪值圖卡</button>
+            <button class="clay-btn" onclick="resetDutyOverrides()">🔁 恢復預設順序</button>
+          </div>
+        </div>
+        <div id="duty-current-strip" class="duty-highlight"></div>
+        <div class="duty-ctrl-bar pdf-hide">
+          <button class="clay-btn" onclick="shiftDutyWindow(-1)">◀ 上一輪 4 週</button>
+          <button class="clay-btn" onclick="shiftDutyWindow(0)">📍 本輪起點（12/21 起）</button>
+          <button class="clay-btn" onclick="shiftDutyWindow(1)">下一輪 4 週 ▶</button>
+          <span id="duty-range-label" style="font-size:0.84rem; color:var(--ink-soft); font-weight:700; margin-left:auto;"></span>
+        </div>
+        <div class="table-wrap">
+          <table id="duty-table" class="resp-table">
+            <thead>
+              <tr>
+                <th>週次／平日（一～五）</th>
+                <th>平日主責</th>
+                <th>平日預定時段（2～4h）</th>
+                <th>六日輪值（六～日）</th>
+                <th>狀態與交接備註</th>
+              </tr>
+            </thead>
+            <tbody id="duty-tbody"></tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0; font-size:0.82rem; color:var(--ink-soft);">
+          📌 <strong>輪值原則：</strong>順序 <strong>① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘</strong>（每月第 1 週六日亦依 1→2→3→4 排定）；平日 1 個半天（優先週二／四，陪診抵一次），探視須勾紙本檢查表＋群組回報；急電優先找大哥／士弘並點交當週值日生。<em>（可直接於上表切換換班或填時段，點右上角即可產生不跑版 PNG 圖卡貼到 LINE）</em>
+        </p>
+        <datalist id="duty-slot-list">
+          <option value="待排（優先週二／四）"></option>
+          <option value="週二上午"></option>
+          <option value="週二下午"></option>
+          <option value="週二晚上"></option>
+          <option value="週四上午"></option>
+          <option value="週四下午"></option>
+          <option value="週四晚上"></option>
+          <option value="改陪診抵當週一次"></option>
+          <option value="週一／三／五支援探視"></option>
+        </datalist>
       </div>
 
       <!-- IMPORTANT CALENDAR & CARE LOG -->
@@ -2448,6 +2568,24 @@
   </div>
 </div>
 
+<!-- LINE Roster PNG Preview Modal -->
+<div id="roster-png-modal" class="modal" onclick="closeRosterModal(event)">
+  <div class="roster-modal-card" onclick="event.stopPropagation()">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+      <h3 style="margin:0; font-size:1.08rem;">🖼️ LINE 親屬輪值圖卡（PNG 格式・手機電腦不跑版）</h3>
+      <button class="clay-btn" onclick="closeRosterModal()">✕ 關閉</button>
+    </div>
+    <p id="roster-png-hint" style="margin:0 0 10px; font-size:0.84rem; color:var(--ink-soft);">電腦可按「複製圖片」直接 Ctrl+V 貼到 LINE；手機請按「下載／分享」或長按下方圖片轉傳至群組。</p>
+    <img id="roster-png-preview" alt="親屬輪值表 PNG 圖卡" />
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:14px;">
+      <button class="clay-btn accent" onclick="copyRosterPng()">📋 複製圖片（Ctrl+V 貼 LINE）</button>
+      <button class="clay-btn" onclick="downloadRosterPng()">💾 下載 PNG 圖卡</button>
+      <button id="roster-share-btn" class="clay-btn" style="display:none;" onclick="shareRosterPng()">📤 手機分享至 LINE</button>
+    </div>
+    <div id="roster-png-msg" style="margin-top:8px; font-size:0.84rem; font-weight:700; color:#1e5628;"></div>
+  </div>
+</div>
+
 <script>
   const DEFAULT_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxQ7qB7hTxsak2L9ygMtW6eGjIF_L-4g2iVdDKX3YmnDf3hyUfsTX9bSZ7yS2dNE-ze/exec";
   const LS_URL_KEY = "aunt_care_sheet_api_url";
@@ -2455,6 +2593,7 @@
   const LS_EVENTS_KEY = "aunt_care_events_cache_v1";
   const LS_FUND_KEY = "aunt_care_fund_cache_v1";
   const LS_ACTOR_KEY = "aunt_care_actor_v1";
+  const LS_DUTY_KEY = "aunt_care_duty_overrides_v1";
 
   const STATUS_OPTIONS = ["本週急辦", "進行中", "等回覆", "等公文", "洽慈濟", "待決議", "長期觀察", "已上線", "已完成"];
 
@@ -3406,6 +3545,7 @@
         events = data.events;
         saveCachedEvents(events);
         renderEvents();
+        renderDutyRoster();
       }
       if (Array.isArray(data.tasks) && data.tasks.length > 0) {
         // Preserve local equipSpec if cloud sheet doesn't carry it
@@ -3705,6 +3845,475 @@
     }
   }
 
+  // === 親屬輪值表（平日 5 天 ＋ 六日排班 ＋ LINE PNG 圖卡產生器） ===
+  const DUTY_MEMBERS = ["大哥", "經堯", "慶榮", "士弘"];
+  const DUTY_BASE_MONDAY = new Date(2026, 11, 21); // 2026/12/21 (Mon)
+  let dutyWindowOffset = 0; // 0 = starting 2026/12/21 (4 weeks per page)
+  let dutyOverrides = loadDutyOverrides();
+  let lastRosterBlob = null;
+  let lastRosterFilename = "親屬輪值表.png";
+
+  function loadDutyOverrides() {
+    try {
+      const raw = localStorage.getItem(LS_DUTY_KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === "object") return obj;
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  function saveDutyOverrides() {
+    try { localStorage.setItem(LS_DUTY_KEY, JSON.stringify(dutyOverrides)); } catch (_) {}
+  }
+
+  function addDays(d, n) {
+    const res = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    return res;
+  }
+
+  function fmtYMD(d) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
+  }
+
+  function fmtMD(d) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
+  }
+
+  function defaultWeekendInfo(satDate) {
+    const m = satDate.getMonth() + 1;
+    const y = satDate.getFullYear();
+    const wkOfMonth = Math.floor((satDate.getDate() - 1) / 7) + 1;
+    if (y === 2026 && m === 12) {
+      return { owner: "大哥", tag: "12月起跑" };
+    }
+    const owner = DUTY_MEMBERS[(wkOfMonth - 1) % 4];
+    return { owner, tag: `${m}月第${wkOfMonth}週` };
+  }
+
+  function autoWeekEventsNote(monDate, sunDate) {
+    const startStr = fmtYMD(monDate);
+    const endStr = fmtYMD(sunDate);
+    const matches = events.filter((ev) => {
+      const d = formatDisplayDate(ev.date);
+      return d >= startStr && d <= endStr && (ev.category === "回診就醫" || ev.category === "突發狀況");
+    });
+    if (matches.length === 0) return "";
+    return matches.map((ev) => `${ev.date.slice(5)} ${ev.title}`).join("；");
+  }
+
+  function getDutyWeekData(globalIdx) {
+    const mon = addDays(DUTY_BASE_MONDAY, globalIdx * 7);
+    const fri = addDays(mon, 4);
+    const sat = addDays(mon, 5);
+    const sun = addDays(mon, 6);
+    const key = fmtYMD(mon);
+    const defWeekday = DUTY_MEMBERS[((globalIdx % 4) + 4) % 4];
+    const wkndDef = defaultWeekendInfo(sat);
+    const ov = dutyOverrides[key] || {};
+    const autoEv = autoWeekEventsNote(mon, sun);
+    return {
+      globalIdx,
+      key,
+      mon,
+      fri,
+      sat,
+      sun,
+      weekLabel: `第 ${globalIdx + 1} 週`,
+      weekdayRange: `${fmtMD(mon)}(一)–${fmtMD(fri)}(五)`,
+      weekendRange: `${fmtMD(sat)}(六)–${fmtMD(sun)}(日)`,
+      weekdayOwner: ov.weekdayOwner || defWeekday,
+      slot: ov.slot !== undefined ? ov.slot : "待排（優先週二／四）",
+      weekendOwner: ov.weekendOwner || wkndDef.owner,
+      weekendTag: wkndDef.tag,
+      status: ov.status || "待執行",
+      note: ov.note !== undefined ? ov.note : autoEv
+    };
+  }
+
+  function updateDutyField(weekKey, field, val) {
+    if (!dutyOverrides[weekKey]) dutyOverrides[weekKey] = {};
+    dutyOverrides[weekKey][field] = val;
+    saveDutyOverrides();
+    renderDutyRoster();
+  }
+
+  function shiftDutyWindow(delta) {
+    if (delta === 0) dutyWindowOffset = 0;
+    else dutyWindowOffset = Math.max(0, dutyWindowOffset + delta);
+    renderDutyRoster();
+  }
+
+  function resetDutyOverrides() {
+    if (!confirm("確定要將所有已調整的換班與時段重設回預設輪值順序嗎？")) return;
+    dutyOverrides = {};
+    saveDutyOverrides();
+    renderDutyRoster();
+  }
+
+  function memberOptionsHtml(selected) {
+    return DUTY_MEMBERS.map((m) =>
+      `<option value="${m}" ${selected === m ? "selected" : ""}>${m}</option>`
+    ).join("");
+  }
+
+  function renderDutyRoster() {
+    const tbody = document.getElementById("duty-tbody");
+    const strip = document.getElementById("duty-current-strip");
+    const rangeLbl = document.getElementById("duty-range-label");
+    if (!tbody) return;
+
+    const now = new Date();
+    const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.floor((todayZero - DUTY_BASE_MONDAY) / 86400000);
+    const activeIdx = diffDays < 0 ? 0 : Math.floor(diffDays / 7);
+    const curWeek = getDutyWeekData(activeIdx);
+
+    if (strip) {
+      const badgeLabel = diffDays < 0 ? "⏳ 即將起跑（12/21 起）" : "🔥 本週主責";
+      strip.innerHTML = `
+        <div><strong>${badgeLabel}：</strong>平日（${curWeek.weekdayRange}）<span class="badge duty-mem-${curWeek.weekdayOwner}">${curWeek.weekdayOwner}</span> ｜ 六日（${curWeek.weekendRange}）<span class="badge duty-mem-${curWeek.weekendOwner}">${curWeek.weekendOwner}</span></div>
+        <div style="font-size:0.83rem;color:var(--ink-soft);">時段：${escapeHtml(curWeek.slot || "待排")}</div>
+      `;
+    }
+
+    const startIdx = dutyWindowOffset * 4;
+    const rows = [0, 1, 2, 3].map((i) => getDutyWeekData(startIdx + i));
+    if (rangeLbl) {
+      rangeLbl.textContent = `顯示範圍：${fmtYMD(rows[0].mon)} – ${fmtYMD(rows[3].sun)}（共 4 週）`;
+    }
+
+    tbody.innerHTML = rows.map((w) => {
+      const isCur = w.globalIdx === activeIdx;
+      const curTag = isCur ? `<span class="badge b-next" style="margin-left:4px;">${diffDays < 0 ? "下週起跑" : "本週"}</span>` : "";
+      const stOpts = ["待執行", "已完成", "已換班"].map((s) =>
+        `<option value="${s}" ${w.status === s ? "selected" : ""}>${s}</option>`
+      ).join("");
+      return `
+        <tr class="${isCur ? "duty-row-cur" : ""}">
+          <td>
+            <strong>${w.weekLabel}</strong>${curTag}<br>
+            <span style="font-size:0.84rem;color:var(--ink-soft);">${w.weekdayRange}</span>
+          </td>
+          <td>
+            <select class="duty-select duty-mem-${w.weekdayOwner}" onchange="updateDutyField('${w.key}', 'weekdayOwner', this.value)">
+              ${memberOptionsHtml(w.weekdayOwner)}
+            </select>
+          </td>
+          <td>
+            <input type="text" class="duty-input" list="duty-slot-list" value="${escapeHtml(w.slot)}" onchange="updateDutyField('${w.key}', 'slot', this.value)" placeholder="如：週二下午" />
+          </td>
+          <td>
+            <div class="duty-wknd-box">
+              <span class="duty-wknd-date">${w.weekendRange}</span>
+              <span class="duty-wknd-tag">${w.weekendTag}</span>
+              <select class="duty-select duty-mem-${w.weekendOwner}" onchange="updateDutyField('${w.key}', 'weekendOwner', this.value)">
+                ${memberOptionsHtml(w.weekendOwner)}
+              </select>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex; flex-direction:column; gap:5px;">
+              <select class="duty-select" style="width:fit-content;" onchange="updateDutyField('${w.key}', 'status', this.value)">${stOpts}</select>
+              <input type="text" class="duty-input" value="${escapeHtml(w.note)}" onchange="updateDutyField('${w.key}', 'note', this.value)" placeholder="交接或當週回診提醒" />
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    applyTableLabels("duty-table");
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const raw = String(text || "—");
+    const lines = [];
+    let cur = "";
+    for (const ch of raw) {
+      if (ch === "\n") {
+        lines.push(cur);
+        cur = "";
+        continue;
+      }
+      const test = cur + ch;
+      if (ctx.measureText(test).width <= maxWidth) {
+        cur = test;
+      } else {
+        lines.push(cur);
+        cur = ch;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines.length > 0 ? lines : ["—"];
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke, lineWidth) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth || 2; ctx.stroke(); }
+  }
+
+  function drawMemberPill(ctx, name, cx, cy) {
+    const palette = {
+      "大哥": { bg: "#fbe2e0", fg: "#8e2720", bd: "#f3b8b3" },
+      "經堯": { bg: "#dcecfb", fg: "#194b7a", bd: "#b4d4f5" },
+      "慶榮": { bg: "#dcf0de", fg: "#1e5628", bd: "#aedcb3" },
+      "士弘": { bg: "#fde6d2", fg: "#8a4711", bd: "#f6c499" }
+    };
+    const c = palette[name] || { bg: "#eef2f6", fg: "#334155", bd: "#cbd5e1" };
+    const pw = 88, ph = 38;
+    drawRoundedRect(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 19, c.bg, c.bd, 1.5);
+    ctx.font = 'bold 21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = c.fg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(name, cx, cy + 1);
+  }
+
+  function generateRosterPng() {
+    const startIdx = dutyWindowOffset * 4;
+    const rows = [0, 1, 2, 3].map((i) => getDutyWeekData(startIdx + i));
+    const now = new Date();
+    const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diffDays = Math.floor((todayZero - DUTY_BASE_MONDAY) / 86400000);
+    const activeIdx = diffDays < 0 ? 0 : Math.floor(diffDays / 7);
+
+    const W = 1120;
+    const padX = 34;
+    const tblX = padX;
+    const tblW = W - padX * 2; // 1052
+    const cols = [205, 130, 215, 225, 277]; // sum = 1052
+
+    // Pre-measure wrapped lines to compute exact row heights cleanly
+    const tmpCanvas = document.createElement("canvas");
+    const tctx = tmpCanvas.getContext("2d");
+    const bodyFont = '20px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    const smallFont = '18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+
+    const measured = rows.map((w) => {
+      tctx.font = bodyFont;
+      const slotLines = wrapCanvasText(tctx, w.slot || "待排", cols[2] - 22);
+      tctx.font = smallFont;
+      const noteText = (w.status && w.status !== "待執行" ? `[${w.status}] ` : "") + (w.note || "常態關懷與紙本檢查");
+      const noteLines = wrapCanvasText(tctx, noteText, cols[4] - 24);
+      const textH = Math.max(slotLines.length * 28, noteLines.length * 26, 72);
+      return { w, slotLines, noteLines, rowH: Math.max(106, textH + 34) };
+    });
+
+    const headerH = 128;
+    const tblHdrH = 54;
+    const tableTotalH = tblHdrH + measured.reduce((s, r) => s + r.rowH, 0);
+    const rulesH = 152;
+    const H = 28 + headerH + 22 + tableTotalH + 22 + rulesH + 28;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // Backdrop
+    ctx.fillStyle = "#f2f5f2";
+    ctx.fillRect(0, 0, W, H);
+
+    // Header banner
+    drawRoundedRect(ctx, padX, 28, tblW, headerH, 22, "#1f4e79", null);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.font = 'bold 38px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("姑姑長照｜親屬輪值表（平日 5 天 ＋ 六日排班）", padX + 30, 48);
+
+    ctx.font = '21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = "#d7e8f7";
+    const rangeTxt = `排班週期：${fmtYMD(rows[0].mon)} – ${fmtYMD(rows[3].sun)}（4 週）｜輸出：${formatNow()}`;
+    ctx.fillText(rangeTxt, padX + 30, 102);
+
+    // Table card outer shadow/box
+    const tblTop = 28 + headerH + 22;
+    drawRoundedRect(ctx, tblX, tblTop, tblW, tableTotalH, 18, "#ffffff", "#d0dce5", 2);
+
+    // Table Header
+    ctx.save();
+    drawRoundedRect(ctx, tblX, tblTop, tblW, tblHdrH, 18, "#e6eff7", null);
+    ctx.fillStyle = "#e6eff7";
+    ctx.fillRect(tblX, tblTop + tblHdrH - 18, tblW, 18);
+    ctx.restore();
+
+    const hdrTitles = ["週次 / 平日(一～五)", "平日主責", "平日預定時段", "六日輪值(六～日)", "狀態與交接備註"];
+    let cx = tblX;
+    ctx.font = 'bold 20px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = "#1f4e79";
+    ctx.textBaseline = "middle";
+    hdrTitles.forEach((ht, idx) => {
+      ctx.textAlign = idx === 4 ? "left" : "center";
+      const tx = idx === 4 ? cx + 14 : cx + cols[idx] / 2;
+      ctx.fillText(ht, tx, tblTop + tblHdrH / 2 + 1);
+      cx += cols[idx];
+    });
+
+    // Rows
+    let cy = tblTop + tblHdrH;
+    measured.forEach((item, rIdx) => {
+      const { w, slotLines, noteLines, rowH } = item;
+      const isCur = w.globalIdx === activeIdx;
+      if (isCur) {
+        ctx.fillStyle = "#fff9ec";
+        ctx.fillRect(tblX + 2, cy, tblW - 4, rowH);
+        ctx.fillStyle = "#e6a23c";
+        ctx.fillRect(tblX + 2, cy, 7, rowH);
+      } else if (rIdx % 2 === 1) {
+        ctx.fillStyle = "#fafcfb";
+        ctx.fillRect(tblX + 2, cy, tblW - 4, rowH);
+      }
+      // Horizontal separator
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(tblX, cy);
+      ctx.lineTo(tblX + tblW, cy);
+      ctx.stroke();
+
+      // Column separators
+      let vx = tblX;
+      for (let c = 0; c < cols.length - 1; c++) {
+        vx += cols[c];
+        ctx.beginPath();
+        ctx.moveTo(vx, tblTop);
+        ctx.lineTo(vx, tblTop + tableTotalH);
+        ctx.stroke();
+      }
+
+      const midY = cy + rowH / 2;
+      // Col 0: Week + weekday dates
+      let colX = tblX;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = 'bold 22px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.fillStyle = isCur ? "#b45309" : "#1e293b";
+      const wkTitle = isCur ? `${w.weekLabel}（本週）` : w.weekLabel;
+      ctx.fillText(wkTitle, colX + cols[0] / 2, midY - 16);
+      ctx.font = '19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.fillStyle = "#475569";
+      ctx.fillText(w.weekdayRange, colX + cols[0] / 2, midY + 16);
+      colX += cols[0];
+
+      // Col 1: Weekday member pill
+      drawMemberPill(ctx, w.weekdayOwner, colX + cols[1] / 2, midY);
+      colX += cols[1];
+
+      // Col 2: Slot lines
+      ctx.font = bodyFont;
+      ctx.fillStyle = "#1e293b";
+      ctx.textAlign = "center";
+      const slotStartY = midY - ((slotLines.length - 1) * 28) / 2;
+      slotLines.forEach((ln, li) => {
+        ctx.fillText(ln, colX + cols[2] / 2, slotStartY + li * 28);
+      });
+      colX += cols[2];
+
+      // Col 3: Weekend date + tag + pill
+      ctx.font = 'bold 18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.fillStyle = "#334155";
+      ctx.fillText(`${w.weekendRange}（${w.weekendTag}）`, colX + cols[3] / 2, midY - 22);
+      drawMemberPill(ctx, w.weekendOwner, colX + cols[3] / 2, midY + 18);
+      colX += cols[3];
+
+      // Col 4: Notes
+      ctx.font = smallFont;
+      ctx.fillStyle = "#334155";
+      ctx.textAlign = "left";
+      const noteStartY = midY - ((noteLines.length - 1) * 26) / 2;
+      noteLines.forEach((ln, li) => {
+        ctx.fillText(ln, colX + 14, noteStartY + li * 26);
+      });
+
+      cy += rowH;
+    });
+
+    // Bottom Rules Box
+    const rulesTop = tblTop + tableTotalH + 22;
+    drawRoundedRect(ctx, padX, rulesTop, tblW, rulesH, 16, "#ffffff", "#cbd5e1", 2);
+    ctx.fillStyle = "#2e75b6";
+    ctx.fillRect(padX + 2, rulesTop + 12, 8, rulesH - 24);
+
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.font = 'bold 21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = "#1f4e79";
+    ctx.fillText("📌 輪值與緊急聯絡規則（12/19 會議定案）", padX + 26, rulesTop + 16);
+
+    ctx.font = '19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillStyle = "#334155";
+    ctx.fillText("• 輪替順序：① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘（每月第 1 週六日亦依 1→2→3→4 排序）", padX + 26, rulesTop + 52);
+    ctx.fillText("• 平日 1 個半天（2～4 小時，優先週二或四）、陪診抵一次、探視務必勾紙本檢查表＋群組回報", padX + 26, rulesTop + 84);
+    ctx.fillStyle = "#991b1b";
+    ctx.font = 'bold 19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillText("• 急電優先找「大哥／士弘」並於 4 人群組點交當週值日生承接", padX + 26, rulesTop + 116);
+
+    // Export blob & preview
+    lastRosterFilename = `姑姑長照_親屬輪值表_${fmtMD(rows[0].mon).replace("/", "")}-${fmtMD(rows[3].sun).replace("/", "")}.png`;
+    canvas.toBlob((blob) => {
+      lastRosterBlob = blob;
+      const url = URL.createObjectURL(blob);
+      const prev = document.getElementById("roster-png-preview");
+      if (prev) prev.src = url;
+      const msg = document.getElementById("roster-png-msg");
+      if (msg) msg.textContent = "";
+      const shareBtn = document.getElementById("roster-share-btn");
+      if (shareBtn) {
+        const f = new File([blob], lastRosterFilename, { type: "image/png" });
+        shareBtn.style.display = (navigator.canShare && navigator.canShare({ files: [f] })) ? "inline-flex" : "none";
+      }
+      document.getElementById("roster-png-modal").classList.add("open");
+    }, "image/png");
+  }
+
+  function closeRosterModal(e) {
+    if (!e || e.target.id === "roster-png-modal") {
+      document.getElementById("roster-png-modal").classList.remove("open");
+    }
+  }
+
+  async function copyRosterPng() {
+    const msg = document.getElementById("roster-png-msg");
+    if (!lastRosterBlob) return;
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": lastRosterBlob })]);
+        if (msg) msg.textContent = "✅ 已複製圖片！請直接到 LINE 聊天室按 Ctrl+V（或長按貼上）發送。";
+        return;
+      }
+    } catch (_) {}
+    if (msg) msg.textContent = "⚠️ 此瀏覽器不支援直接複製圖片，請改點「下載 PNG 圖卡」或長按上方圖片儲存後傳到 LINE。";
+  }
+
+  function downloadRosterPng() {
+    if (!lastRosterBlob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(lastRosterBlob);
+    a.download = lastRosterFilename;
+    a.click();
+    const msg = document.getElementById("roster-png-msg");
+    if (msg) msg.textContent = "✅ 已下載圖卡：" + lastRosterFilename;
+  }
+
+  async function shareRosterPng() {
+    if (!lastRosterBlob || !navigator.share) return;
+    try {
+      const file = new File([lastRosterBlob], lastRosterFilename, { type: "image/png" });
+      await navigator.share({ files: [file], title: "姑姑長照｜親屬輪值表" });
+    } catch (_) {}
+  }
+
   // Init Task Tracker, Calendar & Cloud Sync
   (function initTracker() {
     const actorSel = document.getElementById("actor-select");
@@ -3712,6 +4321,7 @@
     const apiInp = document.getElementById("sheet-api-input");
     if (apiInp) apiInp.value = getApiUrl();
     renderFundStats();
+    renderDutyRoster();
     renderEvents();
     renderTasks();
     syncFromCloud(true);

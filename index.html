@@ -1132,6 +1132,7 @@
     .duty-mem-經堯 { background: #dcecfb !important; color: #194b7a !important; border-color: #b4d4f5 !important; }
     .duty-mem-慶榮 { background: #dcf0de !important; color: #1e5628 !important; border-color: #aedcb3 !important; }
     .duty-mem-士弘 { background: #fde6d2 !important; color: #8a4711 !important; border-color: #f6c499 !important; }
+    .duty-mem-先不排 { background: #eef2f6 !important; color: #475569 !important; border-color: #cbd5e1 !important; }
     .duty-wknd-box {
       display: flex;
       flex-wrap: wrap;
@@ -3847,6 +3848,7 @@
 
   // === 親屬輪值表（平日 5 天 ＋ 六日排班 ＋ LINE PNG 圖卡產生器） ===
   const DUTY_MEMBERS = ["大哥", "經堯", "慶榮", "士弘"];
+  const DUTY_WEEKEND_OPTIONS = ["大哥", "經堯", "慶榮", "士弘", "先不排"];
   const DUTY_BASE_MONDAY = new Date(2026, 11, 21); // 2026/12/21 (Mon)
   let dutyWindowOffset = 0; // 0 = starting 2026/12/21 (4 weeks per page)
   let dutyOverrides = loadDutyOverrides();
@@ -3888,7 +3890,14 @@
     const y = satDate.getFullYear();
     const wkOfMonth = Math.floor((satDate.getDate() - 1) / 7) + 1;
     if (y === 2026 && m === 12) {
-      return { owner: "大哥", tag: "12月起跑" };
+      return { owner: "士弘", tag: "12月第4週" };
+    }
+    if (y === 2027 && m === 1) {
+      if (wkOfMonth === 1) {
+        return { owner: "先不排", tag: "1月第1週" };
+      }
+      const owner = DUTY_MEMBERS[(wkOfMonth - 2) % 4];
+      return { owner, tag: `1月第${wkOfMonth - 1}輪` };
     }
     const owner = DUTY_MEMBERS[(wkOfMonth - 1) % 4];
     return { owner, tag: `${m}月第${wkOfMonth}週` };
@@ -3954,8 +3963,9 @@
     renderDutyRoster();
   }
 
-  function memberOptionsHtml(selected) {
-    return DUTY_MEMBERS.map((m) =>
+  function memberOptionsHtml(selected, includeSkip) {
+    const list = includeSkip ? DUTY_WEEKEND_OPTIONS : DUTY_MEMBERS;
+    return list.map((m) =>
       `<option value="${m}" ${selected === m ? "selected" : ""}>${m}</option>`
     ).join("");
   }
@@ -4011,7 +4021,7 @@
               <span class="duty-wknd-date">${w.weekendRange}</span>
               <span class="duty-wknd-tag">${w.weekendTag}</span>
               <select class="duty-select duty-mem-${w.weekendOwner}" onchange="updateDutyField('${w.key}', 'weekendOwner', this.value)">
-                ${memberOptionsHtml(w.weekendOwner)}
+                ${memberOptionsHtml(w.weekendOwner, true)}
               </select>
             </div>
           </td>
@@ -4067,7 +4077,8 @@
       "大哥": { bg: "#fbe2e0", fg: "#8e2720", bd: "#f3b8b3" },
       "經堯": { bg: "#dcecfb", fg: "#194b7a", bd: "#b4d4f5" },
       "慶榮": { bg: "#dcf0de", fg: "#1e5628", bd: "#aedcb3" },
-      "士弘": { bg: "#fde6d2", fg: "#8a4711", bd: "#f6c499" }
+      "士弘": { bg: "#fde6d2", fg: "#8a4711", bd: "#f6c499" },
+      "先不排": { bg: "#eef2f6", fg: "#475569", bd: "#cbd5e1" }
     };
     const c = palette[name] || { bg: "#eef2f6", fg: "#334155", bd: "#cbd5e1" };
     const pw = 88, ph = 38;

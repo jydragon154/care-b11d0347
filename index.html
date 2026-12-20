@@ -1160,8 +1160,11 @@
       text-align: center;
     }
     .roster-modal-card img {
+      width: 100%;
+      height: auto;
       max-width: 100%;
       max-height: 68vh;
+      object-fit: contain;
       border-radius: 12px;
       border: 1px solid #e2e8f0;
       box-shadow: 0 6px 18px rgba(0,0,0,0.1);
@@ -2573,7 +2576,7 @@
 <div id="roster-png-modal" class="modal" onclick="closeRosterModal(event)">
   <div class="roster-modal-card" onclick="event.stopPropagation()">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-      <h3 style="margin:0; font-size:1.08rem;">🖼️ LINE 親屬輪值圖卡（PNG 格式・手機電腦不跑版）</h3>
+      <h3 style="margin:0; font-size:1.08rem;">🖼️ LINE 親屬輪值圖卡</h3>
       <button class="clay-btn" onclick="closeRosterModal()">✕ 關閉</button>
     </div>
     <p id="roster-png-hint" style="margin:0 0 10px; font-size:0.84rem; color:var(--ink-soft);">電腦可按「複製圖片」直接 Ctrl+V 貼到 LINE；手機請按「下載／分享」或長按下方圖片轉傳至群組。</p>

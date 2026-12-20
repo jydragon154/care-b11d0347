@@ -4081,7 +4081,7 @@
       "先不排": { bg: "#eef2f6", fg: "#475569", bd: "#cbd5e1" }
     };
     const c = palette[name] || { bg: "#eef2f6", fg: "#334155", bd: "#cbd5e1" };
-    const pw = 88, ph = 38;
+    const pw = 96, ph = 38;
     drawRoundedRect(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 19, c.bg, c.bd, 1.5);
     ctx.font = 'bold 21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillStyle = c.fg;
@@ -4098,26 +4098,26 @@
     const diffDays = Math.floor((todayZero - DUTY_BASE_MONDAY) / 86400000);
     const activeIdx = diffDays < 0 ? 0 : Math.floor(diffDays / 7);
 
-    const W = 1120;
+    const W = 1220;
     const padX = 34;
     const tblX = padX;
-    const tblW = W - padX * 2; // 1052
-    const cols = [205, 130, 215, 225, 277]; // sum = 1052
+    const tblW = W - padX * 2; // 1152
+    const cols = [195, 126, 232, 246, 353]; // sum = 1152
 
     // Pre-measure wrapped lines to compute exact row heights cleanly
     const tmpCanvas = document.createElement("canvas");
     const tctx = tmpCanvas.getContext("2d");
-    const bodyFont = '20px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    const bodyFont = '19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     const smallFont = '18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
 
     const measured = rows.map((w) => {
       tctx.font = bodyFont;
-      const slotLines = wrapCanvasText(tctx, w.slot || "待排", cols[2] - 22);
+      const slotLines = wrapCanvasText(tctx, w.slot || "待排", cols[2] - 28);
       tctx.font = smallFont;
       const noteText = (w.status && w.status !== "待執行" ? `[${w.status}] ` : "") + (w.note || "常態關懷與紙本檢查");
-      const noteLines = wrapCanvasText(tctx, noteText, cols[4] - 24);
-      const textH = Math.max(slotLines.length * 28, noteLines.length * 26, 72);
-      return { w, slotLines, noteLines, rowH: Math.max(106, textH + 34) };
+      const noteLines = wrapCanvasText(tctx, noteText, cols[4] - 30);
+      const textH = Math.max(slotLines.length * 28, noteLines.length * 26, 86);
+      return { w, slotLines, noteLines, rowH: Math.max(122, textH + 38) };
     });
 
     const headerH = 128;
@@ -4231,11 +4231,14 @@
       });
       colX += cols[2];
 
-      // Col 3: Weekend date + tag + pill
+      // Col 3: Weekend date + tag + pill (3-tier stacked so zero horizontal overflow)
       ctx.font = 'bold 18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
-      ctx.fillStyle = "#334155";
-      ctx.fillText(`${w.weekendRange}（${w.weekendTag}）`, colX + cols[3] / 2, midY - 22);
-      drawMemberPill(ctx, w.weekendOwner, colX + cols[3] / 2, midY + 18);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillText(w.weekendRange, colX + cols[3] / 2, midY - 34);
+      ctx.font = '15px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.fillStyle = "#64748b";
+      ctx.fillText(w.weekendTag, colX + cols[3] / 2, midY - 12);
+      drawMemberPill(ctx, w.weekendOwner, colX + cols[3] / 2, midY + 22);
       colX += cols[3];
 
       // Col 4: Notes
@@ -4244,7 +4247,7 @@
       ctx.textAlign = "left";
       const noteStartY = midY - ((noteLines.length - 1) * 26) / 2;
       noteLines.forEach((ln, li) => {
-        ctx.fillText(ln, colX + 14, noteStartY + li * 26);
+        ctx.fillText(ln, colX + 16, noteStartY + li * 26);
       });
 
       cy += rowH;

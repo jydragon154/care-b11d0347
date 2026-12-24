@@ -1632,7 +1632,7 @@
             <span class="kpi-orb">💳</span>
           </div>
           <div id="kpi-spent-val" class="kpi-val">讀取中...</div>
-          <div id="kpi-spent-sub" class="kpi-sub">同步雲端公基金記帳本｜<a href="https://docs.google.com/spreadsheets/d/1wpHpJI_7gKH9U_nxdGAkCblbuyrlZBtpHAbqe1hkaq0/edit" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;">開啟記帳本 ↗</a></div>
+          <div id="kpi-spent-sub" class="kpi-sub">同步雲端公基金記帳本<br><a href="https://docs.google.com/spreadsheets/d/1wpHpJI_7gKH9U_nxdGAkCblbuyrlZBtpHAbqe1hkaq0/edit" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700;">開啟記帳本 ↗</a></div>
         </div>
         <div class="kpi peach">
           <div class="kpi-top">
@@ -1640,7 +1640,7 @@
             <span class="kpi-orb">🕒</span>
           </div>
           <div class="kpi-val">12/28 起 週一～五 08:00</div>
-          <div class="kpi-sub">一、三、五 1.5h｜二、四 2h（非固定人員輪替）</div>
+          <div class="kpi-sub">一、三、五 1.5h｜二、四 2h<br>（非固定人員輪替）</div>
         </div>
       </div>
 
@@ -3398,13 +3398,13 @@
       const net = Number(fundStats.netSpent || 0);
       const bal = Number(fundStats.fundBalance || 0);
       valEl.textContent = "NT$ " + spent.toLocaleString();
-      subEl.innerHTML = `目前花費 NT$ ${net.toLocaleString()}｜公基金餘額 NT$ ${bal.toLocaleString()}｜${linkHtml}`;
+      subEl.innerHTML = `目前花費 NT$ ${net.toLocaleString()}｜公基金餘額 NT$ ${bal.toLocaleString()}<br>${linkHtml}`;
     } else if (fundStats && fundStats.error) {
       valEl.textContent = "NT$ 0";
-      subEl.innerHTML = `記帳本讀取提示：${escapeHtml(fundStats.error)}｜${linkHtml}`;
+      subEl.innerHTML = `記帳本讀取提示：${escapeHtml(fundStats.error)}<br>${linkHtml}`;
     } else {
       valEl.textContent = "待更新同步程式";
-      subEl.innerHTML = `更新 Apps Script 後即自動抓取記帳本總花費｜${linkHtml}`;
+      subEl.innerHTML = `更新 Apps Script 後即自動抓取記帳本總花費<br>${linkHtml}`;
     }
   }
 

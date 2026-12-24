@@ -2841,7 +2841,7 @@
     }).join("");
 
     trackEl.innerHTML = visibleStages.map((st) => {
-      const list = (grouped.get(st.key) || []).slice().sort((a, b) => parseDueDateNumber(a.due) - parseDueDateNumber(b.due));
+      const list = (grouped.get(st.key) || []).slice().sort((a, b) => parseDueDateNumber(a) - parseDueDateNumber(b));
       const trackable = list.filter((x) => statusMeta(x.status).group !== "routine");
       const doneCount = trackable.filter((x) => statusMeta(x.status).group === "done").length;
       const allDone = trackable.length > 0 && doneCount === trackable.length;
@@ -2885,7 +2885,25 @@
     }).join("");
   }
 
-  function parseDueDateNumber(rawDue) {
+  function parseRefDate(val) {
+    const s = String(val || "").trim();
+    const m = /^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/.exec(s);
+    if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (s) {
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  function toYmdNumber(d) {
+    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  }
+
+  function parseDueDateNumber(taskOrDue) {
+    const isObj = taskOrDue && typeof taskOrDue === "object";
+    const rawDue = isObj ? taskOrDue.due : taskOrDue;
     const due = formatDisplayDate(rawDue) || String(rawDue || "").trim();
     const fullM = /(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/.exec(due);
     if (fullM) {
@@ -2898,13 +2916,33 @@
       const y = m <= 2 ? 2027 : 2026;
       return y * 10000 + m * 100 + d;
     }
-    if (due.includes("本週日")) return 20261213;
+    if (!due) return 89999999;
     if (due.includes("啟用前") || due.includes("公文核准前")) return 20261214;
-    if (due.includes("本週五")) return 20261218;
-    if (due.includes("週六")) return 20261219;
-    if (due.includes("星期日") || due.includes("週日")) return 20261220;
-    if (due.includes("下週二")) return 20261222;
-    if (due.includes("下週")) return 20261223;
+
+    const ref = parseRefDate(isObj ? taskOrDue.updatedAt : null);
+    const refWd = ref.getDay() === 0 ? 7 : ref.getDay();
+    const refMon = addDays(ref, -(refWd - 1));
+    const wdMap = { "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "日": 7, "天": 7 };
+
+    if (due.includes("今天") || due.includes("今日")) return toYmdNumber(ref);
+    if (due.includes("明天") || due.includes("明日")) return toYmdNumber(addDays(ref, 1));
+    if (due.includes("後天")) return toYmdNumber(addDays(ref, 2));
+
+    const nextM = /(?:下週|下周|下星期|下禮拜)(?:星期|禮拜|週|周)?([一二三四五六日天])/.exec(due);
+    if (nextM) return toYmdNumber(addDays(refMon, 7 + wdMap[nextM[1]] - 1));
+    if (due.includes("下週") || due.includes("下周") || due.includes("下星期") || due.includes("下禮拜")) {
+      return toYmdNumber(addDays(refMon, 7));
+    }
+
+    const thisM = /(?:本週|本周|這週|這周|這星期|這禮拜)(?:星期|禮拜|週|周)?([一二三四五六日天])/.exec(due);
+    if (thisM) return toYmdNumber(addDays(refMon, wdMap[thisM[1]] - 1));
+
+    const bareM = /(?:星期|禮拜|週|周)([一二三四五六日天])/.exec(due);
+    if (bareM) {
+      const targetWd = wdMap[bareM[1]];
+      const delta = (targetWd - refWd + 7) % 7;
+      return toYmdNumber(addDays(ref, delta));
+    }
     return 89999999;
   }
 
@@ -2925,8 +2963,8 @@
       const activeItems = related
         .filter((t) => statusMeta(t.status).group !== "done")
         .sort((a, b) => {
-          const ka = parseDueDateNumber(a.due);
-          const kb = parseDueDateNumber(b.due);
+          const ka = parseDueDateNumber(a);
+          const kb = parseDueDateNumber(b);
           if (ka !== kb) return ka - kb;
           const aPers = String(a.owner || "").includes("全體") ? 1 : 0;
           const bPers = String(b.owner || "").includes("全體") ? 1 : 0;
@@ -2988,7 +3026,7 @@
       if (status === "長期觀察" || status === "已上線" || due.includes("長期") || due.includes("試行") || due.includes("每週")) {
         return 90000000;
       }
-      return parseDueDateNumber(due);
+      return parseDueDateNumber(t);
     }
 
     const filtered = tasks.filter((t) => {

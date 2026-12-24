@@ -1135,6 +1135,11 @@
     .duty-mem-先不排 { background: #eef2f6 !important; color: #475569 !important; border-color: #cbd5e1 !important; }
     .duty-wknd-box {
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .duty-wknd-head {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
@@ -1625,10 +1630,10 @@
         </div>
       </div>
 
-      <!-- FAMILY DUTY ROSTER (WEEKDAY 5D + WEEKEND) -->
+      <!-- FAMILY DUTY ROSTER (WEEKEND 1-DAY ROTATION) -->
       <div class="card tint-sage" id="duty-roster-card">
         <div class="card-title">
-          <span class="title-pill"><span class="pebble teal"></span> 親屬輪值表（平日 5 天 ＋ 六日排班）</span>
+          <span class="title-pill"><span class="pebble teal"></span> 親屬六日輪值表（週一～五長照照護・六日每人輪值 1 天）</span>
           <div style="display:flex; flex-wrap:wrap; gap:8px;" class="pdf-hide">
             <button class="clay-btn accent" onclick="generateRosterPng()">🖼️ 產生 LINE 輪值圖卡</button>
             <button class="clay-btn" onclick="resetDutyOverrides()">🔁 恢復預設順序</button>
@@ -1637,7 +1642,7 @@
         <div id="duty-current-strip" class="duty-highlight"></div>
         <div class="duty-ctrl-bar pdf-hide">
           <button class="clay-btn" onclick="shiftDutyWindow(-1)">◀ 上一輪 4 週</button>
-          <button class="clay-btn" onclick="shiftDutyWindow(0)">📍 本輪起點（12/21 起）</button>
+          <button class="clay-btn" onclick="shiftDutyWindow(0)">📍 本輪起點（12/26 起）</button>
           <button class="clay-btn" onclick="shiftDutyWindow(1)">下一輪 4 週 ▶</button>
           <span id="duty-range-label" style="font-size:0.84rem; color:var(--ink-soft); font-weight:700; margin-left:auto;"></span>
         </div>
@@ -1645,10 +1650,9 @@
           <table id="duty-table" class="resp-table">
             <thead>
               <tr>
-                <th>週次／平日（一～五）</th>
-                <th>平日主責</th>
-                <th>平日預定時段（2～4h）</th>
-                <th>六日輪值（六～日）</th>
+                <th>週次／週末日期</th>
+                <th>週六（六）主責與時段</th>
+                <th>週日（日）主責與時段</th>
                 <th>狀態與交接備註</th>
               </tr>
             </thead>
@@ -1656,18 +1660,15 @@
           </table>
         </div>
         <p style="margin:10px 0 0; font-size:0.82rem; color:var(--ink-soft);">
-          📌 <strong>輪值原則：</strong>順序 <strong>① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘</strong>（每月第 1 週六日亦依 1→2→3→4 排定）；平日 1 個半天（優先週二／四，陪診抵一次），探視須勾紙本檢查表＋群組回報；急電優先找大哥／士弘並點交當週值日生。<em>（可直接於上表切換換班或填時段，點右上角即可產生不跑版 PNG 圖卡貼到 LINE）</em>
+          📌 <strong>輪值原則（12/26 起新制）：</strong>下週一（12/28）起週一～五皆由達晨長照居服照護，親屬改為<strong>週六、週日每人輪值 1 天（1 個半天 2～4 小時，填寫上午／下午）</strong>，順序 <strong>① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘</strong>。探視須勾紙本檢查表＋群組回報；急電優先找大哥／士弘並點交當週值日生。<em>（可直接於上表切換換班或填上午／下午時段，點右上角即可產生不跑版 PNG 圖卡貼到 LINE）</em>
         </p>
         <datalist id="duty-slot-list">
-          <option value="待排（優先週二／四）"></option>
-          <option value="週二上午"></option>
-          <option value="週二下午"></option>
-          <option value="週二晚上"></option>
-          <option value="週四上午"></option>
-          <option value="週四下午"></option>
-          <option value="週四晚上"></option>
+          <option value="待排（上午／下午）"></option>
+          <option value="上午（2～4 小時）"></option>
+          <option value="下午（2～4 小時）"></option>
+          <option value="早上 9:00–12:00"></option>
+          <option value="下午 14:00–17:00"></option>
           <option value="改陪診抵當週一次"></option>
-          <option value="週一／三／五支援探視"></option>
         </datalist>
       </div>
 
@@ -1809,7 +1810,7 @@
           <ol style="margin:4px 0 0; padding-left:20px;">
             <li><strong>公基金分攤比例拍板：</strong>初期 NT$24,000（4 戶各 NT$6,000）用罄後，後續費用全體一致決議採<strong>「四戶平均分攤（每人 1/4）」</strong>，以因應長期照顧支出。</li>
             <li><strong>暫緩採購項目確認：</strong><strong>監視器裝設</strong>與<strong>床組（床墊）</strong>兩項維持先暫緩，視後續狀況再議。</li>
-            <li><strong>親屬平日輪值試辦（一週輪一次＋每週 1 個半天）：</strong>輪替順序 <strong>① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘</strong>（每月第 1 週固定由大哥輪起，先試辦 1～2 週）。當週值日生於平日自挑 1 個半天（2～4 小時，優先週二或週四）探視與檢視用藥，陪診或現場簽約可抵當週一次；<strong>12/21 起由大哥擔任第一週主責</strong>（確切日待慶榮 12/20 公告門診時間後排定）。</li>
+            <li><strong>親屬輪值制度（12/19 試辦 → 12/26 起調整為六日每人輪值 1 天）：</strong>輪替順序 <strong>① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘</strong>。原定平日週一～五由值日生自挑 1 個半天（12/21–12/25 由大哥執行第 1 週）；<strong style="color:#8e2720;">12/24 更新：因下週一（12/28）起週一～五皆已有長照居服照護，自 12/26（六）起調整為週六、週日每人輪值 1 天（1 個半天 2～4 小時，填寫上午／下午）</strong>，並依 12/26–27 士弘替補大哥、01/09–10 大哥補還班次後恢復正常輪替；探視務必檢視用藥並勾選現場紙本檢查表。</li>
             <li><strong>四大核心行政分工與點交備援：</strong>
               <ul class="tight" style="margin-top:2px;">
                 <li><strong>長照／居服對口：</strong>第 1 順位 <strong>慶榮</strong>、第 2 <strong>經堯</strong>、第 3 <strong>士弘</strong>（日常調班 6 人群組回覆；重大合約變更需平日現場簽約時由慶榮或當週值日生支援）。</li>
@@ -2197,8 +2198,8 @@
       <div class="card tint-sky">
         <h2 class="card-title"><span class="title-pill"><span class="pebble teal"></span> 居服磨合期與姑姑互動提醒</span></h2>
         <div class="callout info">
-          <h4>目前排定服務：每週一、三、五早上 08:30–09:30（1 小時）＋ 12/20 喘息試用規劃</h4>
-          <p style="margin:4px 0 0;">週一、三、五維持 1 小時（洗曬衣物、房廁掃拖、互動陪伴）；因合約尚來不及修改，12/20 長照團隊協助評估於<strong>週二、四先申請年度喘息各 2 小時幫忙，試用一週後再評估修改合約方案</strong>。（居家煮飯目前三姑能自理先不辦理，後續滾動調整。）</p>
+          <h4>目前服務規劃：12/14 起週一三五 08:30–09:30 ＋ 12/28 起週一～五皆有長照照護</h4>
+          <p style="margin:4px 0 0;">12/20 長照團隊評估先於週二、四申請年度喘息各 2 小時試用一週；<strong>12/24 最新進度：下週一（12/28）起週一～五皆已安排長照居服照護</strong>，親屬自 12/26（六）起改為週六、週日每人輪值 1 天。（居家煮飯目前三姑能自理先不辦理，後續滾動調整。）</p>
         </div>
         <div class="inner-slab">
           <ul class="tight">
@@ -2597,7 +2598,7 @@
   const LS_EVENTS_KEY = "aunt_care_events_cache_v1";
   const LS_FUND_KEY = "aunt_care_fund_cache_v1";
   const LS_ACTOR_KEY = "aunt_care_actor_v1";
-  const LS_DUTY_KEY = "aunt_care_duty_overrides_v1";
+  const LS_DUTY_KEY = "aunt_care_duty_overrides_v2";
 
   const STATUS_OPTIONS = ["本週急辦", "進行中", "等回覆", "等公文", "洽慈濟", "待決議", "長期觀察", "已上線", "已完成"];
 
@@ -2617,16 +2618,16 @@
     { id: "T10", status: "已完成", category: "設備採購", title: "廁所護具／起身扶手評估與安裝", owner: "慶榮", due: "2026/12/20", note: "12/20 上午 7:30 起現場評估如廁安全、洗澡椅／便桶椅動線、浴室門口高低差與警鈴需求（確認特約廠商補助購買流程）", isEquip: true, equipCat: "doc", equipSpec: "如廁安全、浴室門檻高低差與警鈴／扶手評估" },
     { id: "T20", status: "已完成", category: "用藥照護", title: "分藥盒配藥", owner: "慶榮", due: "2026/12/20", note: "協助分裝 7 時段配藥盒並提醒按時定量服藥（勿自行增減）", isEquip: false },
     { id: "T25", status: "已完成", category: "行政溝通", title: "製作並印製現場紙本「居家與身體狀況檢查表」", owner: "經堯／慶榮", due: "2026/12/20", note: "依 12/19 會議決議製作並印製紙本置於姑姑家現場，供每次探視逐項檢查用藥與需求並簽名確認", isEquip: false },
-    { id: "T21", status: "本週急辦", category: "就醫陪伴", title: "第 1 週親屬輪值主責（大哥：平日 1 個半天／陪診）", owner: "大哥", due: "2026/12/21", note: "12/19 決議輪值起跑（順序：①大哥→②經堯→③慶榮→④士弘）；確切日等 12/20 慶榮公告門診時間後排定（優先週二或週四 2～4 小時，陪診可抵一次；務必勾選紙本檢查表並回報群組）", isEquip: false },
-    { id: "T22", status: "已完成", category: "行政溝通", title: "上傳便桶椅操作影片說明、公帳更新與每週輪值排班", owner: "經堯", due: "2026/12/20", note: "12/19 便桶椅/四腳拐 ($3,180+$735) 及 12/20 尿布 ($600) 已入帳，FZK-4306 圖解與操作影片已放上 Tab 3；剩清除舊無用設備資料，並每週日晚上／週一中午前排定輪值表", isEquip: false },
+    { id: "T21", status: "本週急辦", category: "就醫陪伴", title: "第 1 週平日親屬輪值主責（12/21–12/25 大哥；12/26 起轉六日新制）", owner: "大哥", due: "2026/12/21", note: "12/21–12/25 為第一週平日輪值主責；12/26(六)起因應下週一週一～五皆有長照照護，調整為六日每人輪值 1 天（12/26–27 大哥有事由士弘替補，01/09 補還）", isEquip: false },
+    { id: "T22", status: "已完成", category: "行政溝通", title: "上傳便桶椅操作影片說明、公帳更新與輪值排班上線", owner: "經堯", due: "2026/12/20", note: "12/19 便桶椅/四腳拐 ($3,180+$735) 及 12/20 尿布 ($600) 已入帳，FZK-4306 圖解與操作影片已放上 Tab 3，輪值排班與 LINE 圖卡功能已上線", isEquip: false },
     { id: "T24", status: "本週急辦", category: "行政溝通", title: "協調週二／四年度喘息各 2 小時試用一週＆對接機構匯款帳號", owner: "慶榮", due: "2026/12/21", note: "12/20 長照團隊評估：因合約來不及修改，135 維持 1 小時不變，週二、四先用年度喘息申請各 2 小時幫忙，試用一週後再評估改約方案；另向達晨確認匯款帳號與繳費日", isEquip: false },
     { id: "T26", status: "本週急辦", category: "就醫陪伴", title: "向爸確認榮總門診時間並評估帶看時機（12/21–12/25）", owner: "大哥／爸", due: "2026/12/21", note: "12/20 提醒：請大哥跟爸確認榮總門診時間，再依天氣不佳情形與四姑狀況確認實際帶看時間（陪診務必帶健保卡＋全部在吃藥物）", isEquip: false },
     { id: "T27", status: "本週急辦", category: "外部申請", title: "加速申請臨時病床／輪椅（補助申請至少需 1 個月）", owner: "士弘", due: "2026/12/21", note: "12/20 共識：政府輔助申請至少要 1 個月，這部分請士弘幫忙加速；先借用臨時病床／輪椅可了解長輩實際需求是否須調整，避免購買後無法退貨", isEquip: false },
-    { id: "T23", status: "已上線", category: "長期觀察", title: "親屬平日輪值制度試辦（每週 1 個半天＋四大分工接龍）", owner: "全體", due: "12/21 起試辦 1–2 週", note: "輪序：①大哥→②經堯→③慶榮→④士弘（每月第 1 週大哥起）。4 大分工：①居服對口：慶榮(2經堯/3士弘)；②記帳匯款：經堯(慶榮助首期對帳)；③陪診：當週值日生(必帶健保卡+全藥物)；④急電窗：大哥/士弘接電轉交當週值日生", isEquip: false },
+    { id: "T23", status: "已上線", category: "長期觀察", title: "親屬六日輪值制度（週一～五每日長照＋六日每人輪值 1 天）", owner: "全體", due: "12/26 起正式上線", note: "12/28(一)起週一～五皆有長照照護，12/26(六)起改為六日每人輪值 1 天（半天 2～4 小時，填寫上午／下午），順序 ①大哥→②經堯→③慶榮→④士弘。4 大分工：①居服對口：慶榮(2經堯/3士弘)；②記帳匯款：經堯；③陪診：依個案協調/必帶健保卡+全藥物；④急電窗：大哥/士弘接電點交當週值日生", isEquip: false },
     { id: "T17", status: "進行中", category: "就醫陪伴", title: "澄清醫院回診就醫（二哥陪同）", owner: "經堯（二哥）", due: "2027/01/05", note: "【12/19 陪診 SOP】務必帶齊「健保卡」＋「目前所有在吃藥物」供醫師核對，嚴防重複開藥。\n1.目前狀況\n2.榮總開立的是什麼，作用、有需要嗎？\n3.上次回診可以持續注射嗎？", isEquip: false },
     { id: "T29", status: "進行中", category: "就醫陪伴", title: "中國醫牙科回診（看牙齒）", owner: "全體", due: "2027/02/13", note: "2/13 中國醫牙科看診；依陪診 SOP 務必帶齊「健保卡」與「目前所有在吃藥物」供醫師核對", isEquip: false },
-    { id: "T18", status: "長期觀察", category: "長期觀察", title: "居服啟用試行一個月磨合與自主能力觀察", owner: "全體／士弘支援探視", due: "12/14 起試行 1 個月", note: "透過平日輪值減輕三姑與爸媽壓力，持續觀察自主能力；若持續惡化無法自理再評估聘請專職看護", isEquip: false },
-    { id: "T19", status: "已上線", category: "長期觀察", title: "每週一、三、五 08:30–09:30 居服定期洗衣清潔", owner: "居服團隊", due: "12/14 起每週一三五", note: "12/20 長照評估：135 維持 1 小時不變，週二、四申請年度喘息各 2 小時試用一週再評估改約；服務前一天前取消否則車馬費 $200", isEquip: true, equipCat: "next", equipSpec: "每週一、三、五早上 1 小時（清潔＋洗衣＋陪伴）" }
+    { id: "T18", status: "長期觀察", category: "長期觀察", title: "居服啟用試行一個月磨合與自主能力觀察", owner: "全體／士弘支援探視", due: "12/14 起試行 1 個月", note: "透過六日輪值與平日居服減輕三姑與爸媽壓力，持續觀察自主能力；若持續惡化無法自理再評估聘請專職看護", isEquip: false },
+    { id: "T19", status: "已上線", category: "長期觀察", title: "達晨居服定期清潔陪伴（12/28 起週一～五每日長照照護）", owner: "居服團隊", due: "12/14 起／12/28 起週一～五", note: "12/24 更新：下週一（12/28）起週一～五每日皆有長照照護；服務需前一天前取消否則收車馬費 $200", isEquip: true, equipCat: "next", equipSpec: "週一～週五居服照護（清潔＋洗衣＋陪伴）" }
   ];
 
   const DEFAULT_EVENTS = [
@@ -2640,7 +2641,7 @@
     { id: "E09", date: "2026/12/20", category: "用藥照護", title: "分藥盒配藥", owner: "慶榮", note: "協助分裝 7 時段配藥盒並提醒按時定量服藥（勿自行增減）" },
     { id: "E10", date: "2026/12/20", category: "輔具與居服", title: "尿布採買（建議改黏貼型）＆現場紙本檢查表啟用", owner: "慶榮／經堯", note: "12/20 建議改用「黏貼型尿布」取代尿布褲（吸收力強且好穿脫），慶榮已採買尿布與掛籃 NT$ 600、浴室老師諮詢 NT$ 160（皆已登帳），並啟用現場紙本檢查表" },
     { id: "E14", date: "2026/12/20", category: "輔具與居服", title: "協調週二／四年度喘息各 2 小時試用一週＆對接機構匯款帳號", owner: "慶榮", note: "12/20 長照團隊評估：因合約來不及修改，135 維持 1 小時不變，週二、四先用年度喘息申請各 2 小時幫忙，試用一週後再評估改約方案；另向達晨確認匯款帳號與繳費日" },
-    { id: "E11", date: "2026/12/21", category: "其他記事", title: "第 1 週親屬輪值主責（大哥：平日 1 個半天／陪診）", owner: "大哥", note: "12/19 決議輪值起跑（順序：①大哥→②經堯→③慶榮→④士弘）；優先週二或週四 2～4 小時，陪診可抵一次；務必勾選紙本檢查表並回報群組" },
+    { id: "E11", date: "2026/12/21", category: "其他記事", title: "第 1 週平日親屬輪值（12/21–12/25 大哥；12/26 起轉六日新制）", owner: "大哥", note: "12/21–12/25 由大哥擔任第一週平日輪值；12/26(六)起因應下週一週一～五皆有長照照護，改為六日每人輪值 1 天（12/26–27 皆由士弘值班，01/09 補還）" },
     { id: "E12", date: "2026/12/21", category: "回診就醫", title: "向爸確認榮總門診時間並評估帶看時機（12/21–12/25）", owner: "大哥／爸", note: "12/20 提醒：請大哥跟爸確認榮總門診時間，再依天氣不佳情形與四姑狀況確認實際帶看時間（陪診務必帶健保卡＋全部在吃藥物）" },
     { id: "E04", date: "2027/01/05", category: "回診就醫", title: "澄清醫院回診就醫（二哥陪同）", owner: "經堯（二哥）", note: "【12/19 陪診 SOP】務必帶齊「健保卡」＋「目前所有在吃藥物」供醫師核對，嚴防重複開藥。\n1.目前狀況\n2.榮總開立的是什麼，作用、有需要嗎？\n3.上次回診可以持續注射嗎？" },
     { id: "E13", date: "2027/02/13", category: "回診就醫", title: "中國醫牙科回診（看牙齒）", owner: "全體", note: "2/13 中國醫牙科看診；依陪診 SOP 務必帶齊「健保卡」與「目前所有在吃藥物」供醫師核對" }
@@ -2784,7 +2785,7 @@
     { key: "s2", seq: "第 2 站", dateMain: "12/14", dateSub: "居服啟用", shortTitle: "12/14 居服啟用與建帳", timeLabel: "🏥 12/14（週一）起", dotCls: "active", tagBg: "#dcecfb", ids: new Set(["T19", "T06", "T04"]) },
     { key: "s3", seq: "第 3 站", dateMain: "12/19", dateSub: "週六會議", shortTitle: "第二次會議 5 項決議定案", timeLabel: "🗳️ 12/19（週六）線上會議定案", dotCls: "decide", tagBg: "#f3dff6", ids: new Set(["T16", "T12", "T13", "T15"]) },
     { key: "s4", seq: "第 4 站", dateMain: "12/19–20", dateSub: "採購評估", shortTitle: "輔具採購、評估與紙本檢查表", timeLabel: "🛒 12/19（週六）＆12/20（週日）", dotCls: "urgent", tagBg: "#fbe5be", ids: new Set(["T08", "T09", "T10", "T20", "T22", "T25"]) },
-    { key: "s5", seq: "第 5 站", dateMain: "12/21 起", dateSub: "輪值試辦", shortTitle: "第 1 週輪值、加速輔具與喘息", timeLabel: "🤝 12/21（週一）起輪值與急辦對接", dotCls: "urgent", tagBg: "#fde6d8", ids: new Set(["T21", "T23", "T24", "T26", "T27"]) },
+    { key: "s5", seq: "第 5 站", dateMain: "12/21 起", dateSub: "六日輪值新制", shortTitle: "第 1 週輪值＆12/26 起六日新制", timeLabel: "🤝 12/21 起輪值＆12/26 起六日每人 1 天", dotCls: "urgent", tagBg: "#fde6d8", ids: new Set(["T21", "T23", "T24", "T26", "T27"]) },
     { key: "s6", seq: "第 6 站", dateMain: "12/14–2/13", dateSub: "觀察與回診", shortTitle: "1 個月觀察與 1/5・2/13 回診", timeLabel: "📅 12/14 ～ 2027/02/13（觀察與回診）", dotCls: "active", tagBg: "#cde5f5", ids: new Set(["T17", "T18", "T29"]) },
     { key: "s7", seq: "新增項", dateMain: "待排程", dateSub: "臨時新增", shortTitle: "臨時／新增排程", timeLabel: "🆕 新增待辦事項", dotCls: "active", tagBg: "#eef3ef", ids: new Set() }
   ];
@@ -3820,9 +3821,9 @@
       .filter((t) => statusMeta(t.status).group !== "done" && (String(t.owner || "").includes(name) || String(t.owner || "").includes("全體")))
       .map((t) => `${t.title}（${formatDisplayDate(t.due) || t.status}）`)
       .join("、") || "暫無待辦";
-    const text = `【姑姑長照重點整理（12/19 會議定案＆最新分工）】
-1. 服務與公基金：12/14 起週一三五 08:30–09:30（再確認是否改每日）；初期 NT$24,000 用罄後改「四戶均分（每人 1/4）」，監視器與床組維持暫緩。
-2. 親屬輪值試辦：順序 ①大哥→②經堯→③慶榮→④士弘（每週 1 個半天，優先週二或四；12/21 起由大哥起跑）。
+    const text = `【姑姑長照重點整理（12/24 最新版）】
+1. 服務與公基金：12/28(一) 起週一～五每日皆有長照居服照護；初期 NT$24,000 用罄後改「四戶均分（每人 1/4）」，監視器與床組維持暫緩。
+2. 親屬六日輪值：順序 ①大哥→②經堯→③慶榮→④士弘，12/26(六) 起改為六日每人輪值 1 天（1 個半天 2～4 小時，填寫上午／下午）。
 3. 陪診與聯絡 SOP：每次陪診「必帶健保卡＋全部在吃藥物」；姑姑急電優先打大哥/士弘，接電後須於 4 人群組點交當週值日生。
 4. 最新待辦分工：
    - 經堯：${activeBy("經堯")}
@@ -3849,14 +3850,15 @@
     }
   }
 
-  // === 親屬輪值表（平日 5 天 ＋ 六日排班 ＋ LINE PNG 圖卡產生器） ===
+  // === 親屬六日輪值表（週一～五長照・六日每人輪值 1 天 ＋ LINE PNG 圖卡產生器） ===
   const DUTY_MEMBERS = ["大哥", "經堯", "慶榮", "士弘"];
   const DUTY_WEEKEND_OPTIONS = ["大哥", "經堯", "慶榮", "士弘", "先不排"];
-  const DUTY_BASE_MONDAY = new Date(2026, 11, 21); // 2026/12/21 (Mon)
-  let dutyWindowOffset = 0; // 0 = starting 2026/12/21 (4 weeks per page)
+  const DUTY_BASE_SATURDAY = new Date(2026, 11, 26); // 2026/12/26 (Sat)
+  const DEFAULT_WKND_SLOT = "待排（上午／下午）";
+  let dutyWindowOffset = 0; // 0 = starting 2026/12/26 (4 weeks per page)
   let dutyOverrides = loadDutyOverrides();
   let lastRosterBlob = null;
-  let lastRosterFilename = "親屬輪值表.png";
+  let lastRosterFilename = "親屬六日輪值表.png";
 
   function loadDutyOverrides() {
     try {
@@ -3888,25 +3890,38 @@
     return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}`;
   }
 
-  function defaultWeekendInfo(satDate) {
-    const m = satDate.getMonth() + 1;
-    const y = satDate.getFullYear();
-    const wkOfMonth = Math.floor((satDate.getDate() - 1) / 7) + 1;
-    if (y === 2026 && m === 12) {
-      return { owner: "士弘", tag: "12月第4週" };
+  function defaultWeekendSchedule(globalIdx) {
+    // Base continuous cycle starting from 12/26(Sat)=士弘, 12/27(Sun)=大哥,
+    // 01/02(Sat)=經堯, 01/03(Sun)=慶榮, 01/09(Sat)=士弘, 01/10(Sun)=大哥 ...
+    // Specific adjustments requested on 12/24:
+    // - Week 0 (12/26-12/27): 週日大哥有事由士弘替補 -> (士弘, 士弘)
+    // - Week 2 (01/09-01/10): 原為(士弘, 大哥) -> 當週改為(大哥, 大哥)補還
+    if (globalIdx === 0) {
+      return {
+        satOwner: "士弘",
+        sunOwner: "士弘",
+        defNote: "週日原大哥有事由士弘替補（01/09 補還）"
+      };
     }
-    if (y === 2027 && m === 1) {
-      if (wkOfMonth === 1) {
-        return { owner: "先不排", tag: "1月第1週" };
-      }
-      const owner = DUTY_MEMBERS[(wkOfMonth - 2) % 4];
-      return { owner, tag: `1月第${wkOfMonth - 1}輪` };
+    if (globalIdx === 2) {
+      return {
+        satOwner: "大哥",
+        sunOwner: "大哥",
+        defNote: "補還 12/27 士弘替補（原士弘、大哥改為大哥、大哥）"
+      };
     }
-    const owner = DUTY_MEMBERS[(wkOfMonth - 1) % 4];
-    return { owner, tag: `${m}月第${wkOfMonth}週` };
+    const satIdx = ((3 + 2 * globalIdx) % 4 + 4) % 4;
+    const sunIdx = ((4 + 2 * globalIdx) % 4 + 4) % 4;
+    return {
+      satOwner: DUTY_MEMBERS[satIdx],
+      sunOwner: DUTY_MEMBERS[sunIdx],
+      defNote: ""
+    };
   }
 
-  function autoWeekEventsNote(monDate, sunDate) {
+  function autoWeekEventsNote(satDate) {
+    const monDate = addDays(satDate, -5);
+    const sunDate = addDays(satDate, 1);
     const startStr = fmtYMD(monDate);
     const endStr = fmtYMD(sunDate);
     const matches = events.filter((ev) => {
@@ -3918,31 +3933,28 @@
   }
 
   function getDutyWeekData(globalIdx) {
-    const mon = addDays(DUTY_BASE_MONDAY, globalIdx * 7);
-    const fri = addDays(mon, 4);
-    const sat = addDays(mon, 5);
-    const sun = addDays(mon, 6);
-    const key = fmtYMD(mon);
-    const defWeekday = DUTY_MEMBERS[((globalIdx % 4) + 4) % 4];
-    const wkndDef = defaultWeekendInfo(sat);
+    const sat = addDays(DUTY_BASE_SATURDAY, globalIdx * 7);
+    const sun = addDays(sat, 1);
+    const key = fmtYMD(sat);
+    const defSch = defaultWeekendSchedule(globalIdx);
     const ov = dutyOverrides[key] || {};
-    const autoEv = autoWeekEventsNote(mon, sun);
+    const autoEv = autoWeekEventsNote(sat);
+    const defaultCombinedNote = [defSch.defNote, autoEv].filter(Boolean).join("｜");
     return {
       globalIdx,
       key,
-      mon,
-      fri,
       sat,
       sun,
       weekLabel: `第 ${globalIdx + 1} 週`,
-      weekdayRange: `${fmtMD(mon)}(一)–${fmtMD(fri)}(五)`,
+      satLabel: `${fmtMD(sat)}(六)`,
+      sunLabel: `${fmtMD(sun)}(日)`,
       weekendRange: `${fmtMD(sat)}(六)–${fmtMD(sun)}(日)`,
-      weekdayOwner: ov.weekdayOwner || defWeekday,
-      slot: ov.slot !== undefined ? ov.slot : "待排（優先週二／四）",
-      weekendOwner: ov.weekendOwner || wkndDef.owner,
-      weekendTag: wkndDef.tag,
+      satOwner: ov.satOwner || defSch.satOwner,
+      satSlot: ov.satSlot !== undefined ? ov.satSlot : DEFAULT_WKND_SLOT,
+      sunOwner: ov.sunOwner || defSch.sunOwner,
+      sunSlot: ov.sunSlot !== undefined ? ov.sunSlot : DEFAULT_WKND_SLOT,
       status: ov.status || "待執行",
-      note: ov.note !== undefined ? ov.note : autoEv
+      note: ov.note !== undefined ? ov.note : defaultCombinedNote
     };
   }
 
@@ -3960,7 +3972,7 @@
   }
 
   function resetDutyOverrides() {
-    if (!confirm("確定要將所有已調整的換班與時段重設回預設輪值順序嗎？")) return;
+    if (!confirm("確定要將所有已調整的換班與時段重設回預設六日輪值順序嗎？")) return;
     dutyOverrides = {};
     saveDutyOverrides();
     renderDutyRoster();
@@ -3981,27 +3993,27 @@
 
     const now = new Date();
     const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diffDays = Math.floor((todayZero - DUTY_BASE_MONDAY) / 86400000);
-    const activeIdx = diffDays < 0 ? 0 : Math.floor(diffDays / 7);
+    const diffDays = Math.floor((todayZero - DUTY_BASE_SATURDAY) / 86400000);
+    const activeIdx = diffDays < 0 ? 0 : Math.floor((diffDays + 5) / 7);
     const curWeek = getDutyWeekData(activeIdx);
 
     if (strip) {
-      const badgeLabel = diffDays < 0 ? "⏳ 即將起跑（12/21 起）" : "🔥 本週主責";
+      const badgeLabel = diffDays < 0 ? "⏳ 本週末起跑（12/26 六日新制）" : "🔥 本週六日值日";
       strip.innerHTML = `
-        <div><strong>${badgeLabel}：</strong>平日（${curWeek.weekdayRange}）<span class="badge duty-mem-${curWeek.weekdayOwner}">${curWeek.weekdayOwner}</span> ｜ 六日（${curWeek.weekendRange}）<span class="badge duty-mem-${curWeek.weekendOwner}">${curWeek.weekendOwner}</span></div>
-        <div style="font-size:0.83rem;color:var(--ink-soft);">時段：${escapeHtml(curWeek.slot || "待排")}</div>
+        <div><strong>${badgeLabel}（${curWeek.weekendRange}）：</strong>週六 ${curWeek.satLabel} <span class="badge duty-mem-${curWeek.satOwner}">${curWeek.satOwner}</span> <span style="font-size:0.82rem;color:var(--ink-soft);">(${escapeHtml(curWeek.satSlot || DEFAULT_WKND_SLOT)})</span> ｜ 週日 ${curWeek.sunLabel} <span class="badge duty-mem-${curWeek.sunOwner}">${curWeek.sunOwner}</span> <span style="font-size:0.82rem;color:var(--ink-soft);">(${escapeHtml(curWeek.sunSlot || DEFAULT_WKND_SLOT)})</span></div>
+        <div style="font-size:0.83rem;color:var(--ink-soft);">🏥 週一～五：達晨長照居服照護（12/28 起每日）</div>
       `;
     }
 
     const startIdx = dutyWindowOffset * 4;
     const rows = [0, 1, 2, 3].map((i) => getDutyWeekData(startIdx + i));
     if (rangeLbl) {
-      rangeLbl.textContent = `顯示範圍：${fmtYMD(rows[0].mon)} – ${fmtYMD(rows[3].sun)}（共 4 週）`;
+      rangeLbl.textContent = `顯示範圍：${fmtYMD(rows[0].sat)} – ${fmtYMD(rows[3].sun)}（共 4 週）`;
     }
 
     tbody.innerHTML = rows.map((w) => {
       const isCur = w.globalIdx === activeIdx;
-      const curTag = isCur ? `<span class="badge b-next" style="margin-left:4px;">${diffDays < 0 ? "下週起跑" : "本週"}</span>` : "";
+      const curTag = isCur ? `<span class="badge b-next" style="margin-left:4px;">${diffDays < 0 ? "本週末" : "本週"}</span>` : "";
       const stOpts = ["待執行", "已完成", "已換班"].map((s) =>
         `<option value="${s}" ${w.status === s ? "selected" : ""}>${s}</option>`
       ).join("");
@@ -4009,23 +4021,28 @@
         <tr class="${isCur ? "duty-row-cur" : ""}">
           <td>
             <strong>${w.weekLabel}</strong>${curTag}<br>
-            <span style="font-size:0.84rem;color:var(--ink-soft);">${w.weekdayRange}</span>
-          </td>
-          <td>
-            <select class="duty-select duty-mem-${w.weekdayOwner}" onchange="updateDutyField('${w.key}', 'weekdayOwner', this.value)">
-              ${memberOptionsHtml(w.weekdayOwner)}
-            </select>
-          </td>
-          <td>
-            <input type="text" class="duty-input" list="duty-slot-list" value="${escapeHtml(w.slot)}" onchange="updateDutyField('${w.key}', 'slot', this.value)" placeholder="如：週二下午" />
+            <span style="font-size:0.84rem;color:var(--ink-soft);">${w.weekendRange}</span>
           </td>
           <td>
             <div class="duty-wknd-box">
-              <span class="duty-wknd-date">${w.weekendRange}</span>
-              <span class="duty-wknd-tag">${w.weekendTag}</span>
-              <select class="duty-select duty-mem-${w.weekendOwner}" onchange="updateDutyField('${w.key}', 'weekendOwner', this.value)">
-                ${memberOptionsHtml(w.weekendOwner, true)}
-              </select>
+              <div class="duty-wknd-head">
+                <span class="duty-wknd-date">${w.satLabel}</span>
+                <select class="duty-select duty-mem-${w.satOwner}" onchange="updateDutyField('${w.key}', 'satOwner', this.value)">
+                  ${memberOptionsHtml(w.satOwner, true)}
+                </select>
+              </div>
+              <input type="text" class="duty-input" list="duty-slot-list" value="${escapeHtml(w.satSlot)}" onchange="updateDutyField('${w.key}', 'satSlot', this.value)" placeholder="上午／下午（2～4h）" />
+            </div>
+          </td>
+          <td>
+            <div class="duty-wknd-box">
+              <div class="duty-wknd-head">
+                <span class="duty-wknd-date">${w.sunLabel}</span>
+                <select class="duty-select duty-mem-${w.sunOwner}" onchange="updateDutyField('${w.key}', 'sunOwner', this.value)">
+                  ${memberOptionsHtml(w.sunOwner, true)}
+                </select>
+              </div>
+              <input type="text" class="duty-input" list="duty-slot-list" value="${escapeHtml(w.sunSlot)}" onchange="updateDutyField('${w.key}', 'sunSlot', this.value)" placeholder="上午／下午（2～4h）" />
             </div>
           </td>
           <td>
@@ -4084,7 +4101,7 @@
       "先不排": { bg: "#eef2f6", fg: "#475569", bd: "#cbd5e1" }
     };
     const c = palette[name] || { bg: "#eef2f6", fg: "#334155", bd: "#cbd5e1" };
-    const pw = 96, ph = 38;
+    const pw = 98, ph = 38;
     drawRoundedRect(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 19, c.bg, c.bd, 1.5);
     ctx.font = 'bold 21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillStyle = c.fg;
@@ -4098,35 +4115,43 @@
     const rows = [0, 1, 2, 3].map((i) => getDutyWeekData(startIdx + i));
     const now = new Date();
     const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const diffDays = Math.floor((todayZero - DUTY_BASE_MONDAY) / 86400000);
-    const activeIdx = diffDays < 0 ? 0 : Math.floor(diffDays / 7);
+    const diffDays = Math.floor((todayZero - DUTY_BASE_SATURDAY) / 86400000);
+    const activeIdx = diffDays < 0 ? 0 : Math.floor((diffDays + 5) / 7);
 
     const W = 1220;
     const padX = 34;
     const tblX = padX;
     const tblW = W - padX * 2; // 1152
-    const cols = [195, 126, 232, 246, 353]; // sum = 1152
+    const cols = [210, 290, 290, 362]; // sum = 1152
 
-    // Pre-measure wrapped lines to compute exact row heights cleanly
     const tmpCanvas = document.createElement("canvas");
     const tctx = tmpCanvas.getContext("2d");
-    const bodyFont = '19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
-    const smallFont = '18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    const slotFont = '17px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    const noteFont = '18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
 
     const measured = rows.map((w) => {
-      tctx.font = bodyFont;
-      const slotLines = wrapCanvasText(tctx, w.slot || "待排", cols[2] - 28);
-      tctx.font = smallFont;
+      tctx.font = slotFont;
+      const satSlotLines = wrapCanvasText(tctx, w.satSlot || DEFAULT_WKND_SLOT, cols[1] - 28);
+      const sunSlotLines = wrapCanvasText(tctx, w.sunSlot || DEFAULT_WKND_SLOT, cols[2] - 28);
+      const maxSlotLines = Math.max(satSlotLines.length, sunSlotLines.length);
+      tctx.font = noteFont;
       const noteText = (w.status && w.status !== "待執行" ? `[${w.status}] ` : "") + (w.note || "常態關懷與紙本檢查");
-      const noteLines = wrapCanvasText(tctx, noteText, cols[4] - 30);
-      const textH = Math.max(slotLines.length * 28, noteLines.length * 26, 86);
-      return { w, slotLines, noteLines, rowH: Math.max(122, textH + 38) };
+      const noteLines = wrapCanvasText(tctx, noteText, cols[3] - 32);
+      const dayBlockH = 74 + maxSlotLines * 22;
+      const noteBlockH = noteLines.length * 26;
+      return {
+        w,
+        satSlotLines,
+        sunSlotLines,
+        noteLines,
+        rowH: Math.max(138, dayBlockH + 34, noteBlockH + 38)
+      };
     });
 
-    const headerH = 128;
+    const headerH = 130;
     const tblHdrH = 54;
     const tableTotalH = tblHdrH + measured.reduce((s, r) => s + r.rowH, 0);
-    const rulesH = 152;
+    const rulesH = 156;
     const H = 28 + headerH + 22 + tableTotalH + 22 + rulesH + 28;
 
     const canvas = document.createElement("canvas");
@@ -4142,13 +4167,13 @@
     drawRoundedRect(ctx, padX, 28, tblW, headerH, 22, "#1f4e79", null);
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    ctx.font = 'bold 38px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.font = 'bold 36px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillStyle = "#ffffff";
-    ctx.fillText("姑姑長照｜親屬輪值表（平日 5 天 ＋ 六日排班）", padX + 30, 48);
+    ctx.fillText("姑姑長照｜親屬六日輪值表（週一～五長照照護）", padX + 30, 48);
 
-    ctx.font = '21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.font = '20px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillStyle = "#d7e8f7";
-    const rangeTxt = `排班週期：${fmtYMD(rows[0].mon)} – ${fmtYMD(rows[3].sun)}（4 週）｜輸出：${formatNow()}`;
+    const rangeTxt = `排班週期：${fmtYMD(rows[0].sat)} – ${fmtYMD(rows[3].sun)}（4 週・每人六日輪 1 天）｜輸出：${formatNow()}`;
     ctx.fillText(rangeTxt, padX + 30, 102);
 
     // Table card outer shadow/box
@@ -4162,22 +4187,39 @@
     ctx.fillRect(tblX, tblTop + tblHdrH - 18, tblW, 18);
     ctx.restore();
 
-    const hdrTitles = ["週次 / 平日(一～五)", "平日主責", "平日預定時段", "六日輪值(六～日)", "狀態與交接備註"];
+    const hdrTitles = ["週次 / 週末日期", "週六（六）主責與時段", "週日（日）主責與時段", "狀態與交接備註"];
     let cx = tblX;
     ctx.font = 'bold 20px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillStyle = "#1f4e79";
     ctx.textBaseline = "middle";
     hdrTitles.forEach((ht, idx) => {
-      ctx.textAlign = idx === 4 ? "left" : "center";
-      const tx = idx === 4 ? cx + 14 : cx + cols[idx] / 2;
+      ctx.textAlign = idx === 3 ? "left" : "center";
+      const tx = idx === 3 ? cx + 16 : cx + cols[idx] / 2;
       ctx.fillText(ht, tx, tblTop + tblHdrH / 2 + 1);
       cx += cols[idx];
     });
 
+    function drawWeekendDayCell(dateLabel, owner, slotLines, cellX, cellW, cellY, rowH) {
+      const centerX = cellX + cellW / 2;
+      const blockH = 74 + slotLines.length * 22;
+      const topY = cellY + (rowH - blockH) / 2;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = 'bold 18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.fillStyle = "#1e293b";
+      ctx.fillText(dateLabel, centerX, topY + 11);
+      drawMemberPill(ctx, owner, centerX, topY + 45);
+      ctx.font = slotFont;
+      ctx.fillStyle = "#475569";
+      slotLines.forEach((ln, li) => {
+        ctx.fillText(ln, centerX, topY + 80 + li * 22);
+      });
+    }
+
     // Rows
     let cy = tblTop + tblHdrH;
     measured.forEach((item, rIdx) => {
-      const { w, slotLines, noteLines, rowH } = item;
+      const { w, satSlotLines, sunSlotLines, noteLines, rowH } = item;
       const isCur = w.globalIdx === activeIdx;
       if (isCur) {
         ctx.fillStyle = "#fff9ec";
@@ -4207,47 +4249,32 @@
       }
 
       const midY = cy + rowH / 2;
-      // Col 0: Week + weekday dates
+      // Col 0: Week + weekend range
       let colX = tblX;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.font = 'bold 22px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
       ctx.fillStyle = isCur ? "#b45309" : "#1e293b";
       const wkTitle = isCur ? `${w.weekLabel}（本週）` : w.weekLabel;
-      ctx.fillText(wkTitle, colX + cols[0] / 2, midY - 16);
-      ctx.font = '19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.fillText(wkTitle, colX + cols[0] / 2, midY - 17);
+      ctx.font = '18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
       ctx.fillStyle = "#475569";
-      ctx.fillText(w.weekdayRange, colX + cols[0] / 2, midY + 16);
+      ctx.fillText(w.weekendRange, colX + cols[0] / 2, midY + 17);
       colX += cols[0];
 
-      // Col 1: Weekday member pill
-      drawMemberPill(ctx, w.weekdayOwner, colX + cols[1] / 2, midY);
+      // Col 1: Saturday
+      drawWeekendDayCell(w.satLabel, w.satOwner, satSlotLines, colX, cols[1], cy, rowH);
       colX += cols[1];
 
-      // Col 2: Slot lines
-      ctx.font = bodyFont;
-      ctx.fillStyle = "#1e293b";
-      ctx.textAlign = "center";
-      const slotStartY = midY - ((slotLines.length - 1) * 28) / 2;
-      slotLines.forEach((ln, li) => {
-        ctx.fillText(ln, colX + cols[2] / 2, slotStartY + li * 28);
-      });
+      // Col 2: Sunday
+      drawWeekendDayCell(w.sunLabel, w.sunOwner, sunSlotLines, colX, cols[2], cy, rowH);
       colX += cols[2];
 
-      // Col 3: Weekend date + tag + pill (3-tier stacked so zero horizontal overflow)
-      ctx.font = 'bold 18px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
-      ctx.fillStyle = "#1e293b";
-      ctx.fillText(w.weekendRange, colX + cols[3] / 2, midY - 34);
-      ctx.font = '15px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
-      ctx.fillStyle = "#64748b";
-      ctx.fillText(w.weekendTag, colX + cols[3] / 2, midY - 12);
-      drawMemberPill(ctx, w.weekendOwner, colX + cols[3] / 2, midY + 22);
-      colX += cols[3];
-
-      // Col 4: Notes
-      ctx.font = smallFont;
+      // Col 3: Notes
+      ctx.font = noteFont;
       ctx.fillStyle = "#334155";
       ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
       const noteStartY = midY - ((noteLines.length - 1) * 26) / 2;
       noteLines.forEach((ln, li) => {
         ctx.fillText(ln, colX + 16, noteStartY + li * 26);
@@ -4266,18 +4293,18 @@
     ctx.textBaseline = "top";
     ctx.font = 'bold 21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillStyle = "#1f4e79";
-    ctx.fillText("📌 輪值與緊急聯絡規則（12/19 會議定案）", padX + 26, rulesTop + 16);
+    ctx.fillText("📌 親屬六日輪值與照護規則（12/26 起新制）", padX + 26, rulesTop + 16);
 
     ctx.font = '19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillStyle = "#334155";
-    ctx.fillText("• 輪替順序：① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘（每月第 1 週六日亦依 1→2→3→4 排序）", padX + 26, rulesTop + 52);
-    ctx.fillText("• 平日 1 個半天（2～4 小時，優先週二或四）、陪診抵一次、探視務必勾紙本檢查表＋群組回報", padX + 26, rulesTop + 84);
+    ctx.fillText("• 週一～週五：由達晨長照每日照護；週六、週日由親屬每人輪值 1 天（1 個半天 2～4 小時，填上午／下午）", padX + 26, rulesTop + 52);
+    ctx.fillText("• 輪替順序：① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘；探視務必勾選現場紙本檢查表＋於群組回報", padX + 26, rulesTop + 85);
     ctx.fillStyle = "#991b1b";
     ctx.font = 'bold 19px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
-    ctx.fillText("• 急電優先找「大哥／士弘」並於 4 人群組點交當週值日生承接", padX + 26, rulesTop + 116);
+    ctx.fillText("• 急電優先找「大哥／士弘」並於 4 人群組點交當週值日生承接；陪診請帶齊健保卡＋全部在吃藥物", padX + 26, rulesTop + 118);
 
     // Export blob & preview
-    lastRosterFilename = `姑姑長照_親屬輪值表_${fmtMD(rows[0].mon).replace("/", "")}-${fmtMD(rows[3].sun).replace("/", "")}.png`;
+    lastRosterFilename = `姑姑長照_親屬六日輪值表_${fmtMD(rows[0].sat).replace("/", "")}-${fmtMD(rows[3].sun).replace("/", "")}.png`;
     canvas.toBlob((blob) => {
       lastRosterBlob = blob;
       const url = URL.createObjectURL(blob);

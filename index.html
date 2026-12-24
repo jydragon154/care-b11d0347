@@ -2828,14 +2828,22 @@
   }
 
   const TIMELINE_STAGES = [
-    { key: "s1", seq: "第 1 站", dateMain: "12/13 前", dateSub: "啟用前", shortTitle: "啟用前準備與行政溝通", timeLabel: "🗓️ 12/13 前（第一週準備）", dotCls: "urgent", tagBg: "#f7d2cc", ids: new Set(["T01", "T02", "T03", "T07"]) },
-    { key: "s2", seq: "第 2 站", dateMain: "12/14", dateSub: "居服啟用", shortTitle: "12/14 居服啟用與建帳", timeLabel: "🏥 12/14（週一）起", dotCls: "active", tagBg: "#dcecfb", ids: new Set(["T19", "T06", "T04"]) },
-    { key: "s3", seq: "第 3 站", dateMain: "12/19", dateSub: "週六會議", shortTitle: "第二次會議 5 項決議定案", timeLabel: "🗳️ 12/19（週六）線上會議定案", dotCls: "decide", tagBg: "#f3dff6", ids: new Set(["T16", "T12", "T13", "T15"]) },
-    { key: "s4", seq: "第 4 站", dateMain: "12/19–20", dateSub: "採購評估", shortTitle: "輔具採購、評估與紙本檢查表", timeLabel: "🛒 12/19（週六）＆12/20（週日）", dotCls: "urgent", tagBg: "#fbe5be", ids: new Set(["T08", "T09", "T10", "T20", "T22", "T25"]) },
-    { key: "s5", seq: "第 5 站", dateMain: "12/21 起", dateSub: "六日輪值新制", shortTitle: "第 1 週輪值＆12/26 起六日新制", timeLabel: "🤝 12/21 起輪值＆12/26 起六日每人 1 天", dotCls: "urgent", tagBg: "#fde6d8", ids: new Set(["T21", "T23", "T24", "T27"]) },
-    { key: "s6", seq: "第 6 站", dateMain: "12/14–2/13", dateSub: "觀察與回診", shortTitle: "1 個月觀察與 1/5・2/13 回診", timeLabel: "📅 12/14 ～ 2027/02/13（觀察與回診）", dotCls: "active", tagBg: "#cde5f5", ids: new Set(["T17", "T18", "T29"]) },
-    { key: "s7", seq: "新增項", dateMain: "待排程", dateSub: "臨時新增", shortTitle: "臨時／新增排程", timeLabel: "🆕 新增待辦事項", dotCls: "active", tagBg: "#eef3ef", ids: new Set() }
+    { key: "s1", seq: "第 1 站", dateMain: "12/13 前", dateSub: "啟用前", shortTitle: "啟用前準備與行政溝通", timeLabel: "🗓️ 12/13 前（第一週準備）", dotCls: "urgent", tagBg: "#f7d2cc", baseKey: 20261213, ids: new Set(["T01", "T02", "T03", "T07"]) },
+    { key: "s2", seq: "第 2 站", dateMain: "12/14", dateSub: "居服啟用", shortTitle: "12/14 居服啟用與建帳", timeLabel: "🏥 12/14（週一）起", dotCls: "active", tagBg: "#dcecfb", baseKey: 20261214, ids: new Set(["T19", "T06", "T04"]) },
+    { key: "s3", seq: "第 3 站", dateMain: "12/19", dateSub: "週六會議", shortTitle: "第二次會議 5 項決議定案", timeLabel: "🗳️ 12/19（週六）線上會議定案", dotCls: "decide", tagBg: "#f3dff6", baseKey: 20261219, ids: new Set(["T16", "T12", "T13", "T15"]) },
+    { key: "s4", seq: "第 4 站", dateMain: "12/19–20", dateSub: "採購評估", shortTitle: "輔具採購、評估與紙本檢查表", timeLabel: "🛒 12/19（週六）＆12/20（週日）", dotCls: "urgent", tagBg: "#fbe5be", baseKey: 20261220, ids: new Set(["T08", "T09", "T10", "T20", "T22", "T25"]) },
+    { key: "s5", seq: "第 5 站", dateMain: "12/21 起", dateSub: "六日輪值新制", shortTitle: "第 1 週輪值＆12/26 起六日新制", timeLabel: "🤝 12/21 起輪值＆12/26 起六日每人 1 天", dotCls: "urgent", tagBg: "#fde6d8", baseKey: 20261221, ids: new Set(["T21", "T23", "T24", "T27"]) },
+    { key: "s6", seq: "後續追蹤", dateMain: "12/14–2/13", dateSub: "觀察與回診", shortTitle: "1 個月觀察與 1/5・2/13 回診", timeLabel: "📅 12/14 ～ 2027/02/13（觀察與回診）", dotCls: "active", tagBg: "#cde5f5", baseKey: 20270105, ids: new Set(["T17", "T18", "T29"]) },
+    { key: "s7", seq: "近期新增", dateMain: "已排程", dateSub: "新增待辦", shortTitle: "近期／新增排程", timeLabel: "🆕 新增已排程事項", dotCls: "urgent", tagBg: "#fde6d8", baseKey: 89999998, ids: new Set() },
+    { key: "s8", seq: "待排程", dateMain: "待排程", dateSub: "臨時新增", shortTitle: "待確認日期項目", timeLabel: "⏳ 尚未排定日期事項", dotCls: "active", tagBg: "#eef3ef", baseKey: 89999999, ids: new Set() }
   ];
+
+  function fmtYmdNumMD(n) {
+    if (!n || n >= 89999999) return "待排程";
+    const m = Math.floor((n % 10000) / 100);
+    const d = n % 100;
+    return `${String(m).padStart(2, "0")}/${String(d).padStart(2, "0")}`;
+  }
 
   function inferTimelineStageKey(t) {
     for (let i = 0; i < 6; i++) {
@@ -2847,8 +2855,8 @@
     if (due.includes("本週五") || due.includes("12/18") || t.status === "待決議") return "s3";
     if (due.includes("週六") || due.includes("12/19") || due.includes("12/20") || due.includes("星期日")) return "s4";
     if (due.includes("12/21") || due.includes("試辦")) return "s5";
-    if (due.includes("2027") || due.includes("1 月") || due.includes("1個月") || t.status === "長期觀察") return "s6";
-    return "s7";
+    if (due.includes("1 個月") || due.includes("1個月") || t.status === "長期觀察") return "s6";
+    return parseDueDateNumber(t) < 89999999 ? "s7" : "s8";
   }
 
   function renderTimeline() {
@@ -2862,10 +2870,29 @@
       grouped.get(k).push(t);
     });
 
-    const visibleStages = TIMELINE_STAGES.filter((st) => st.key !== "s7" || grouped.get("s7").length > 0);
+    const visibleStages = TIMELINE_STAGES
+      .filter((st) => (st.key !== "s7" && st.key !== "s8") || grouped.get(st.key).length > 0)
+      .map((st) => {
+        const list = (grouped.get(st.key) || []).slice().sort((a, b) => parseDueDateNumber(a) - parseDueDateNumber(b));
+        if (st.key === "s7" && list.length > 0) {
+          const nums = list.map((x) => parseDueDateNumber(x)).filter((n) => n < 89999999);
+          const minN = nums.length ? Math.min(...nums) : st.baseKey;
+          const maxN = nums.length ? Math.max(...nums) : minN;
+          const rangeMD = minN === maxN ? fmtYmdNumMD(minN) : `${fmtYmdNumMD(minN)}–${fmtYmdNumMD(maxN)}`;
+          return {
+            ...st,
+            dateMain: rangeMD,
+            timeLabel: `🆕 ${rangeMD}（近期新增排程）`,
+            sortKey: minN,
+            list
+          };
+        }
+        return { ...st, sortKey: st.baseKey, list };
+      })
+      .sort((a, b) => a.sortKey - b.sortKey);
 
     sumEl.innerHTML = visibleStages.map((st) => {
-      const list = grouped.get(st.key) || [];
+      const list = st.list || [];
       const trackable = list.filter((x) => statusMeta(x.status).group !== "routine");
       const doneCount = trackable.filter((x) => statusMeta(x.status).group === "done").length;
       const allDone = trackable.length > 0 && doneCount === trackable.length;
@@ -2883,7 +2910,7 @@
     }).join("");
 
     trackEl.innerHTML = visibleStages.map((st) => {
-      const list = (grouped.get(st.key) || []).slice().sort((a, b) => parseDueDateNumber(a) - parseDueDateNumber(b));
+      const list = st.list || [];
       const trackable = list.filter((x) => statusMeta(x.status).group !== "routine");
       const doneCount = trackable.filter((x) => statusMeta(x.status).group === "done").length;
       const allDone = trackable.length > 0 && doneCount === trackable.length;

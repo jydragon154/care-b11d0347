@@ -2093,6 +2093,48 @@
         <h2 class="card-title"><span class="title-pill"><span class="pebble peach"></span> 輔具規格與正確使用圖解（點擊可放大）</span></h2>
 
         <div class="callout info" style="margin-top:0; margin-bottom:14px;">
+          <h4>🏥 12/23 慈濟借用實品指南：電動醫療床＆輪椅操作教學影片</h4>
+          <p style="margin:4px 0 0; font-size:0.88rem;">12/23 下午慈濟申請的電動醫療床與輪椅已送達姑姑家安裝使用，彙整實拍操作重點影片共 2 支，方便照顧者查看遙控器升降、護欄與輪椅煞車／收合操作。</p>
+        </div>
+
+        <div class="gallery-grid" style="margin-bottom:22px;">
+          <div class="gallery-video-item">
+            <video controls playsinline preload="metadata" poster="assets/medical_bed_poster.jpg">
+              <source src="medical_bed.mp4" type="video/mp4" />
+              您的瀏覽器不支援內嵌影片播放，請改用支援 HTML5 MP4 的瀏覽器開啟。
+            </video>
+            <div class="gallery-cap" style="padding:4px 2px;">
+              <strong style="font-size:1.02rem; margin-bottom:8px;">🎬 電動醫療床實拍操作重點（慈濟借用醫療床）</strong>
+              <ul class="tight" style="font-size:0.89rem; margin:0; padding-left:18px;">
+                <li><strong>1. 認識遙控器：</strong>確認各功能按鍵圖示（床頭、腿部、整床與連動鍵）。</li>
+                <li><strong>2. 床頭（背）升降：</strong>協助姑姑坐起飲水、用餐或休息調整角度。</li>
+                <li><strong>3. 腿部升降：</strong>抬高下肢舒緩不適或配合起身坐姿。</li>
+                <li><strong>4. 整床升降：</strong>依照顧者身高或移位至輪椅／便盆椅調整床面高度。</li>
+                <li><strong>5. 背＋腿一起動作：</strong>同步微調背部與腿部高度防止身體下滑。</li>
+                <li><strong>6. 護欄：</strong>確認兩側護欄鎖扣拉起固定與放下收合方式，避免夾手或跌落。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="gallery-video-item">
+            <video controls playsinline preload="metadata" poster="assets/wheelchair_poster.jpg">
+              <source src="wheelchair.mp4" type="video/mp4" />
+              您的瀏覽器不支援內嵌影片播放，請改用支援 HTML5 MP4 的瀏覽器開啟。
+            </video>
+            <div class="gallery-cap" style="padding:4px 2px;">
+              <strong style="font-size:1.02rem; margin-bottom:8px;">🎬 輪椅實拍操作重點（慈濟借用輪椅）</strong>
+              <ul class="tight" style="font-size:0.89rem; margin:0; padding-left:18px;">
+                <li><strong>1. 展開輪椅：</strong>雙手下壓座墊兩側撐開到底，確認定位平穩。</li>
+                <li><strong>2. 收合輪椅：</strong>向上拉起座墊中央把手即可折疊收納或上車。</li>
+                <li><strong>3. 折下靠背：</strong>按壓推把後方卡榫即可折平靠背，減少車廂體積。</li>
+                <li><strong>4. 煞車：</strong><strong>上下輪椅務必先將雙側輪胎煞車拉緊固定</strong>，推行前再鬆開。</li>
+                <li><strong>5. 收放腳踏板：</strong>上下車先將踏板收起／撥開，坐定後再放下支撐雙腳。</li>
+                <li><strong>6. 拆裝腳踏：</strong>示範快速卡榫旋轉拆除與裝回腳靠支架方式。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:0; margin-bottom:14px;">
           <h4>🛒 12/19 已購入實品指南：FZK-4306 附輪馬桶便盆椅（圖解＋門市教學影片）</h4>
           <p style="margin:4px 0 0; font-size:0.88rem;">已將原掃描說明書兩頁整理為高對比<strong>繁體中文圖解</strong>，並附上購買時杏一門市人員現場操作教學影片（含煞車、踏板、扶手高低調整）。</p>
         </div>
@@ -2961,7 +3003,7 @@
         return ow.includes(m.key) || ow.includes("全體");
       });
       const activeItems = related
-        .filter((t) => statusMeta(t.status).group !== "done")
+        .filter((t) => statusMeta(t.status).group !== "done" && t.id !== "T18" && t.status !== "長期觀察")
         .sort((a, b) => {
           const ka = parseDueDateNumber(a);
           const kb = parseDueDateNumber(b);

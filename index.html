@@ -1662,14 +1662,6 @@
         <p style="margin:10px 0 0; font-size:0.82rem; color:var(--ink-soft);">
           📌 <strong>輪值原則（12/26 起新制）：</strong>下週一（12/28）起週一～五皆由達晨長照居服照護，親屬改為<strong>週六、週日每人輪值 1 天（1 個半天 2～4 小時，填寫上午／下午）</strong>，順序 <strong>① 大哥 → ② 經堯 → ③ 慶榮 → ④ 士弘</strong>。探視須勾紙本檢查表＋群組回報；急電優先找大哥／士弘並點交當週值日生。<em>（可直接於上表切換換班或填上午／下午時段，點右上角即可產生不跑版 PNG 圖卡貼到 LINE）</em>
         </p>
-        <datalist id="duty-slot-list">
-          <option value="待排（上午／下午）"></option>
-          <option value="上午（2～4 小時）"></option>
-          <option value="下午（2～4 小時）"></option>
-          <option value="早上 9:00–12:00"></option>
-          <option value="下午 14:00–17:00"></option>
-          <option value="改陪診抵當週一次"></option>
-        </datalist>
       </div>
 
       <!-- IMPORTANT CALENDAR & CARE LOG -->
@@ -3864,7 +3856,8 @@
   const DUTY_MEMBERS = ["大哥", "經堯", "慶榮", "士弘"];
   const DUTY_WEEKEND_OPTIONS = ["大哥", "經堯", "慶榮", "士弘", "先不排"];
   const DUTY_BASE_SATURDAY = new Date(2026, 11, 26); // 2026/12/26 (Sat)
-  const DEFAULT_WKND_SLOT = "待排（上午／下午）";
+  const DEFAULT_WKND_SLOT = "待排";
+  const DUTY_SLOT_OPTIONS = ["待排", "上午", "下午"];
   let dutyWindowOffset = 0; // 0 = starting 2026/12/26 (4 weeks per page)
   let dutyOverrides = loadDutyOverrides();
   let lastRosterBlob = null;
@@ -3950,6 +3943,7 @@
     const ov = dutyOverrides[key] || {};
     const autoEv = autoWeekEventsNote(sat);
     const defaultCombinedNote = [defSch.defNote, autoEv].filter(Boolean).join("｜");
+    const normSlot = (v) => (!v || v === "待排（上午／下午）") ? DEFAULT_WKND_SLOT : v;
     return {
       globalIdx,
       key,
@@ -3960,9 +3954,9 @@
       sunLabel: `${fmtMD(sun)}(日)`,
       weekendRange: `${fmtMD(sat)}(六)–${fmtMD(sun)}(日)`,
       satOwner: ov.satOwner || defSch.satOwner,
-      satSlot: ov.satSlot !== undefined ? ov.satSlot : DEFAULT_WKND_SLOT,
+      satSlot: normSlot(ov.satSlot),
       sunOwner: ov.sunOwner || defSch.sunOwner,
-      sunSlot: ov.sunSlot !== undefined ? ov.sunSlot : DEFAULT_WKND_SLOT,
+      sunSlot: normSlot(ov.sunSlot),
       status: ov.status || "待執行",
       note: ov.note !== undefined ? ov.note : defaultCombinedNote
     };
@@ -3992,6 +3986,13 @@
     const list = includeSkip ? DUTY_WEEKEND_OPTIONS : DUTY_MEMBERS;
     return list.map((m) =>
       `<option value="${m}" ${selected === m ? "selected" : ""}>${m}</option>`
+    ).join("");
+  }
+
+  function slotOptionsHtml(selected) {
+    const opts = DUTY_SLOT_OPTIONS.includes(selected) ? DUTY_SLOT_OPTIONS : [...DUTY_SLOT_OPTIONS, selected];
+    return opts.map((s) =>
+      `<option value="${escapeHtml(s)}" ${selected === s ? "selected" : ""}>${escapeHtml(s)}</option>`
     ).join("");
   }
 
@@ -4041,7 +4042,9 @@
                   ${memberOptionsHtml(w.satOwner, true)}
                 </select>
               </div>
-              <input type="text" class="duty-input" list="duty-slot-list" value="${escapeHtml(w.satSlot)}" onchange="updateDutyField('${w.key}', 'satSlot', this.value)" placeholder="上午／下午（2～4h）" />
+              <select class="duty-select" style="width:fit-content; min-width:92px;" onchange="updateDutyField('${w.key}', 'satSlot', this.value)">
+                ${slotOptionsHtml(w.satSlot)}
+              </select>
             </div>
           </td>
           <td>
@@ -4052,13 +4055,15 @@
                   ${memberOptionsHtml(w.sunOwner, true)}
                 </select>
               </div>
-              <input type="text" class="duty-input" list="duty-slot-list" value="${escapeHtml(w.sunSlot)}" onchange="updateDutyField('${w.key}', 'sunSlot', this.value)" placeholder="上午／下午（2～4h）" />
+              <select class="duty-select" style="width:fit-content; min-width:92px;" onchange="updateDutyField('${w.key}', 'sunSlot', this.value)">
+                ${slotOptionsHtml(w.sunSlot)}
+              </select>
             </div>
           </td>
           <td>
             <div style="display:flex; flex-direction:column; gap:5px;">
               <select class="duty-select" style="width:fit-content;" onchange="updateDutyField('${w.key}', 'status', this.value)">${stOpts}</select>
-              <input type="text" class="duty-input" value="${escapeHtml(w.note)}" onchange="updateDutyField('${w.key}', 'note', this.value)" placeholder="交接或當週回診提醒" />
+              <textarea rows="2" class="duty-input" style="min-width:190px; resize:vertical; line-height:1.4;" onchange="updateDutyField('${w.key}', 'note', this.value)" placeholder="交接或當週回診提醒">${escapeHtml(w.note)}</textarea>
             </div>
           </td>
         </tr>

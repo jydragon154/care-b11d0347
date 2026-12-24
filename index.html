@@ -944,7 +944,20 @@
       #task-table th:nth-child(3), #task-table td:nth-child(3) { width: 108px; }
       #task-table th:nth-child(4), #task-table td:nth-child(4) { width: 112px; }
       #task-table th:nth-child(5), #task-table td:nth-child(5) { width: auto; min-width: 260px; word-break: break-word; }
-      #task-table th:nth-child(6), #task-table td:nth-child(6) { width: 88px; white-space: nowrap; text-align: center; }
+      #task-table th:nth-child(6), #task-table td:nth-child(6) { width: 96px; white-space: nowrap; text-align: center; }
+    }
+    .task-action-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .edit-btn {
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      background: #e6eff7;
+      color: #1f4e79;
+      white-space: nowrap;
     }
     .done-btn {
       padding: 5px 12px;
@@ -1354,6 +1367,7 @@
       #task-table td::before { display: none; }
       #task-table td.td-status { order: 1; }
       #task-table td.td-action { order: 2; margin-left: auto; }
+      .task-action-wrap { flex-direction: row; align-items: center; }
       #task-table td.td-title {
         order: 3;
         flex: 1 0 100%;
@@ -3012,11 +3026,12 @@
       const updatedInfo = (t.updatedBy || updatedTime)
         ? `<details class="task-meta-details"><summary>▸ 更新紀錄</summary><div class="task-meta-note">最後更新：${escapeHtml(t.updatedBy || "")} ${escapeHtml(updatedTime)}</div></details>`
         : "";
-      const actionBtn = meta.group === "done"
+      const primaryBtn = meta.group === "done"
         ? `<button class="clay-btn reopen-btn" onclick="reopenTask('${escapeHtml(t.id)}')">↩️ 恢復</button>`
         : meta.group === "routine"
           ? `<span class="badge b-auto" title="持續運作項目不需按完成">🔄 持續運作</span>`
           : `<button class="clay-btn done-btn" onclick="completeTask('${escapeHtml(t.id)}')">✅ 完成</button>`;
+      const editBtn = `<button class="clay-btn edit-btn" onclick="openTaskModal('${escapeHtml(t.id)}')">✏️ 編輯</button>`;
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td class="td-status">
@@ -3030,8 +3045,11 @@
         <td class="td-owner">${escapeHtml(t.owner)}</td>
         <td class="td-due">${escapeHtml(dueText)}</td>
         <td class="td-note"><span class="task-note-text">${escapeHtml(t.note)}</span>${updatedInfo}</td>
-        <td class="td-action pdf-hide" style="white-space:nowrap;">
-          ${actionBtn}
+        <td class="td-action pdf-hide">
+          <div class="task-action-wrap">
+            ${primaryBtn}
+            ${editBtn}
+          </div>
         </td>
       `;
       tbody.appendChild(tr);
@@ -3152,10 +3170,20 @@
     document.getElementById("task-modal-title").textContent = isNew ? "➕ 新增家庭任務" : `✏️ 編輯任務（${t.id}）`;
     document.getElementById("tm-id").value = t.id || "";
     document.getElementById("tm-title").value = t.title || "";
-    document.getElementById("tm-status").value = t.status || "本週急辦";
-    document.getElementById("tm-category").value = t.category || "會議決策";
+    const statusSel = document.getElementById("tm-status");
+    const catSel = document.getElementById("tm-category");
+    const stVal = t.status || "本週急辦";
+    const catVal = t.category || "會議決策";
+    if (![...statusSel.options].some((o) => o.value === stVal)) {
+      statusSel.add(new Option(stVal, stVal));
+    }
+    if (![...catSel.options].some((o) => o.value === catVal)) {
+      catSel.add(new Option(catVal, catVal));
+    }
+    statusSel.value = stVal;
+    catSel.value = catVal;
     document.getElementById("tm-owner").value = t.owner || "";
-    document.getElementById("tm-due").value = t.due || "";
+    document.getElementById("tm-due").value = formatDisplayDate(t.due) || "";
     document.getElementById("tm-note").value = t.note || "";
     document.getElementById("tm-isequip").checked = !!t.isEquip;
     document.getElementById("tm-delete-btn").style.display = isNew ? "none" : "inline-block";

@@ -2835,7 +2835,7 @@
     }).join("");
 
     trackEl.innerHTML = visibleStages.map((st) => {
-      const list = grouped.get(st.key) || [];
+      const list = (grouped.get(st.key) || []).slice().sort((a, b) => parseDueDateNumber(a.due) - parseDueDateNumber(b.due));
       const trackable = list.filter((x) => statusMeta(x.status).group !== "routine");
       const doneCount = trackable.filter((x) => statusMeta(x.status).group === "done").length;
       const allDone = trackable.length > 0 && doneCount === trackable.length;
@@ -2879,6 +2879,29 @@
     }).join("");
   }
 
+  function parseDueDateNumber(rawDue) {
+    const due = formatDisplayDate(rawDue) || String(rawDue || "").trim();
+    const fullM = /(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/.exec(due);
+    if (fullM) {
+      return Number(fullM[1]) * 10000 + Number(fullM[2]) * 100 + Number(fullM[3]);
+    }
+    const mdM = /(\d{1,2})\/(\d{1,2})/.exec(due);
+    if (mdM) {
+      const m = Number(mdM[1]);
+      const d = Number(mdM[2]);
+      const y = m <= 2 ? 2027 : 2026;
+      return y * 10000 + m * 100 + d;
+    }
+    if (due.includes("本週日")) return 20261213;
+    if (due.includes("啟用前") || due.includes("公文核准前")) return 20261214;
+    if (due.includes("本週五")) return 20261218;
+    if (due.includes("週六")) return 20261219;
+    if (due.includes("星期日") || due.includes("週日")) return 20261220;
+    if (due.includes("下週二")) return 20261222;
+    if (due.includes("下週")) return 20261223;
+    return 89999999;
+  }
+
   function renderRoleCards() {
     const wrap = document.getElementById("role-grid");
     if (!wrap) return;
@@ -2893,9 +2916,16 @@
         const ow = String(t.owner || "");
         return ow.includes(m.key) || ow.includes("全體");
       });
-      const personalActive = related.filter((t) => !String(t.owner || "").includes("全體") && statusMeta(t.status).group !== "done");
-      const sharedActive = related.filter((t) => String(t.owner || "").includes("全體") && statusMeta(t.status).group !== "done");
-      const activeItems = [...personalActive, ...sharedActive];
+      const activeItems = related
+        .filter((t) => statusMeta(t.status).group !== "done")
+        .sort((a, b) => {
+          const ka = parseDueDateNumber(a.due);
+          const kb = parseDueDateNumber(b.due);
+          if (ka !== kb) return ka - kb;
+          const aPers = String(a.owner || "").includes("全體") ? 1 : 0;
+          const bPers = String(b.owner || "").includes("全體") ? 1 : 0;
+          return aPers - bPers;
+        });
       const doneItems = related.filter((t) => statusMeta(t.status).group === "done" && !String(t.owner || "").includes("全體"));
 
       const activeHtml = activeItems.map((t) => {
@@ -2952,25 +2982,7 @@
       if (status === "長期觀察" || status === "已上線" || due.includes("長期") || due.includes("試行") || due.includes("每週")) {
         return 90000000;
       }
-      const fullM = /(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/.exec(due);
-      if (fullM) {
-        return Number(fullM[1]) * 10000 + Number(fullM[2]) * 100 + Number(fullM[3]);
-      }
-      const mdM = /(\d{1,2})\/(\d{1,2})/.exec(due);
-      if (mdM) {
-        const m = Number(mdM[1]);
-        const d = Number(mdM[2]);
-        const y = m <= 2 ? 2027 : 2026;
-        return y * 10000 + m * 100 + d;
-      }
-      if (due.includes("本週日")) return 20261213;
-      if (due.includes("啟用前") || due.includes("公文核准前")) return 20261214;
-      if (due.includes("本週五")) return 20261218;
-      if (due.includes("週六")) return 20261219;
-      if (due.includes("星期日") || due.includes("週日")) return 20261220;
-      if (due.includes("下週二")) return 20261222;
-      if (due.includes("下週")) return 20261223;
-      return 89999999;
+      return parseDueDateNumber(due);
     }
 
     const filtered = tasks.filter((t) => {

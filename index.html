@@ -3675,6 +3675,25 @@
     await pushTaskToCloud("delete_event", { id, actor: getActor() });
   }
 
+  function applyCloudEvents(rawEvents) {
+    const list = Array.isArray(rawEvents) ? rawEvents : [];
+    const dutyRow = list.find((ev) => String(ev.id || "") === "__DUTY_CONFIG__");
+    if (dutyRow) {
+      try {
+        const parsed = JSON.parse(String(dutyRow.note || "{}").trim() || "{}");
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          dutyOverrides = parsed;
+          saveDutyOverrides();
+          renderDutyRoster();
+        }
+      } catch (_) {}
+    }
+    events = list.filter((ev) => !String(ev.id || "").startsWith("__DUTY_"));
+    saveCachedEvents(events);
+    renderEvents();
+    renderDutyRoster();
+  }
+
   async function syncFromCloud(silent) {
     const url = getApiUrl();
     if (!url) {
@@ -3695,10 +3714,7 @@
         renderFundStats();
       }
       if (Array.isArray(data.events) && data.events.length > 0) {
-        events = data.events;
-        saveCachedEvents(events);
-        renderEvents();
-        renderDutyRoster();
+        applyCloudEvents(data.events);
       }
       if (Array.isArray(data.tasks) && data.tasks.length > 0) {
         // Preserve local equipSpec if cloud sheet doesn't carry it
@@ -3749,9 +3765,7 @@
             renderTasks();
           }
           if (Array.isArray(data.events)) {
-            events = data.events;
-            saveCachedEvents(events);
-            renderEvents();
+            applyCloudEvents(data.events);
           }
           lastSyncText = data.serverTime || formatNow();
           setSyncIndicator("online", `已即時同步至 Google Sheets（${lastSyncText}）`);
@@ -4024,6 +4038,21 @@
     try { localStorage.setItem(LS_DUTY_KEY, JSON.stringify(dutyOverrides)); } catch (_) {}
   }
 
+  async function syncDutyOverridesToCloud() {
+    const actor = getActor();
+    await pushTaskToCloud("upsert_event", {
+      event: {
+        id: "__DUTY_CONFIG__",
+        date: "2099/12/31",
+        category: "系統同步",
+        title: "親屬六日輪值表雲端同步檔（勿刪）",
+        owner: actor,
+        note: JSON.stringify(dutyOverrides)
+      },
+      actor
+    });
+  }
+
   function addDays(d, n) {
     const res = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
     return res;
@@ -4113,6 +4142,7 @@
     dutyOverrides[weekKey][field] = val;
     saveDutyOverrides();
     renderDutyRoster();
+    syncDutyOverridesToCloud();
   }
 
   function shiftDutyWindow(delta) {
@@ -4126,6 +4156,7 @@
     dutyOverrides = {};
     saveDutyOverrides();
     renderDutyRoster();
+    syncDutyOverridesToCloud();
   }
 
   function memberOptionsHtml(selected, includeSkip) {
